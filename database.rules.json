@@ -28,9 +28,9 @@
           "custom": {
             ".validate": "newData.hasChildren(['words']) && (newData.parent().child('topic').val() === 'custom')",
             "words": {
-              ".validate": "newData.numChildren() >= 24 && newData.numChildren() <= 80",
+              ".validate": "newData.hasChild('23')",
               "$i": {
-                ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+                ".validate": "$i.matches(/^([0-9]|[1-7][0-9])$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
               }
             },
             "free": {
