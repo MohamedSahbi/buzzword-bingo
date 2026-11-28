@@ -20,8 +20,27 @@ for (let i = 0; i < args.length; i++) {
 }
 const [key = '', emojiIn = '', nameIn = '', descIn = ''] = pos;
 const KEY = process.env.GEMINI_API_KEY;
-// gemini-2.5-flash: good writing and a usable free daily quota ('gemini-flash-latest' points to a newer model with a tiny free quota).
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+// Model names change often, so ask Gemini which text models this key can use and try them in order:
+// GEMINI_MODEL first (if set), then Flash models newest first, then Flash-Lite. A model that is missing (404)
+// or out of free daily quota is skipped for the rest of the run.
+let MODELS = [], MODEL = '';
+async function pickModels() {
+  if (FAKE) { MODELS = ['fake']; MODEL = 'fake'; return; }
+  const ver = n => (n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1] * 1;
+  let names = [];
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': KEY } });
+    const d = await r.json();
+    names = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''))
+      .filter(n => /^gemini-[\d.]+-flash(-lite)?$|^gemini-flash(-lite)?-latest$/.test(n));
+  } catch (e) { console.log('Could not list models:', e.message); }
+  const rank = n => (/lite/.test(n) ? 0 : 1000) + ver(n) * 10 + (/latest/.test(n) ? 0 : 1);
+  names.sort((a, b) => rank(b) - rank(a));
+  MODELS = [...new Set([process.env.GEMINI_MODEL, ...names, 'gemini-flash-latest', 'gemini-flash-lite-latest'].filter(Boolean))];
+  MODEL = MODELS[0];
+  console.log('Models to try:', MODELS.join(', '));
+}
+function nextModel(why) { const i = MODELS.indexOf(MODEL); if (i < 0 || i + 1 >= MODELS.length) return false; console.log(`  ↪ ${MODEL} ${why}; switching to ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; return true; }
 const FAKE = process.env.GEMINI_FAKE === '1';
 const fail = msg => { console.error(`✗ ${msg}`); process.exit(1); };
 const clean = (s, n) => s.replace(/[`<>\r\n]+/g, ' ').trim().slice(0, n);
@@ -53,9 +72,10 @@ async function gemini(prompt, attempt = 1) {
       generationConfig: { responseMimeType: 'application/json', temperature: 0.8 },
     }),
   });
+  if (res.status === 404 && nextModel('is not available')) return gemini(prompt, 1);
   if ((res.status === 429 || res.status >= 500) && attempt < 5) {   // free tier rate limits: back off (as Gemini asks) and retry
     const body = await res.clone().text().catch(() => ''), hint = Number((body.match(/"retryDelay":\s*"(\d+)s"/) || [])[1]);
-    if (res.status === 429 && /PerDay/i.test(body)) throw new Error(`Gemini daily free quota used up for ${MODEL}. Try tomorrow or set the GEMINI_MODEL variable to another model.`);
+    if (res.status === 429 && /PerDay/i.test(body)) { if (nextModel('is out of free daily quota')) return gemini(prompt, 1); throw new Error('Gemini free daily quota used up for every available model. Try again tomorrow.'); }
     await new Promise(r => setTimeout(r, Math.max(hint ? hint * 1000 + 1000 : 0, 8000 * attempt)));
     return gemini(prompt, attempt + 1);
   }
@@ -139,6 +159,7 @@ export function insertIntoFile(src, c) {
 }
 
 console.log(`${FAKE ? '[FAKE] ' : ''}Adding topic "${key}" (${emoji} ${name}) to ${codes.length} language(s) with ${FAKE ? 'canned data' : MODEL}${dryRun ? ' [dry run]' : ''}…`);
+await pickModels();
 const results = {}, failures = [];
 const queue = [...codes];
 await Promise.all(Array.from({ length: 1 }, async () => {
@@ -149,6 +170,7 @@ await Promise.all(Array.from({ length: 1 }, async () => {
   }
 }));
 const done = codes.filter(c => results[c]);
+if (!done.length) fail('No language was generated, so nothing was written.');
 
 const edits = {};
 for (const code of done) {
