@@ -62,6 +62,11 @@ if (!codes.length) fail('Nothing to do: every selected language already has this
 
 // Free tier allows about 10 requests a minute: one request at a time with a pause in between.
 let lastCall = 0;
+// Smaller models sometimes wrap the answer differently ({topic:{words}}, {phrases}, [{text}], a top-level array…).
+function wordList(r) {
+  const cand = Array.isArray(r) ? r : r?.words ?? r?.phrases ?? r?.topic?.words ?? r?.items ?? Object.values(r || {}).find(v => Array.isArray(v) && v.length > 10) ?? [];
+  return (Array.isArray(cand) ? cand : []).map(w => typeof w === 'string' ? w : w?.text ?? w?.phrase ?? w?.word ?? '');
+}
 async function gemini(prompt, attempt = 1) {
   const wait = lastCall + 7000 - Date.now(); if (!FAKE && wait > 0) await new Promise(r => setTimeout(r, wait)); lastCall = Date.now();
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
@@ -119,8 +124,8 @@ function fakeResult(code, L) {   // offline test double: canned data built from 
 
 // Build the candidate language object and validate it exactly like check-languages does.
 function candidate(code, L, r) {
-  const ui = { ...L.ui, [`topic.${key}`]: normLabel(r.label) };
-  const topics = { ...L.topics, [key]: { free: normFree(L, r.free), words: (Array.isArray(r.words) ? r.words : []).map(w => String(w).trim()).filter(Boolean) } };
+  const ui = { ...L.ui, [`topic.${key}`]: normLabel(r.label ?? r.topic?.label ?? r.name) };
+  const topics = { ...L.topics, [key]: { free: normFree(L, r.free ?? r.topic?.free), words: wordList(r).map(w => String(w).trim()).filter(Boolean) } };
   const enRef = { ...LANGUAGES.en, ui: { ...LANGUAGES.en.ui, [`topic.${key}`]: 'x' } };
   const all = [...Object.keys(L.topics), key];
   const v = validateLanguage(code, { ...L, ui, topics }, enRef, all);
