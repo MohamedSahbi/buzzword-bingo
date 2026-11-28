@@ -19,7 +19,7 @@ import nlBE from './nl-BE.js';
 export const LANGUAGES = { en, cs, de, fr, es, it, ar, 'pt-BR': ptBR, 'pt-PT': ptPT, ja, ko, hi, fil, nl, 'nl-BE': nlBE };
 
 // Topic keys in picker order. "mixed" is built from WORK_TOPICS of the chosen language.
-export const TOPIC_KEYS = ['mixed', 'meeting', 'ai', 'cloud', 'office', 'christmas', 'advent'];
+export const TOPIC_KEYS = ['mixed', 'meeting', 'ai', 'cloud', 'office', 'christmas', 'advent', 'allhands'];
 export const WORK_TOPICS = ['meeting', 'ai', 'cloud', 'office'];
 
 // Built-in English for the newest keys, in case a browser still has an older cached language file.
