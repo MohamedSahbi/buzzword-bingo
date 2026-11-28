@@ -65,7 +65,11 @@ let lastCall = 0;
 // Smaller models sometimes wrap the answer differently ({topic:{words}}, {phrases}, [{text}], a top-level array…).
 function wordList(r) {
   const cand = Array.isArray(r) ? r : r?.words ?? r?.phrases ?? r?.topic?.words ?? r?.items ?? Object.values(r || {}).find(v => Array.isArray(v) && v.length > 10) ?? [];
-  return (Array.isArray(cand) ? cand : []).map(w => typeof w === 'string' ? w : w?.text ?? w?.phrase ?? w?.word ?? '');
+  // …or one string with the phrases separated by new lines or semicolons/commas
+  const list = Array.isArray(cand) ? cand : typeof cand === 'string' ? cand.split(/\n|;|,(?=\s*\S)/) : [];
+  const out = list.map(w => typeof w === 'string' ? w.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '') : w?.text ?? w?.phrase ?? w?.word ?? '');
+  if (out.filter(Boolean).length < 5) console.log(`    (unexpected answer shape from ${MODEL}: ${JSON.stringify(r).slice(0, 400)})`);
+  return out;
 }
 async function gemini(prompt, attempt = 1) {
   const wait = lastCall + 7000 - Date.now(); if (!FAKE && wait > 0) await new Promise(r => setTimeout(r, wait)); lastCall = Date.now();
