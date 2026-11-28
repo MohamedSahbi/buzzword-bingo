@@ -2,7 +2,7 @@
 // This file is safe to serve to browsers. Access is protected by Authentication
 // and Realtime Database rules—not by hiding this configuration.
 export const firebaseConfig = {
-  apiKey: "AIzaSyCEC3-Tqu4CXBmEZzS0AY0hbam7Kt7VbKg",
+  apiKey: "AIzaSyDr3494D1BC_uKEdMEKTB56jFvvZgjTgEE",
   authDomain: "buzzword-bingo-6eb48.firebaseapp.com",
   databaseURL: "https://buzzword-bingo-6eb48-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "buzzword-bingo-6eb48",
