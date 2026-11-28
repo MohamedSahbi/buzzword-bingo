@@ -20,7 +20,8 @@ for (let i = 0; i < args.length; i++) {
 }
 const [key = '', emojiIn = '', nameIn = '', descIn = ''] = pos;
 const KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+// gemini-2.5-flash: good writing and a usable free daily quota ('gemini-flash-latest' points to a newer model with a tiny free quota).
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const FAKE = process.env.GEMINI_FAKE === '1';
 const fail = msg => { console.error(`✗ ${msg}`); process.exit(1); };
 const clean = (s, n) => s.replace(/[`<>\r\n]+/g, ' ').trim().slice(0, n);
@@ -40,7 +41,10 @@ const codes = Object.keys(LANGUAGES).filter(c => (!only || only.includes(c)) && 
 if (only) for (const c of only) if (!LANGUAGES[c]) fail(`Unknown language "${c}". Known: ${Object.keys(LANGUAGES).join(', ')}`);
 if (!codes.length) fail('Nothing to do: every selected language already has this topic.');
 
+// Free tier allows about 10 requests a minute: one request at a time with a pause in between.
+let lastCall = 0;
 async function gemini(prompt, attempt = 1) {
+  const wait = lastCall + 7000 - Date.now(); if (!FAKE && wait > 0) await new Promise(r => setTimeout(r, wait)); lastCall = Date.now();
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
@@ -49,11 +53,13 @@ async function gemini(prompt, attempt = 1) {
       generationConfig: { responseMimeType: 'application/json', temperature: 0.8 },
     }),
   });
-  if ((res.status === 429 || res.status >= 500) && attempt < 5) {   // free tier rate limits: back off and retry
-    await new Promise(r => setTimeout(r, 4000 * attempt * attempt));
+  if ((res.status === 429 || res.status >= 500) && attempt < 5) {   // free tier rate limits: back off (as Gemini asks) and retry
+    const body = await res.clone().text().catch(() => ''), hint = Number((body.match(/"retryDelay":\s*"(\d+)s"/) || [])[1]);
+    if (res.status === 429 && /PerDay/i.test(body)) throw new Error(`Gemini daily free quota used up for ${MODEL}. Try tomorrow or set the GEMINI_MODEL variable to another model.`);
+    await new Promise(r => setTimeout(r, Math.max(hint ? hint * 1000 + 1000 : 0, 8000 * attempt)));
     return gemini(prompt, attempt + 1);
   }
-  if (!res.ok) throw new Error(`Gemini API ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  if (!res.ok) { const t = await res.text(); throw new Error(`Gemini API ${res.status}: ${(t.match(/Quota exceeded for metric[^\\"]*/) || [t.slice(0, 300)])[0]}`); }
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
   try { return JSON.parse(text); } catch { throw new Error(`Gemini did not return JSON: ${text.slice(0, 200)}`); }
@@ -135,7 +141,7 @@ export function insertIntoFile(src, c) {
 console.log(`${FAKE ? '[FAKE] ' : ''}Adding topic "${key}" (${emoji} ${name}) to ${codes.length} language(s) with ${FAKE ? 'canned data' : MODEL}${dryRun ? ' [dry run]' : ''}…`);
 const results = {}, failures = [];
 const queue = [...codes];
-await Promise.all(Array.from({ length: FAKE ? 1 : 3 }, async () => {
+await Promise.all(Array.from({ length: 1 }, async () => {
   while (queue.length) {
     const code = queue.shift();
     try { results[code] = await generate(code); console.log(`  ✓ ${code}: ${results[code].topic.words.length} phrases, "${results[code].ui[`topic.${key}`]}"`); }
