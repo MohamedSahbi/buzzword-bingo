@@ -10,10 +10,12 @@ import { validateLanguage, languageModule, TOPICS } from './validate-language.mj
 
 const [code, name, notes = ''] = process.argv.slice(2);
 const KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+// Free-tier quotas per model are small and names change: try these in order, skipping missing or exhausted models.
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-latest'].filter(Boolean);
+let MODEL = MODELS[0];
 const fail = msg => { console.error(`✗ ${msg}`); process.exit(1); };
 
-if (!/^[a-z]{2,3}$/.test(code || '')) fail('First argument must be a 2–3 letter ISO 639-1 code, e.g. "pl".');
+if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code || '')) fail('First argument must be a language code like "pl" or a regional one like "ar-TN".');
 if (!name) fail('Second argument must be the language name in English, e.g. "Polish".');
 if (!KEY) fail('GEMINI_API_KEY is not set.');
 if (LANGUAGES[code] || existsSync(new URL(`../languages/${code}.js`, import.meta.url))) fail(`Language "${code}" already exists.`);
@@ -31,7 +33,11 @@ async function gemini(prompt) {
       generationConfig: { responseMimeType: 'application/json', temperature: 0.8 },
     }),
   });
-  if (!res.ok) fail(`Gemini API ${res.status}: ${(await res.text()).slice(0, 500)}`);
+  if (!res.ok) {
+    const body = await res.text(), i = MODELS.indexOf(MODEL);
+    if ((res.status === 404 || res.status === 429 || res.status >= 500) && i + 1 < MODELS.length) { console.log(`↪ ${MODEL}: ${res.status}, trying ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; await new Promise(r => setTimeout(r, 3000)); return gemini(prompt); }
+    fail(`Gemini API ${res.status}: ${body.slice(0, 500)}`);
+  }
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
   try { return JSON.parse(text); } catch { fail(`Gemini did not return JSON: ${text.slice(0, 300)}`); }

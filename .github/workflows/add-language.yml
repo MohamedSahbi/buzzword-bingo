@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       code:
-        description: 'ISO 639-1 language code, e.g. pl'
+        description: 'Language code, e.g. pl, or regional like ar-TN'
         required: true
       name:
         description: 'Language name in English, e.g. Polish'
@@ -59,7 +59,7 @@ jobs:
             const code = (process.env.IN_CODE || field(b, "Language code")).toLowerCase().trim();
             const name = (process.env.IN_NAME || field(b, "Language name")).replace(/[^\p{L} ()-]/gu, "").trim();
             const notes = (process.env.IN_NOTES || field(b, "Notes for the AI")).replace(/[\r\n]+/g, " ").slice(0, 500);
-            if (!/^[a-z]{2,3}$/.test(code)) { console.error("Invalid language code: " + code); process.exit(1); }
+            if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code)) { console.error("Invalid language code: " + code); process.exit(1); }
             if (!name) { console.error("Missing language name"); process.exit(1); }
             const fs = require("fs");
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `code=${code}\nname=${name}\n`);

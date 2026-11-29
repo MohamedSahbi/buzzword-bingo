@@ -2,7 +2,7 @@
 // See docs/ADDING_A_LANGUAGE.md before editing. Phrases are written for this culture, not translated.
 export default {
   code: "ar",
-  label: "العربية",
+  label: "العربية (مصر)",
   dir: "rtl",
   ui: {
     "sub": "العب وحدك أو مباشرة مع الآخرين — بدون تثبيت أي تطبيق",
