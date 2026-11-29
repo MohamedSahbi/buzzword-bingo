@@ -215,19 +215,29 @@
     /* Phones: chat (left) and card (right) side by side, filling the screen; the card stays 4×4 so lines still mean bingo. */
     .bingo-door h2{font-size:19px;margin:4px 0}.bingo-door > p.muted{font-size:13px;margin:4px 0 0!important}.bingo-door.running > p.muted,.bingo-door.running > .note{display:none}
     /* Upright: chat strip on top (latest messages, like subtitles), full-width card below, all within the screen. */
-    .bingo-door .split{grid-template-columns:1fr;grid-template-rows:minmax(120px,.34fr) minmax(0,1fr);gap:6px;height:var(--fitH,calc(100dvh - 215px));min-height:420px;margin-top:8px}
+    .bingo-door .split{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:6px;height:auto;min-height:0;margin-top:8px}
     .bingo-door.running > .kind{display:none}.bingo-door.running h2{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bingo-door.running > .row{margin:0 0 4px!important}.bingo-door.running > .row .btn{padding:6px 10px}
     .bingo-door .sq{overflow-wrap:normal}
-    .bingo-door .feed{height:100%;padding:6px;gap:5px;font-size:12.5px}
-    .bingo-door .cardwrap{height:100%;display:flex;flex-direction:column}
-    .bingo-door .card{flex:1;grid-template-rows:repeat(4,minmax(0,1fr));gap:4px}
-    .bingo-door .sq{aspect-ratio:auto;font-size:14px;padding:3px;line-height:1.15;border-radius:9px;hyphens:manual;-webkit-hyphens:manual}
+    .bingo-door .feed{height:clamp(130px,26vh,230px);padding:6px;gap:5px;font-size:12.5px}
+    .bingo-door .cardwrap{height:auto;display:block}
+    .bingo-door .card{flex:none;grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:4px}
+    .bingo-door .sq{aspect-ratio:1/1.2;font-size:14px;padding:3px;line-height:1.15;border-radius:9px;hyphens:manual;-webkit-hyphens:manual}
     .bingo-door .note{font-size:12px;margin:4px 0 0}
     .bingo-door .msg{font-size:12.5px;max-width:100%;padding:5px 8px;border-radius:11px}.bingo-door .riddle{font-size:clamp(28px,10vw,46px);overflow-wrap:anywhere}.bingo-door .past{font-size:12px}
     .bingo-door .go-big{font-size:17px;padding:12px 16px;gap:8px}.bingo-door .gbar{margin-top:8px;padding:6px 8px;gap:6px}
     .bingo-door .gbar .stat{padding:2px 8px}.bingo-door .gbar .stat small{font-size:10px}.bingo-door .gbar .stat b{font-size:16px}
   }
   .fs-btn.fs-on{background:var(--gold);color:#132433}.fs-btn{border:0;background:#0d2236;color:#fff;width:38px;height:38px;border-radius:10px;font-size:20px;cursor:pointer;flex:none}
+  .coach{display:flex;gap:6px;align-items:stretch;margin:0 0 8px;padding:8px;border-radius:12px;background:#fff8e1;border:1px solid #f1d98a}
+  .coach .cs{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;font-size:12px;line-height:1.2;font-weight:700}.coach .cs i{font-style:normal;font-size:22px}.coach .ar{align-self:center;color:#b58a00;font-weight:800}
+  .sq.hint{background:#fff3c4!important;border-color:#f5b301!important;box-shadow:0 0 0 3px #f5b301,0 0 16px 2px #f5b30199;animation:hintPulse .9s ease-in-out infinite;position:relative;z-index:2}
+  @keyframes hintPulse{50%{transform:scale(1.07)}}
+  .tap-bubble{position:absolute;z-index:6;transform:translateX(-50%);background:#132433;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 10px #0004}
+  @media (prefers-reduced-motion:reduce){.sq.hint{animation:none}}
+  .invite{border:2px solid var(--gold,#e0a800);border-radius:14px;padding:14px;margin:0 0 12px;background:#fffbea;display:grid;gap:10px}.invite h3{margin:0;font-size:18px}
+  .invite .btn.big{font-size:18px;padding:14px 16px;width:100%}.linkbtn{background:none;border:0;padding:6px;color:inherit;opacity:.75;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;justify-self:center}
+  .dup{border:1px solid #f1d98a;background:#fff8e1;border-radius:10px;padding:10px;display:grid;gap:8px}.dup p{margin:0}
+  .tblock{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:6px}.tblock h3{margin:0;font-size:15px}
   .card.veiled .sq{color:transparent;text-shadow:0 0 9px #13243388;pointer-events:none}
   .study{margin:auto;text-align:center;display:grid;justify-items:center;gap:8px}
   @media (max-width:860px){.bingo-door .study{grid-auto-flow:column;align-items:center;gap:10px}.bingo-door .study .ring{width:52px;height:52px}.bingo-door .study .ring b{width:40px;height:40px;font-size:18px}.bingo-door .study p{font-size:14px;max-width:9em}.bingo-door .study .btn{padding:8px 12px;white-space:nowrap}}.study p{margin:0;font-weight:800;color:var(--ink)}
@@ -324,13 +334,19 @@
       </div>
       <div class="panel" id="teamPanel">
         <h2 id="teamTitle"></h2>
+        <div id="inviteCard" class="invite hidden"></div>
         <div id="teamNone">
-          <p class="muted" id="teamIntro"></p>
-          <div class="field"><label for="pName" id="lblName"></label><input id="pName" maxlength="24" autocomplete="nickname"></div>
-          <div class="field"><label for="tName" id="lblTeamName"></label><input id="tName" maxlength="30"></div>
-          <div class="row"><button class="btn primary" id="createTeam"></button></div>
-          <div class="field"><label for="tCode" id="lblTeamCode"></label><input id="tCode" maxlength="6" placeholder="ABC234" style="text-transform:uppercase"></div>
-          <div class="row"><button class="btn" id="joinTeam"></button></div>
+          <div id="teamForms">
+            <p class="muted" id="teamIntro"></p>
+            <div class="field"><label for="pName" id="lblName"></label><input id="pName" maxlength="24" autocomplete="nickname"></div>
+            <div class="tblock"><h3 id="joinH"></h3>
+              <div class="field"><label for="tCode" id="lblTeamCode"></label><input id="tCode" maxlength="6" placeholder="ABC234" style="text-transform:uppercase"></div>
+              <div class="row"><button class="btn primary" id="joinTeam"></button></div></div>
+            <div class="tblock"><h3 id="createH"></h3>
+              <div class="field"><label for="tName" id="lblTeamName"></label><input id="tName" maxlength="30"></div>
+              <div class="row"><button class="btn" id="createTeam"></button></div></div>
+            <div class="dup hidden" id="dupBox"></div>
+          </div>
         </div>
         <div id="teamSome" class="hidden">
           <div style="font-weight:800" id="teamHead"></div>
@@ -457,11 +473,11 @@
     // Size from the page top (not the scroll position: phones fire 'resize' whenever the address bar slides),
     // never taller than the screen, and only while a round is open (results flow naturally).
     if (sp.closest('.bingo-door')?.classList.contains('ended')) { sp.style.removeProperty('--fitH'); }
-    else if (land || matchMedia('(max-width:860px)').matches) {
+    else if (land) {
       const below = land ? 8 : 10, top = sp.getBoundingClientRect().top + window.scrollY - (document.body.classList.contains('playing') ? 0 : 0);
       const avail = window.innerHeight - Math.min(top, window.innerHeight * 0.45) - below;
-      sp.style.setProperty('--fitH', Math.round(Math.min(window.innerHeight - 60, Math.max(land ? 200 : 330, avail))) + 'px');
-    }
+      sp.style.setProperty('--fitH', Math.round(Math.min(window.innerHeight - 60, Math.max(200, avail))) + 'px');
+    } else sp.style.removeProperty('--fitH'); // portrait/desktop: squares keep their own compact aspect ratio; spare room goes below the card
     const c = sp.querySelector('.card'); if (c) fitSquares(c);
   }
   addEventListener('resize', () => requestAnimationFrame(fitGame));
@@ -735,6 +751,7 @@
     sfx.bell();
     const share = `🎄 ${t('title')} · ${C().label} · ${n}.\n${door.shareLine}\n⭐ ${total}`;
     $('result').innerHTML = `<div class="result"><b style="font-size:18px">${esc(t('result', { n, pts: total }))}</b><table class="bd">${parts.filter(([, v]) => v).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v > 0 ? '+' : ''}${v}</td></tr>`).join('')}<tr class="tot"><td>${esc(t('total'))}</td><td>${total}</td></tr></table>${nextLineHtml()}${!first && seasonMode() ? `<div class="muted">${esc(t('firstOnly'))}</div>` : ''}<pre>${esc(share)}</pre><div id="shareBox"></div>${remindCardHtml()}${onDay ? `<button class="btn gold unlock" id="bonusGame">🎁 ${esc(deedsFor(cal).title)} ▶</button>` : ''}<div class="result-actions"><button class="act-primary" id="back2" type="button">🎄 ${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button><button class="act-secondary" id="again" type="button">↻ ${esc(t('replay'))}</button></div></div>`;
+    if (!$('joinKeep')) $('result').insertAdjacentHTML('beforeend', '<div id="joinKeep"></div>'); renderLiveJoin();
     shareTo($('shareBox'), share, { kicker: `🎄 ${t('title')} · ${C().label}`, title: `${n}. · ${t('t_' + (door.type || 'predict'))}`, big: String(total), bigLabel: '⭐', lines: String(door.shareLine || '').split('\n').slice(0, 7) });
     $('again').onclick = () => openDoor(n); $('back2').onclick = closeDoor; wireRemind(); maybeAskSheet(); if ($('bonusGame')) $('bonusGame').onclick = openAngel;
     $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -791,6 +808,7 @@
     function lines() { const L = []; for (let r = 0; r < 4; r++) { L.push([0, 1, 2, 3].map(c => r * 4 + c)); L.push([0, 1, 2, 3].map(x => x * 4 + r)); } L.push([0, 5, 10, 15], [3, 6, 9, 12]); return L; }
     function tap(p, el) {
       if (!running && !ended || found.has(p) || ended) return;
+      tappedAny = true; clearHint();
       const at = appearedAt[p];
       if (at === undefined) { const lose = Math.min(10, pts); pts -= lose; P.wrong -= lose; combo = 0; $('pts').textContent = pts; sfx.bad(); el.classList.add('bad', 'shake'); setTimeout(() => el.classList.remove('bad', 'shake'), 400); note(t('notYet')); }
       else {
@@ -810,6 +828,7 @@
     }
     function show(seg) {
       seg.phrases.forEach(p => { if (appearedAt[p] === undefined) appearedAt[p] = Date.now(); });
+      maybeHint(seg);
       if (door.type === 'chat') { showChat(seg); }
       else if (door.type === 'emoji') {
         feed.innerHTML = `<div class="riddle">${seg.emoji}<small>${idx} / ${segs.length}</small></div>`;
@@ -817,7 +836,7 @@
       feed.scrollTop = feed.scrollHeight;
     }
     function end() {
-      if (ended) return; ended = true; running = false; clearInterval(raceTimer); $('playView').classList.add('ended'); requestAnimationFrame(fitGame); lastRun = { n, tl: [...tl], pts }; pushLive({ pts, found: found.size }); $('live').classList.remove('on'); $('playView').classList.remove('running'); clearTimeout(timer); try { speechSynthesis.cancel(); } catch {}
+      if (ended) return; ended = true; running = false; clearHint(); localStorage.setItem('bbPlayed', '1'); clearInterval(raceTimer); $('playView').classList.add('ended'); requestAnimationFrame(fitGame); lastRun = { n, tl: [...tl], pts }; pushLive({ pts, found: found.size }); $('live').classList.remove('on'); $('playView').classList.remove('running'); clearTimeout(timer); try { speechSynthesis.cancel(); } catch {}
       // Answers only once the round is over.
       if (door.type === 'emoji') feed.innerHTML = segs.map(s => `<div class="past">${s.emoji} = ${esc(s.phrases[0])}</div>`).join('');
       $('status').textContent = '';
@@ -883,9 +902,28 @@
     }
     // Study phase: the card is veiled until Start, then players get a short look before the round begins.
     // "I'm ready" skips the rest: +3 points per second not needed (max 45).
+    // First-ever round on this device: a 3-step "how to play" strip while studying, and a one-time "Tap it!" nudge on the first matching square.
+    const firstRound = !localStorage.getItem('bbPlayed');
+    let hintP = null, hintCount = 0, hintTimer = 0, tappedAny = false;
+    function clearHint() { clearTimeout(hintTimer); hintP = null; card.querySelectorAll('.sq.hint').forEach(x => x.classList.remove('hint')); card.parentElement.querySelectorAll('.tap-bubble').forEach(x => x.remove()); }
+    function showHint(p) {
+      const el = card.children[cardPhrases.indexOf(p)]; if (!el || !running || ended || found.has(p)) return;
+      clearHint(); hintP = p; el.classList.add('hint');
+      const host = card.parentElement, r = el.getBoundingClientRect(), c = host.getBoundingClientRect(), b = document.createElement('div'), top = r.top - c.top < 40;
+      b.className = 'tap-bubble'; b.textContent = '👆 ' + t('tapIt'); b.style.left = Math.min(c.width - 50, Math.max(50, r.left - c.left + r.width / 2)) + 'px'; b.style.top = top ? (r.bottom - c.top + 6) + 'px' : (r.top - c.top - 34) + 'px'; host.appendChild(b);
+      hintTimer = setTimeout(clearHint, 3000);
+    }
+    function maybeHint(seg) {
+      if (!firstRound || hintCount || door.type === 'emoji') return;   // emoji riddles would give the answer away
+      const p = seg.phrases.find(q => cardPhrases.includes(q) && !found.has(q)); if (!p) return; hintCount = 1;
+      setTimeout(() => showHint(p), 600);
+      setTimeout(() => { if (!tappedAny && !found.has(p)) showHint(p); }, 6000);   // still nothing after ~6 s: once more
+    }
     const STUDY_SOLO = 15; card.classList.add('veiled'); P.ready = 0;
     function study(done, together = false) {
       const STUDY = together ? 10 : STUDY_SOLO; card.classList.remove('veiled'); let left = STUDY; const t0 = Date.now();
+      if (firstRound && !$('coach')) { const ty = door.type, ic = ty === 'listen' ? '🎧' : ty === 'emoji' ? '🧩' : '💬', steps = [[ic, t('coach1_' + ty)], ['🔎', t(ty === 'emoji' ? 'coach2_emoji' : 'coach2')], ['👆', t('coach3')]];
+        card.insertAdjacentHTML('beforebegin', `<div class="coach" id="coach" aria-label="${esc(t('coachTitle'))}">${steps.map(([i, x]) => `<div class="cs"><i aria-hidden="true">${i}</i><span>${esc(x)}</span></div>`).join('<span class="ar" aria-hidden="true">→</span>')}</div>`); requestAnimationFrame(fitGame); }
       feed.innerHTML = `<div class="study"><div class="ring" style="--p:1"><b id="stLeft">${left}</b></div><p>${esc(t('study'))}</p>${together ? '' : `<button class="btn primary" id="stReady" type="button">✓ ${esc(t('ready'))}</button>`}</div>`;
       const fin = () => { clearInterval(iv); const rest = Math.max(0, STUDY - Math.floor((Date.now() - t0) / 1000)); if (rest) { P.ready = Math.min(45, rest * 3); pts += P.ready; $('pts').textContent = pts; } done(); };
       const iv = setInterval(() => { left = STUDY - Math.floor((Date.now() - t0) / 1000); const r = feed.querySelector('.ring'); if (r) { r.style.setProperty('--p', Math.max(0, left / STUDY)); $('stLeft').textContent = Math.max(0, left); } if (left <= 0) { clearInterval(iv); P.ready = 0; done(); } }, 200);
@@ -939,7 +977,7 @@
       renderRace();
     }
     if (live && live.meta?.door === n) { onLive = liveChanged; setTimeout(liveChanged, 0); }
-    function begin() { if (running || ended) return; running = true; beganAt = Date.now(); $('rotTip')?.remove(); $('liveBtn')?.remove(); $('live').classList.add('on'); $('playView').classList.add('running'); window.scrollTo({ top: 0 }); requestAnimationFrame(fitGame); feed.replaceChildren(); next(); };
+    function begin() { if (running || ended) return; running = true; $('coach')?.remove(); beganAt = Date.now(); $('rotTip')?.remove(); $('liveBtn')?.remove(); $('live').classList.add('on'); $('playView').classList.add('running'); window.scrollTo({ top: 0 }); requestAnimationFrame(fitGame); feed.replaceChildren(); next(); };
     drawCard();
     return () => { running = false; ended = true; clearInterval(raceTimer); stopStudy(); clearTimeout(timer); try { speechSynthesis.cancel(); } catch {} };
   }
@@ -990,7 +1028,7 @@
     $('teamTitle').textContent = '👥 ' + t('team'); $('teamIntro').textContent = t('teamIntro');
     $('lblName').textContent = t('yourName'); $('lblTeamName').textContent = t('teamName'); $('lblTeamCode').textContent = t('teamCode');
     $('pName').placeholder = t('namePh'); $('tName').placeholder = t('teamPh');
-    $('createTeam').textContent = t('createTeam'); $('joinTeam').textContent = t('join'); $('copyTeam').textContent = t('copyLink'); $('leaveTeam').textContent = t('leaveTeam');
+    $('createTeam').textContent = t('createTeam'); $('joinTeam').textContent = t('join'); $('joinH').textContent = t('joinWithCode'); $('createH').textContent = t('createTeam'); $('copyTeam').textContent = t('copyLink'); $('leaveTeam').textContent = t('leaveTeam');
     $('pName').value = $('pName').value || localStorage.getItem('bingoName') || '';
   }
   function renderTeamLive() {
@@ -999,24 +1037,43 @@
     if (l) { el.innerHTML = `<span class="ic">🔴</span><span>${esc(t('liveTeam', { name: l.by, n: l.door }))}</span><button class="btn gold" id="teamLiveJoin" type="button">${esc(t('p_join'))}</button>`; $('teamLiveJoin').onclick = joinTeamLive; }
   }
   function renderTeam() {
-    renderTeamLive();
+    renderTeamLive(); renderInvite();
     const has = !!team?.meta; $('teamNone').classList.toggle('hidden', has); $('teamSome').classList.toggle('hidden', !has);
     if (!has) return;
     const practice = !seasonMode(), key = practice ? 'practice' : 'doors';
     $('teamHead').textContent = `${practice ? '🎯 ' : ''}${team.meta.name} · ${team.code}`;
-    const rows = Object.entries(team.members || {}).map(([id, m]) => ({ id, name: m.name, total: Object.values(m[key] || {}).reduce((a, b) => a + b, 0), doors: Object.keys(m[key] || {}).length })).sort((a, b) => b.total - a.total);
-    $('teamBoard').innerHTML = rows.map((r, i) => `<li class="${r.id === fb?.uid ? 'me' : ''}"><span>${i === 0 && r.total ? '👑 ' : `${i + 1}. `}${esc(r.name)}${r.id === fb?.uid ? ` (${esc(t('you'))})` : ''}</span><span>${r.total} · ${r.doors}🚪</span></li>`).join('');
+    const mem = team.members || {}, root = id => { for (let i = 0; i < 4 && mem[id]?.sameAs && mem[mem[id].sameAs] && mem[id].sameAs !== id; i++) id = mem[id].sameAs; return id; };
+    // Same person on two phones: members marked sameAs fold into their target (higher total and doors win).
+    const merged = {};
+    Object.entries(mem).forEach(([id, m]) => {
+      const to = root(id), total = Object.values(m[key] || {}).reduce((a, b) => a + b, 0), doors = Object.keys(m[key] || {}).length, row = merged[to];
+      if (!row) merged[to] = { id: to, name: (mem[to] || m).name, total, doors, mine: id === fb?.uid }; else { row.total = Math.max(row.total, total); row.doors = Math.max(row.doors, doors); row.mine = row.mine || id === fb?.uid; }
+    });
+    // Identical names where one row is empty (0 points, 0 doors): show only the one with points.
+    const norm = x => String(x || '').trim().toLowerCase(), all = Object.values(merged);
+    const rows = all.filter(r => !(r.total === 0 && r.doors === 0 && all.some(o => o !== r && norm(o.name) === norm(r.name) && (o.total || o.doors)))).sort((a, b) => b.total - a.total);
+    $('teamBoard').innerHTML = rows.map((r, i) => `<li class="${r.mine ? 'me' : ''}"><span>${i === 0 && r.total ? '👑 ' : `${i + 1}. `}${esc(r.name)}${r.mine ? ` (${esc(t('you'))})` : ''}</span><span>${r.total} · ${r.doors}🚪</span></li>`).join('');
   }
   const teamError = e => { $('teamErr').textContent = t('teamErr', { err: e?.code || e?.message || e }); };
-  async function connectTeam(code) {
+  const normName = x => String(x || '').trim().toLowerCase();
+  // opt.silent: reconnect/create (no duplicate check). opt.force + opt.sameAs: "yes, it's me on another phone".
+  // Returns { dup: { uid, name } } when another member already uses this name (nothing is written then).
+  async function connectTeam(code, opt = {}) {
     const { D, db, uid } = await firebase();
+    if (!opt.silent && !opt.force) {
+      const ms = (await D.get(D.ref(db, `teams/${code}/members`))).val() || {}, me = normName(myName());
+      const other = Object.entries(ms).find(([id, m]) => id !== uid && normName(m.name) === me);
+      if (other) return { dup: { uid: other[0], name: other[1].name } };
+    }
     teamUnsub?.(); team = { code };
     teamUnsub = D.onValue(D.ref(db, `teams/${code}`), s => { if (!s.exists()) { team = null; localStorage.removeItem(teamKey()); renderTeam(); return; } team = { code, ...s.val() }; renderTeam(); }, teamError);
     // Upload scores already earned in this browser, so joining late still counts them.
     const mine = loadScores(); const doors = Object.fromEntries(Object.entries(mine).map(([n, v]) => [n, v.pts]));
-    await D.update(D.ref(db, `teams/${code}/members/${uid}`), { name: myName(), joinedAt: Date.now(), ...(Object.keys(doors).length ? { doors } : {}) });
+    await D.update(D.ref(db, `teams/${code}/members/${uid}`), { name: myName(), joinedAt: Date.now(), ...(opt.sameAs ? { sameAs: opt.sameAs } : {}), ...(Object.keys(doors).length ? { doors } : {}) });
     localStorage.setItem(teamKey(), code);
-    const u = new URL(location.href); u.searchParams.delete('team'); history.replaceState(null, '', u);
+    if (pendingInvite?.code === code) pendingInvite = null;
+    const u = new URL(location.href); u.searchParams.delete('team'); history.replaceState(null, '', u); renderTeam();
+    return {};
   }
   // ---- Live rooms (everyone plays one door at the same moment) and ghost races ----
   // Ghosts store only a timeline "ms:points:found,…" — never which squares or phrases — so they spoil nothing.
@@ -1050,7 +1107,7 @@
   }
   function leaveLive() { if (live && !live.meta?.startAt) endTeamLive(false); live?.unsub?.(); live = null; onLive = null; }
   function pushLive(data) { if (!live) return; firebase().then(({ D, db, uid }) => D.update(D.ref(db, `live/${live.code}/players/${uid}`), data)).catch(() => {}); }
-  const liveLink = () => { const u = new URL(location.origin + location.pathname); u.searchParams.set('live', live.code); u.searchParams.set('lang', cal); if (!seasonMode()) u.searchParams.set('preview', '1'); return u.href; };
+  const liveLink = () => { const u = new URL(location.origin + location.pathname); u.searchParams.set('live', live.code); if (team?.code) u.searchParams.set('team', team.code); u.searchParams.set('lang', cal); if (!seasonMode()) u.searchParams.set('preview', '1'); return u.href; };
   // Teammates' ghosts for this door: up to 3, best first, parsed to [[ms, pts, found], …].
   function ghostsFor(n) {
     if (!team?.members) return [];
@@ -1072,19 +1129,64 @@
   }
   async function pushTeamScore(n, pts) { if (!team?.code) return; try { const { D, db, uid } = await firebase(); await D.set(D.ref(db, `teams/${team.code}/members/${uid}/doors/${n}`), pts); } catch (e) { teamError(e); } }
   $('createTeam').onclick = async () => {
-    $('teamErr').textContent = '';
+    const btn = $('createTeam'); if (btn.disabled) return; btn.disabled = true; $('teamErr').textContent = '';
     try {
       const { D, db, uid } = await firebase(); const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let code;
       do { code = [...crypto.getRandomValues(new Uint32Array(6))].map(x => chars[x % chars.length]).join(''); } while ((await D.get(D.ref(db, `teams/${code}/meta`))).exists());
       const last = Math.max(...doorNums().map(releaseAt));
       await D.set(D.ref(db, `teams/${code}/meta`), { name: ($('tName').value || t('teamPh')).trim().slice(0, 30), lang: cal, createdBy: uid, createdAt: Date.now(), expiresAt: Math.min(last + 14 * 864e5, Date.now() + 59 * 864e5) });
-      await connectTeam(code);
-    } catch (e) { teamError(e); }
+      await connectTeam(code, { silent: true });
+    } catch (e) { teamError(e); } finally { btn.disabled = false; }
   };
+  // Join with the duplicate-name check; the prompt is drawn into dupEl (next to whichever button was tapped).
+  async function tryJoin(code, btn, dupEl, nameEl, opt = {}) {
+    if (btn.disabled) return; btn.disabled = true; dupEl.classList.add('hidden'); $('teamErr').textContent = '';
+    if (nameEl) { $('pName').value = nameEl.value; }
+    try {
+      const res = await connectTeam(code, opt);
+      if (res?.dup) {
+        dupEl.innerHTML = `<p>${esc(t('dupName', { name: res.dup.name }))}</p><div class="row"><button class="btn primary" type="button" data-y>${esc(t('dupYes'))}</button><button class="btn" type="button" data-n>${esc(t('dupNo'))}</button></div>`; dupEl.classList.remove('hidden');
+        dupEl.querySelector('[data-y]').onclick = e => { e.target.disabled = true; tryJoin(code, btn, dupEl, nameEl, { force: true, sameAs: res.dup.uid }); };
+        dupEl.querySelector('[data-n]').onclick = () => { dupEl.classList.add('hidden'); const f = nameEl || $('pName'); f.focus(); f.select?.(); };
+      }
+    } catch (e) { teamError(e); } finally { btn.disabled = false; }
+  }
   $('joinTeam').onclick = async () => {
-    $('teamErr').textContent = ''; const code = cleanCode($('tCode').value); if (code.length !== 6) return;
-    try { const { D, db } = await firebase(); if (!(await D.get(D.ref(db, `teams/${code}/meta`))).exists()) { $('teamErr').textContent = t('teamNotFound'); return; } await connectTeam(code); } catch (e) { teamError(e); }
+    const code = cleanCode($('tCode').value); if (code.length !== 6) return;
+    try { const { D, db } = await firebase(); if (!(await D.get(D.ref(db, `teams/${code}/meta`))).exists()) { $('teamErr').textContent = t('teamNotFound'); return; } } catch (e) { return teamError(e); }
+    tryJoin(code, $('joinTeam'), $('dupBox'), null);
   };
+  // ---- Team invite (?team=CODE, or the team that announced a ?live= room): one focused card ----
+  let pendingInvite = null;   // { code, name, n, ok, fromLive }
+  async function loadInvite(code, fromLive) {
+    pendingInvite = { code, fromLive, ok: null }; renderInvite();
+    try { const { D, db } = await firebase(); const [m, ms] = await Promise.all([D.get(D.ref(db, `teams/${code}/meta`)), D.get(D.ref(db, `teams/${code}/members`))]);
+      if (pendingInvite?.code !== code) return;
+      if (!m.exists()) pendingInvite.ok = false; else { const names = new Set(Object.values(ms.val() || {}).map(x => normName(x.name))); Object.assign(pendingInvite, { ok: true, name: m.val().name, n: names.size }); }
+    } catch { if (pendingInvite?.code === code) pendingInvite.ok = false; }
+    renderInvite(); renderLiveJoin();
+  }
+  function renderInvite() {
+    const el = $('inviteCard'), p = pendingInvite, active = !!p && team?.code !== p.code, show = active && p.ok !== null;
+    el.classList.toggle('hidden', !show); $('teamForms').classList.toggle('hidden', active);
+    if (!show) return;
+    if (el.dataset.code === p.code + p.ok + uiLang && el.firstChild) return;   // keep typed text while the team snapshot refreshes
+    el.dataset.code = p.code + p.ok + uiLang;
+    const own = `<button class="linkbtn" type="button" id="invOwn">${esc(t('createOwn'))}</button>`;
+    if (!p.ok) { el.innerHTML = `<h3>${esc(t('teamNotFound'))}</h3>${own}`; }
+    else el.innerHTML = `<h3>${esc(t('inviteTo', { name: '🎯 ' + p.name, n: p.n }))}</h3>
+      <div class="field"><label for="invName">${esc(t('yourName'))}</label><input id="invName" maxlength="24" autocomplete="nickname" value="${esc(($('pName').value || localStorage.getItem('bingoName') || '').slice(0, 24))}"></div>
+      <button class="btn primary big" type="button" id="invJoin">${esc(t('joinTeamBtn'))}</button><div class="dup hidden" id="invDup"></div>${own}`;
+    if ($('invJoin')) $('invJoin').onclick = () => { if (!$('invName').value.trim()) { $('invName').focus(); return; } tryJoin(p.code, $('invJoin'), $('invDup'), $('invName')); };
+    $('invOwn').onclick = () => { pendingInvite = null; const u = new URL(location.href); u.searchParams.delete('team'); history.replaceState(null, '', u); renderTeam(); $('tName').focus(); };
+  }
+  // After a live round: a player from outside the team that announced the room is asked, never auto-joined.
+  function renderLiveJoin() {
+    const host = $('joinKeep'), p = pendingInvite; if (!host) return;
+    if (!p?.fromLive || !p.ok || team?.code === p.code) { host.innerHTML = ''; return; }
+    host.innerHTML = `<div class="invite"><h3>${esc(t('joinKeep', { name: p.name }))}</h3><button class="btn primary big" type="button" id="keepJoin">${esc(t('joinTeamBtn'))}</button><div class="dup hidden" id="keepDup"></div></div>`;
+    $('keepJoin').onclick = async () => { await tryJoin(p.code, $('keepJoin'), $('keepDup'), null); if (team?.code === p.code) host.innerHTML = `<div class="invite"><h3>✓ 🎯 ${esc(p.name)}</h3></div>`; };
+  }
   $('leaveTeam').onclick = async () => { try { const { D, db, uid } = await firebase(); await D.remove(D.ref(db, `teams/${team.code}/members/${uid}`)); } catch {} teamUnsub?.(); team = null; localStorage.removeItem(teamKey()); renderTeam(); };
   $('copyTeam').onclick = async () => { const u = new URL(location.origin + location.pathname); u.searchParams.set('team', team.code); u.searchParams.set('lang', cal); try { await navigator.clipboard.writeText(u.href); $('copyTeam').textContent = t('copied'); setTimeout(() => $('copyTeam').textContent = t('copyLink'), 1500); } catch {} };
   $('tCode').oninput = e => e.target.value = cleanCode(e.target.value);
@@ -1162,9 +1264,11 @@
   }).catch(e => alert(e.message));
   const predictLink = cleanCode(params.get('predict'));
   if (predictLink && predictDoor()) openPredict(predictDoor(), null, predictLink);
-  const invited = cleanCode(params.get('team')), saved = localStorage.getItem(teamKey());
-  if (invited) { $('tCode').value = invited; $('teamPanel').scrollIntoView({ behavior: 'smooth' }); }
-  else if (saved) connectTeam(saved).catch(teamError);
+  // ?team=CODE alone is an invite (open the team tab); with ?live= it only says which team announced the room.
+  const teamParam = cleanCode(params.get('team')), saved = localStorage.getItem(teamKey());
+  if (saved) connectTeam(saved, { silent: true }).catch(teamError);
+  if (teamParam && teamParam !== saved) { if (!liveParam) setTab('score'); loadInvite(teamParam, !!liveParam); }
+  else if (teamParam && !liveParam) setTab('score');
 </script>
 </body>
 </html>
