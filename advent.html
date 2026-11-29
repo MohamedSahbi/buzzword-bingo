@@ -541,7 +541,7 @@
   const PAPER = ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'];
   const RIBBON = ['#f2b84b', '#ffffff', '#d63a2f', '#2e9d62', '#c9d6e3', '#f2b84b'];
   function renderAll() {
-    document.documentElement.lang = C().locale || cal; document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = C().locale || cal; document.documentElement.dir = uiLang.startsWith('ar') ? 'rtl' : 'ltr';
     document.title = `${t('title')} · Buzzword Bingo`;
     $('backLink').textContent = t('back'); $('langBtnText').textContent = LANGUAGES[uiLang]?.label || uiLang;
     $('title').innerHTML = `🎄 <span>${esc(t('title'))}</span>`;
