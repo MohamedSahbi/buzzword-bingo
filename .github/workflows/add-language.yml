@@ -56,7 +56,7 @@ jobs:
               return m && !/_No response_/.test(m[1]) ? m[1].trim() : "";
             };
             const b = process.env.ISSUE_BODY;
-            const code = (process.env.IN_CODE || field(b, "Language code")).toLowerCase().trim();
+            const code = (process.env.IN_CODE || field(b, "Language code")).trim().replace(/^([a-zA-Z]{2,3})(?:[-_]([a-zA-Z]{2}))?$/, (m, l, r) => l.toLowerCase() + (r ? "-" + r.toUpperCase() : ""));
             const name = (process.env.IN_NAME || field(b, "Language name")).replace(/[^\p{L} ()-]/gu, "").trim();
             const notes = (process.env.IN_NOTES || field(b, "Notes for the AI")).replace(/[\r\n]+/g, " ").slice(0, 500);
             if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code)) { console.error("Invalid language code: " + code); process.exit(1); }
