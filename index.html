@@ -200,7 +200,10 @@
 <script type="module">
   import { firebaseConfig } from './firebase-config.js';
   import { LANGUAGES, TOPIC_KEYS, translate, topicData, detectLanguage } from './languages/index.js';
-  const PICK_KEYS = [...TOPIC_KEYS, 'custom'];
+  // The Advent theme stays out of the main page (the Advent calendar is its own game, and two "Advent"s confused people).
+  // Christmas is seasonal: shown 15 Nov – 6 Jan. Existing rooms with those themes keep working (labels still exist).
+  const inSeason = (d => (d.getMonth() === 10 && d.getDate() >= 15) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
+  const PICK_KEYS = [...TOPIC_KEYS.filter(k => k !== 'advent' && (k !== 'christmas' || inSeason)), 'custom'];
   import { shareBar } from './share.js';
   import { canFullscreen, toggleFullscreen } from './fullscreen.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';

@@ -115,7 +115,9 @@ const indexUrl = new URL('../languages/index.js', import.meta.url);
 let index = readFileSync(indexUrl, 'utf8');
 const imports = [...index.matchAll(/^import \w+ from '\.\/\w+\.js';$/gm)];
 const last = imports[imports.length - 1];
-index = index.slice(0, last.index + last[0].length) + `\nimport ${code} from './${code}.js';` + index.slice(last.index + last[0].length);
-index = index.replace(/export const LANGUAGES = \{([^}]*)\};/, (_, list) => `export const LANGUAGES = {${list.trimEnd()}, ${code} };`);
+// Regional codes need a JS-safe name: ar-TN → arTN, registered as 'ar-TN': arTN (like pt-BR).
+const id = code.replace(/-(\w+)/, (_, r) => r.toUpperCase()), key = code.includes('-') ? `'${code}': ${id}` : code;
+index = index.slice(0, last.index + last[0].length) + `\nimport ${id} from './${code}.js';` + index.slice(last.index + last[0].length);
+index = index.replace(/export const LANGUAGES = \{([^}]*)\};/, (_, list) => `export const LANGUAGES = {${list.trimEnd()}, ${key} };`);
 writeFileSync(indexUrl, index);
 console.log(`✓ Wrote languages/${code}.js (${lang.label}, ${lang.dir}) and registered it.`);

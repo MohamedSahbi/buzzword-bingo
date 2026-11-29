@@ -105,7 +105,10 @@ jobs:
             echo "Edit \`languages/$CODE.js\` directly in this PR to fix anything. See docs/ADDING_A_LANGUAGE.md."
             if [ -n "$ISSUE" ]; then echo; echo "Closes #$ISSUE"; fi
           } > /tmp/pr-body.md
-          PR_URL=$(gh pr create --title "Add $NAME ($CODE) language" --body-file /tmp/pr-body.md --base "${{ github.event.repository.default_branch }}" --head "$BRANCH")
+          if ! gh pr create --title "Add $NAME ($CODE) language" --body-file /tmp/pr-body.md --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" > /tmp/pr-url 2>/tmp/pr-err; then
+            echo "::notice::GitHub Actions may not open pull requests in this repo (Settings → Actions → General → allow). Open it with one click: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1"; cat /tmp/pr-err; exit 0
+          fi
+          PR_URL=$(cat /tmp/pr-url)
           echo "Opened $PR_URL"
           if [ -n "$ISSUE" ]; then gh issue comment "$ISSUE" --body "The language agent opened $PR_URL for review."; fi
 

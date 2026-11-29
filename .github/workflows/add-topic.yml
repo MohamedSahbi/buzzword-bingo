@@ -97,7 +97,9 @@ jobs:
             echo
             echo "Edit \`languages/<code>.js\` directly in this PR to fix anything. See docs/ADDING_A_THEME.md."
           } > /tmp/pr-body.md
-          gh pr create --title "Add theme: $NAME ($KEY)" --body-file /tmp/pr-body.md --base "${{ github.event.repository.default_branch }}" --head "add-topic/$KEY"
+          if ! gh pr create --title "Add theme: $NAME ($KEY)" --body-file /tmp/pr-body.md --base "${{ github.event.repository.default_branch }}" --head "add-topic/$KEY" 2>/tmp/pr-err; then
+            echo "::notice::GitHub Actions may not open pull requests in this repo (Settings → Actions → General → allow). Open it with one click: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...add-topic/$KEY?expand=1"; cat /tmp/pr-err; exit 0
+          fi
 
       - name: Not finished yet
         if: failure() || steps.gen.outcome == 'failure'
