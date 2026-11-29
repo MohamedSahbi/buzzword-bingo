@@ -650,7 +650,10 @@
     const [pre, post = ''] = t('nextDoorIn', { n, time: '\u0001' }).split('\u0001');
     return `<div class="res-next"><span class="gift" aria-hidden="true">🎁</span><div class="txt">${esc(pre)}<span class="cd" id="nextCd" data-at="${at}">${esc(fmtLeft(at))}</span>${esc(post)}</div>${bell}</div>`;
   }
-  const fmtLeft = at => { const left = Math.max(0, at - Date.now()), h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60; return h ? `${h} h ${m} min` : `${m} min`; };
+  // "2 h 5 min" in the player's language (Intl units: "2 min" / "2 دقيقة" / "2分").
+  const fmtLeft = at => { const left = Math.max(0, at - Date.now()), h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60;
+    const u = (n, unit) => { try { return new Intl.NumberFormat(uiLang, { style: 'unit', unit, unitDisplay: 'short' }).format(n); } catch { return `${n} ${unit === 'hour' ? 'h' : 'min'}`; } };
+    return h ? `${u(h, 'hour')} ${u(m, 'minute')}` : u(m, 'minute'); };
   let nextCdTimer = 0;
   function tickNext() { clearInterval(nextCdTimer); const paint = () => { const e = $('nextCd'); if (!e?.isConnected) return clearInterval(nextCdTimer); e.textContent = fmtLeft(+e.dataset.at); }; nextCdTimer = setInterval(paint, 15000); }
   function remindCardHtml() {
