@@ -394,6 +394,7 @@
   import { firebaseConfig, vapidKey } from './firebase-config.js';
   import { needsInstall, pushSupported, isSubscribed, isBlocked, subscribe, updatePrefs, unsubscribe } from './push.js';
   import { openReport, reportText } from './report.js';
+  import { track } from './track.js';
   import { mountPredict } from './advent/predict.js';
   import { PREDICT_IDEAS } from './advent/predict-ideas.js';
   import { LANGUAGES, translate } from './languages/index.js';
@@ -514,6 +515,7 @@
   // Easter egg: shake the phone (or tap the title 5 times) for a blizzard; every 5th time, or on Christmas Eve, Santa flies by.
   let flurries = 0, lastFlurry = 0;
   function blizzard() {
+    if (!flurries) track('easter-egg-snow');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || Date.now() - lastFlurry < 1500) return; lastFlurry = Date.now(); flurries++;
     // A real blizzard: 160 extra flakes for a few seconds, plus a tiny buzz where the phone supports it (Android; no permission).
     const sn = $('snow'), extra = [];
@@ -580,6 +582,7 @@
   // Only a vague hint about the kind of game (never the content), when it opens, and one thing to do now.
   let peekTimer = null, shakes = 0;
   function peekDoor(n, el) {
+    if (!shakes) track('door-peek');
     el?.classList.remove('rattle'); void el?.offsetWidth; el?.classList.add('rattle'); try { sfx.msg(); } catch {}
     shakes++; const today = todayDoor(), next = doorNums().find(k => !unlocked(k)), at = releaseAt(n);
     $('pkTitle').textContent = String(n);
@@ -662,7 +665,7 @@
   }
   async function askReminders(btn) {
     if (needsInstall()) { $('iosSheet').classList.add('show'); return; }
-    try { const f = await firebase(); if (await subscribe({ ...f, vapidKey, prefs: { ...pushPrefs(), sample: t('pushDoor', { n: doorNums().find(isToday) || 1 }) } })) { if (btn?.isConnected) { btn.classList.add('on'); btn.textContent = `🔔 ${t('remindOn').replace(/\s*✓\s*$/, '')}`; } renderRemindMenu(); } else if (isBlocked()) { const c = $('remindCard'); if (c) c.outerHTML = remindCardHtml(); } } catch (e) { console.warn('reminders', e); }
+    try { const f = await firebase(); if (track('reminders-on'), await subscribe({ ...f, vapidKey, prefs: { ...pushPrefs(), sample: t('pushDoor', { n: doorNums().find(isToday) || 1 }) } })) { if (btn?.isConnected) { btn.classList.add('on'); btn.textContent = `🔔 ${t('remindOn').replace(/\s*✓\s*$/, '')}`; } renderRemindMenu(); } else if (isBlocked()) { const c = $('remindCard'); if (c) c.outerHTML = remindCardHtml(); } } catch (e) { console.warn('reminders', e); }
   }
   // One sheet for every reminder state: ask, manage (keep / turn off) or explain a browser block.
   function openSheet() {
@@ -701,6 +704,7 @@
   }
   // Side game: playable any day, also before 1 December and in practice mode. Scores stay on this device.
   function openAngel() {
+    track('nice-or-naughty');
     if (history.state?.door == null) history.pushState({ door: 'angel' }, '');
     stopGame(); stopGame = () => {}; $('playView').classList.remove('bingo-door', 'running', 'ended');
     const p = deedsFor(cal), v = $('playView'); $('calendarView').classList.add('hidden'); v.classList.remove('hidden'); document.body.classList.add('playing');
@@ -720,6 +724,7 @@
   let stopGame = () => {}, skipPredict = false;
   const predictDoor = () => doorNums().find(n => doorType(n) === 'predict');
   async function openDoor(n) {
+    track(`door-open-${doorType(n)}`);
     if (history.state?.door == null) history.pushState({ door: n }, '');
     $('playView').dataset.door = n;
     stopGame(); stopGame = () => {}; $('playView').classList.remove('bingo-door', 'running', 'ended');
@@ -768,6 +773,7 @@
     requestAnimationFrame(step);
   }
   function finishDoor(n, res, door) {
+    track(`door-finished-${door?.type || 'door'}${preview ? '-practice' : ''}${res?.bingo ? '-bingo' : ''}`);
     const onDay = isToday(n), parts = [...res.parts];
     if (onDay) {
       parts.push([t('b_onday'), 100]);
@@ -1141,6 +1147,7 @@
     live.unsub = D.onValue(D.ref(db, `live/${code}`), x => { const v = x.val(); if (!live || !v?.meta) return; live.meta = v.meta; live.players = v.players || {}; onLive?.(); });
   }
   async function createLive(n) {
+    track('live-round-created');
     const { D, db, uid } = await firebase(); let code;
     do { code = makeCode(); } while ((await D.get(D.ref(db, `live/${code}/meta`))).exists());
     await D.set(D.ref(db, `live/${code}/meta`), { host: uid, cal, door: n, practice: !seasonMode(), createdAt: Date.now() });
@@ -1186,7 +1193,7 @@
       do { code = [...crypto.getRandomValues(new Uint32Array(6))].map(x => chars[x % chars.length]).join(''); } while ((await D.get(D.ref(db, `teams/${code}/meta`))).exists());
       const last = Math.max(...doorNums().map(releaseAt));
       await D.set(D.ref(db, `teams/${code}/meta`), { name: ($('tName').value || t('teamPh')).trim().slice(0, 30), lang: cal, createdBy: uid, createdAt: Date.now(), expiresAt: Math.min(last + 14 * 864e5, Date.now() + 59 * 864e5) });
-      await connectTeam(code, { silent: true });
+      await connectTeam(code, { silent: true }); track('team-created');
     } catch (e) { teamError(e); } finally { btn.disabled = false; }
   };
   // Join with the duplicate-name check; the prompt is drawn into dupEl (next to whichever button was tapped).
@@ -1194,7 +1201,7 @@
     if (btn.disabled) return; btn.disabled = true; dupEl.classList.add('hidden'); $('teamErr').textContent = '';
     if (nameEl) { $('pName').value = nameEl.value; }
     try {
-      const res = await connectTeam(code, opt);
+      const res = await connectTeam(code, opt); if (!res?.dup) track('team-joined');
       if (res?.dup) {
         // Names are unique per team: ask for another one (an initial is enough).
         dupEl.innerHTML = `<p>${esc(t('nameTaken', { name: res.dup.name }))}</p>`; dupEl.classList.remove('hidden');

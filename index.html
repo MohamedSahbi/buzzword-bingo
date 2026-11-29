@@ -205,6 +205,7 @@
   import { canFullscreen, toggleFullscreen } from './fullscreen.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
   import { openReport, reportText } from './report.js';
+  import { track } from './track.js';
   import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
   import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, push, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
@@ -391,7 +392,7 @@
     els.editCustom.classList.toggle('hidden',!(els.topic.value==='custom'&&!room));
     els.createEditCustom.classList.toggle('hidden',els.createTopic.value!=='custom');
   }
-  function openCustom(ctx){ customCtx=ctx; const c=loadCustom(); els.customWords.value=c?c.words.join('\n'):''; els.customFree.value=c?c.free:''; els.customModal.classList.add('show'); updateCustomCount(); setTimeout(()=>els.customWords.focus(),0) }
+  function openCustom(ctx){ track('custom-bingo'); customCtx=ctx; const c=loadCustom(); els.customWords.value=c?c.words.join('\n'):''; els.customFree.value=c?c.free:''; els.customModal.classList.add('show'); updateCustomCount(); setTimeout(()=>els.customWords.focus(),0) }
   function updateCustomCount(){ const n=parseWords(els.customWords.value).length, ok=n>=CUSTOM_MIN; els.customCount.textContent=t('custom.count',{n,min:CUSTOM_MIN}); els.customCount.className=ok?'good':'bad'; els.customNeed.textContent=ok?'':t('custom.need',{min:CUSTOM_MIN}); els.customNeed.className=ok?'':'bad'; els.customSave.disabled=!ok }
   function closeCustom(saved){
     els.customModal.classList.remove('show');
@@ -432,14 +433,14 @@
     catch(e){setStatus('st.fbFailed','error',{err:errorText(e)});return false}
   }
   async function requireFirebase(){ if(db&&uid)return true; els.firebaseNotice.classList.remove('hidden');setStatus('st.needConfig','error');return false }
-  async function createRoom(){
+  async function createRoom(){ track('room-created');
     if(els.createTopic.value==='custom'&&!loadCustom()){openCustom('create');return} if(!await requireFirebase())return; const name=cleanName(); if(!name){setStatus('st.enterName','error');return} localStorage.setItem('bingoName',name);els.createRoom.disabled=true;
     try{ let code, snap; do{code=randomCode();snap=await get(ref(db,`rooms/${code}/meta`))}while(snap.exists()); const seed=crypto.randomUUID(); const now=Date.now(); const cust=els.createTopic.value==='custom'?loadCustom():null;
       await set(ref(db,`rooms/${code}/meta`),{hostId:uid,hostName:name,topic:els.createTopic.value,lang:els.createLang.value,mode:els.createMode.value,seed,createdAt:now,lastActive:serverTimestamp(),version:1,...(cust?{custom:{words:cust.words,free:cust.free||t('custom.freeDefault')}}:{})});
       await set(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:now,marks:{}}); els.createModal.classList.remove('show'); await connectRoom(code); await addActivity('act.created',{name})
     }catch(e){showError(e)}finally{els.createRoom.disabled=false}
   }
-  async function joinRoom(codeInput){
+  async function joinRoom(codeInput){ track('room-joined');
     if(!await requireFirebase())return; const name=cleanName(),code=cleanCode(codeInput||els.joinCode.value);if(!name){setStatus('st.enterName','error');return}if(code.length!==6){setStatus('st.enterCode','error');return}localStorage.setItem('bingoName',name);
     try{const snap=await get(ref(db,`rooms/${code}/meta`));if(!snap.exists()){setStatus('st.notFound','error');return}const others=(await get(ref(db,`rooms/${code}/players`))).val()||{};if(Object.entries(others).some(([id,p])=>id!==uid&&String(p.name||'').trim().toLowerCase()===name.trim().toLowerCase())){setStatus('st.nameTaken','error',{name});els.playerName.focus();els.playerName.select();return}await update(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:Date.now()});await connectRoom(code);await addActivity('act.joined',{name});touchRoom(true)}catch(e){showError(e)}
   }
