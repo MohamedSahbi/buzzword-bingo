@@ -504,7 +504,7 @@
   // ---- Report a problem (report.js: own texts, sheet and Firebase write) ----
   { const rl = document.getElementById('reportLink'); const paint = () => { rl.textContent = '🐞 ' + reportText()[0]; const fl = document.getElementById('faqLink'); fl.textContent = faqLabel(); };
     paint(); addEventListener('storage', paint); document.addEventListener('visibilitychange', paint);
-    rl.onclick = () => openReport({ where: 'main page' }); document.getElementById('faqLink').onclick = () => openFaq(); }
+    rl.onclick = () => openReport({ where: 'main page' }); document.getElementById('faqLink').onclick = () => openFaq({ section: 'bingo' }); }
   // ---- Phones: ☰ menu and bottom tabs ----
   const menuBtn = $('menuBtn'), topActions = $('topActions');
   function setMenu(open){ topActions.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '☰' }

@@ -1,7 +1,7 @@
 // "FAQ & privacy": a self-contained bottom sheet (own texts and styles) opened from both pages: openFaq().
 import { openReport } from './report.js';
 
-// Per language: [title, report-button label, [[question, answer] x 9]]. Last item is the playful teaser.
+// Per language: [title, report-button label, [[question, answer] x 9]]: 6 advent items, then broken / privacy / teaser (general).
 const TXT = {
   en: ['FAQ & privacy', 'Report a problem', [
     ['How do I play a door?', 'Open today’s door and look at your card. When a phrase from your card shows up in the chat, the voice captions or the emoji riddle, tap that square fast. The faster you tap, the more points; a wrong tap costs 10. A full line is a bingo!'],
@@ -144,22 +144,128 @@ const TXT = {
     ['Privacy', 'Geen account, geen e-mail, geen cookies, geen advertenties. We bewaren alleen wat het spel nodig heeft: een willekeurig anoniem ID, je gekozen bijnaam, je team en scores en, alleen als je herinneringen aanzet, een meldingstoken. Instellingen en soloscores blijven op je telefoon. Bezoeken worden anoniem geteld met GoatCounter (geen cookies, geen persoonsgegevens). Probleemmeldingen bevatten alleen je bericht, de pagina, je taal en je browsernaam en worden gesorteerd met Googles Gemini-AI, dus zet er geen namen of contactgegevens in. Teams verlopen na het seizoen; een team verlaten wist je gegevens.'],
     ['Psst…', 'Cadeautjes zijn om te schudden. 🎁']]],
 };
+// Main-game section per language: [[section headings: bingo, advent, general], [[q, a] x5], extra privacy sentence].
+const BINGO = {
+  en: [['🎯 Buzzword Bingo', '🎄 Advent calendar', '⚙️ General'], [
+    ['How do I play?', 'Pick a theme and keep the card open during a meeting, call or event. Tick a phrase when you hear it; a full line wins.'],
+    ['How do I play with others?', `Open “👥 Play together”, create a room and share the 6-letter code or the link, or join with a friend’s code. The host chooses one shared board or individual cards, and the first line wins live for everyone. Names must be unique in a room.`],
+    ['Can I use my own words?', 'Yes: choose ✏️ Custom and paste at least 24 phrases, one per line or separated by commas, plus an optional free square. In a room, the host’s words go to everyone.'],
+    ['Themes and languages', 'The website language and the card language can differ: change the website language with 🌐 and the card language when you pick a theme. In a room, the host sets the card language. New themes show up as tiles.'],
+    ['Print a card', 'Tap “Print / PDF” to print your card or save it as a PDF.']],
+    'On the main page, a room stores your nickname and ticked squares only while the room exists; ending it deletes everything, and idle rooms are deleted automatically after 24 hours.'],
+  cs: [['🎯 Buzzword Bingo', '🎄 Adventní kalendář', '⚙️ Obecné'], [
+    ['Jak se hraje?', 'Vyber téma a nech si kartu otevřenou na poradě, hovoru nebo akci. Když uslyšíš frázi, odškrtni ji; vyhrává plná řada.'],
+    ['Jak hrát s ostatními?', 'Otevři „👥 Hrát s ostatními“, vytvoř místnost a pošli ostatním šestimístný kód nebo odkaz, nebo se připoj kódem kamaráda. Hostitel zvolí společnou tabulku, nebo karty pro každého, a první řada vyhrává živě pro všechny. Jména v místnosti musí být jedinečná.'],
+    ['Můžu použít vlastní slova?', 'Ano: vyber ✏️ Vlastní a vlož alespoň 24 frází, každou na nový řádek nebo oddělené čárkami, plus volitelné volné políčko. V místnosti jdou hostitelova slova k ostatním.'],
+    ['Témata a jazyky', 'Jazyk webu a jazyk karty se mohou lišit: jazyk webu změníš přes 🌐, jazyk karty při výběru tématu. V místnosti jazyk karty určuje hostitel. Nová témata se objeví jako dlaždice.'],
+    ['Vytisknout kartu', 'Klepni na „Tisk / PDF“ a kartu vytiskni nebo ulož jako PDF.']],
+    'Místnosti na hlavní stránce ukládají přezdívku a odškrtnutá políčka jen po dobu, kdy místnost existuje; nečinné místnosti se po 24 hodinách mažou automaticky.'],
+  de: [['🎯 Buzzword-Bingo', '🎄 Adventskalender', '⚙️ Allgemein'], [
+    ['Wie spiele ich?', 'Wähle ein Thema und lass die Karte im Meeting, im Call oder bei der Veranstaltung offen. Hörst du eine Phrase, hak sie ab; eine volle Reihe gewinnt.'],
+    ['Wie spiele ich mit anderen?', 'Öffne „👥 Zusammen spielen“, erstelle einen Raum und teile den 6-stelligen Code oder den Link, oder tritt mit dem Code eines Freundes bei. Der Host wählt ein gemeinsames Brett oder einzelne Karten, und die erste Reihe gewinnt live für alle. Namen müssen im Raum einmalig sein.'],
+    ['Kann ich eigene Wörter nehmen?', 'Ja: Wähle ✏️ Eigenes und füge mindestens 24 Phrasen ein, eine pro Zeile oder durch Kommas getrennt, dazu optional ein Freifeld. In einem Raum gehen die Wörter des Hosts an alle.'],
+    ['Themen und Sprachen', 'Website-Sprache und Kartensprache können verschieden sein: Die Website-Sprache änderst du über 🌐, die Kartensprache bei der Themenwahl. In einem Raum legt der Host die Kartensprache fest. Neue Themen erscheinen als Kacheln.'],
+    ['Karte drucken', 'Tipp auf „Drucken / PDF“, um deine Karte zu drucken oder als PDF zu speichern.']],
+    'Räume auf der Hauptseite speichern deinen Spitznamen und die abgehakten Felder nur, solange der Raum existiert; inaktive Räume werden nach 24 Stunden automatisch gelöscht.'],
+  fr: [['🎯 Buzzword Bingo', '🎄 Calendrier de l’Avent', '⚙️ Général'], [
+    ['Comment jouer ?', 'Choisis un thème et garde la carte ouverte pendant une réunion, un appel ou un événement. Coche une phrase quand tu l’entends ; une ligne complète gagne.'],
+    ['Comment jouer avec d’autres ?', 'Ouvre « 👥 Jouer ensemble », crée une salle et partage le code à 6 lettres ou le lien, ou rejoins la salle d’un ami avec son code. L’hôte choisit un plateau commun ou une carte par joueur, et la première ligne gagne en direct pour tout le monde. Les noms doivent être uniques dans une salle.'],
+    ['Puis-je utiliser mes propres mots ?', 'Oui : choisis ✏️ Perso et colle au moins 24 phrases, une par ligne ou séparées par des virgules, plus une case libre facultative. Dans une salle, les mots de l’hôte sont pour tous.'],
+    ['Thèmes et langues', 'La langue du site et celle de la carte peuvent différer : change la langue du site avec 🌐 et celle de la carte en choisissant un thème. Dans une salle, c’est l’hôte qui fixe la langue de la carte. Les nouveaux thèmes apparaissent sous forme de tuiles.'],
+    ['Imprimer une carte', 'Touche « Imprimer / PDF » pour imprimer ta carte ou l’enregistrer en PDF.']],
+    'Sur la page principale, une salle ne conserve ton pseudo et tes cases cochées que tant qu’elle existe ; les salles inactives sont supprimées automatiquement au bout de 24 heures.'],
+  es: [['🎯 Bingo de palabras de moda', '🎄 Calendario de Adviento', '⚙️ General'], [
+    ['¿Cómo se juega?', 'Elige un tema y deja el cartón abierto durante una reunión, una llamada o un evento. Marca cada frase cuando la oigas; gana una línea completa.'],
+    ['¿Cómo juego con otros?', 'Abre “👥 Jugar juntos”, crea una sala y comparte el código de 6 letras o el enlace, o únete con el código de un amigo. El anfitrión elige un tablero compartido o un cartón para cada uno, y la primera línea gana en directo para todos. Los nombres deben ser únicos en la sala.'],
+    ['¿Puedo usar mis propias palabras?', 'Sí: elige ✏️ Personalizado y pega al menos 24 frases, una por línea o separadas por comas, y si quieres una casilla libre. En una sala, las palabras del anfitrión llegan a todos.'],
+    ['Temas e idiomas', 'El idioma del sitio y el del cartón pueden ser distintos: cambia el del sitio con 🌐 y el del cartón al elegir un tema. En una sala, el anfitrión fija el idioma del cartón. Los temas nuevos aparecen como fichas.'],
+    ['Imprimir un cartón', 'Toca “Imprimir / PDF” para imprimir tu cartón o guardarlo como PDF.']],
+    'En la página principal, una sala guarda tu apodo y las casillas marcadas solo mientras exista; las salas inactivas se borran solas a las 24 horas.'],
+  it: [['🎯 Buzzword Bingo', '🎄 Calendario dell’Avvento', '⚙️ Generale'], [
+    ['Come si gioca?', 'Scegli un tema e tieni la cartella aperta durante una riunione, una call o un evento. Segna una frase quando la senti; vince una linea completa.'],
+    ['Come gioco con altri?', 'Apri “👥 Gioca insieme”, crea una stanza e condividi il codice di 6 lettere o il link, oppure entra con il codice di un amico. L’host sceglie un tabellone condiviso o una cartella a testa, e la prima linea vince in diretta per tutti. I nomi devono essere unici nella stanza.'],
+    ['Posso usare parole mie?', 'Sì: scegli ✏️ Personalizzato e incolla almeno 24 frasi, una per riga o separate da virgole, più una casella libera facoltativa. In una stanza le parole dell’host arrivano a tutti.'],
+    ['Temi e lingue', 'La lingua del sito e quella della cartella possono essere diverse: cambia quella del sito con 🌐 e quella della cartella scegliendo un tema. In una stanza la lingua della cartella la decide l’host. I nuovi temi compaiono come riquadri.'],
+    ['Stampare una cartella', 'Tocca “Stampa / PDF” per stampare la cartella o salvarla come PDF.']],
+    'Nella pagina principale una stanza conserva il tuo soprannome e le caselle segnate solo finché esiste; le stanze inattive vengono eliminate automaticamente dopo 24 ore.'],
+  ar: [['🎯 بنغو العبارات الرنّانة', '🎄 تقويم المجيء', '⚙️ عام'], [
+    ['كيف ألعب؟', 'اختر موضوعاً وأبقِ البطاقة مفتوحة أثناء اجتماع أو مكالمة أو فعالية. ضع علامة على العبارة عندما تسمعها، والصف الكامل يفوز.'],
+    ['كيف ألعب مع الآخرين؟', 'افتح «👥 العب مع الآخرين» وأنشئ غرفة وشارك الرمز المكوّن من 6 أحرف أو الرابط، أو انضم برمز صديقك. يختار المضيف لوحة مشتركة أو بطاقة لكل لاعب، ويفوز أول صف مباشرةً أمام الجميع. يجب أن تكون الأسماء فريدة داخل الغرفة.'],
+    ['هل يمكنني استخدام كلماتي؟', 'نعم: اختر ✏️ مخصص والصق 24 عبارة على الأقل، واحدة في كل سطر أو مفصولة بفواصل، مع مربع مجاني اختياري. في الغرفة تصل كلمات المضيف إلى الجميع.'],
+    ['المواضيع واللغات', 'يمكن أن تختلف لغة الموقع عن لغة البطاقة: غيّر لغة الموقع من 🌐 ولغة البطاقة عند اختيار الموضوع. في الغرفة يحدد المضيف لغة البطاقة. تظهر المواضيع الجديدة على شكل بلاطات.'],
+    ['طباعة بطاقة', 'اضغط «طباعة / PDF» لطباعة بطاقتك أو حفظها بصيغة PDF.']],
+    'في الصفحة الرئيسية، تحفظ الغرفة اسمك المستعار والمربعات التي علّمتها طالما أن الغرفة قائمة فقط، وتُحذف الغرف الخاملة تلقائياً بعد 24 ساعة.'],
+  'pt-BR': [['🎯 Bingo de palavras da moda', '🎄 Calendário do Advento', '⚙️ Geral'], [
+    ['Como jogo?', 'Escolha um tema e deixe a cartela aberta numa reunião, call ou evento. Marque a frase quando ouvir; uma linha completa ganha.'],
+    ['Como jogo com outras pessoas?', 'Abra “👥 Jogar junto”, crie uma sala e compartilhe o código de 6 letras ou o link, ou entre com o código de um amigo. O anfitrião escolhe um quadro compartilhado ou uma cartela para cada um, e a primeira linha ganha ao vivo para todo mundo. Os nomes precisam ser únicos na sala.'],
+    ['Posso usar minhas próprias palavras?', 'Pode: escolha ✏️ Personalizado e cole pelo menos 24 frases, uma por linha ou separadas por vírgula, com uma casa livre opcional. Na sala, as palavras do anfitrião valem para todos.'],
+    ['Temas e idiomas', 'O idioma do site e o da cartela podem ser diferentes: troque o do site em 🌐 e o da cartela ao escolher um tema. Na sala, o anfitrião define o idioma da cartela. Temas novos aparecem como blocos.'],
+    ['Imprimir uma cartela', 'Toque em “Imprimir / PDF” para imprimir a cartela ou salvar em PDF.']],
+    'Na página principal, a sala guarda seu apelido e as casas marcadas só enquanto ela existir; salas paradas são apagadas automaticamente após 24 horas.'],
+  'pt-PT': [['🎯 Bingo de palavras da moda', '🎄 Calendário do Advento', '⚙️ Geral'], [
+    ['Como jogo?', 'Escolhe um tema e deixa o cartão aberto numa reunião, chamada ou evento. Assinala a frase quando a ouvires; uma linha completa ganha.'],
+    ['Como jogo com outras pessoas?', 'Abre “👥 Jogar com outros”, cria uma sala e partilha o código de 6 letras ou o link, ou entra com o código de um amigo. O anfitrião escolhe um quadro partilhado ou um cartão para cada um, e a primeira linha ganha em direto para todos. Os nomes têm de ser únicos na sala.'],
+    ['Posso usar as minhas palavras?', 'Podes: escolhe ✏️ Personalizado e cola pelo menos 24 frases, uma por linha ou separadas por vírgulas, com uma casa livre opcional. Na sala, as palavras do anfitrião valem para todos.'],
+    ['Temas e idiomas', 'O idioma do site e o do cartão podem ser diferentes: muda o do site em 🌐 e o do cartão ao escolher um tema. Na sala, o anfitrião define o idioma do cartão. Os temas novos aparecem como blocos.'],
+    ['Imprimir um cartão', 'Toca em “Imprimir / PDF” para imprimir o cartão ou guardá-lo em PDF.']],
+    'Na página principal, a sala guarda a tua alcunha e as casas assinaladas só enquanto existir; as salas inativas são apagadas automaticamente após 24 horas.'],
+  ja: [['🎯 バズワードビンゴ', '🎄 アドベントカレンダー', '⚙️ 全般'], [
+    ['遊び方は？', 'テーマを選び、会議や通話、イベント中にカードを開いておきます。言葉が聞こえたらチェック。1列そろえば勝ちです。'],
+    ['みんなで遊ぶには？', '「👥 みんなで遊ぶ」でルームを作り、6文字のコードかリンクを共有します。友だちのコードで参加もできます。ホストが全員共通のボードか人ごとのカードを選び、最初に1列そろえた人がみんなにリアルタイムで表示されます。ルーム内で名前はかぶれません。'],
+    ['自分の言葉も使えますか？', 'はい。✏️カスタムを選び、24個以上の言葉を1行ずつかカンマ区切りで貼り付けます。フリーマスは任意です。ルームではホストの言葉が全員に届きます。'],
+    ['テーマと言語', 'サイトの言語とカードの言語は別々にできます。サイトの言語は🌐から、カードの言語はテーマ選びのときに変えられます。ルームのカード言語はホストが決めます。新しいテーマはタイルとして増えていきます。'],
+    ['カードを印刷', '「印刷 / PDF」をタップすると、カードを印刷したりPDFで保存したりできます。']],
+    'トップページのルームは、ルームがある間だけニックネームとチェックしたマスを保存します。使われていないルームは24時間後に自動で削除されます。'],
+  ko: [['🎯 버즈워드 빙고', '🎄 어드벤트 캘린더', '⚙️ 일반'], [
+    ['어떻게 하나요?', '테마를 고르고 회의, 통화, 행사 중에 카드를 열어 두세요. 해당 문구가 들리면 체크하고, 한 줄을 완성하면 이겨요.'],
+    ['다른 사람과 같이 하려면?', '“👥 같이 하기”에서 방을 만들고 6글자 코드나 링크를 공유하세요. 친구의 코드로 참여할 수도 있어요. 방장이 모두 같은 판 또는 각자 카드를 정하고, 먼저 한 줄을 완성한 사람이 모두에게 실시간으로 보여요. 방 안에서 이름은 겹치면 안 돼요.'],
+    ['내가 만든 단어도 쓸 수 있나요?', '네. ✏️ 직접 만들기를 고르고 문구를 24개 이상 한 줄에 하나씩 또는 쉼표로 구분해 붙여넣으세요. 프리 칸은 선택이에요. 방에서는 방장의 단어가 모두에게 적용돼요.'],
+    ['테마와 언어', '사이트 언어와 카드 언어는 다르게 할 수 있어요. 사이트 언어는 🌐에서, 카드 언어는 테마를 고를 때 바꿔요. 방의 카드 언어는 방장이 정해요. 새 테마는 타일로 추가돼요.'],
+    ['카드 인쇄', '“인쇄 / PDF”를 누르면 카드를 인쇄하거나 PDF로 저장할 수 있어요.']],
+    '메인 페이지의 방은 방이 있는 동안에만 닉네임과 체크한 칸을 저장하고, 사용하지 않는 방은 24시간 뒤 자동으로 삭제돼요.'],
+  hi: [['🎯 बज़वर्ड बिंगो', '🎄 एडवेंट कैलेंडर', '⚙️ सामान्य'], [
+    ['कैसे खेलें?', 'कोई थीम चुनें और मीटिंग, कॉल या इवेंट के दौरान कार्ड खुला रखें। जब कोई वाक्यांश सुनाई दे तो उस पर टिक करें; पूरी लाइन भरने वाला जीतता है।'],
+    ['दूसरों के साथ कैसे खेलें?', '“👥 साथ में खेलें” खोलें, रूम बनाएँ और 6 अक्षरों का कोड या लिंक साझा करें, या किसी दोस्त के कोड से जुड़ें। होस्ट एक साझा बोर्ड या सबके अपने कार्ड चुनता है, और पहली लाइन सबके लिए लाइव जीत बन जाती है। रूम में हर नाम अलग होना चाहिए।'],
+    ['क्या मैं अपने शब्द इस्तेमाल कर सकता हूँ?', 'हाँ: ✏️ कस्टम चुनें और कम से कम 24 वाक्यांश चिपकाएँ, हर लाइन में एक या कॉमा से अलग, साथ में चाहें तो एक फ़्री खाना। रूम में होस्ट के शब्द सबके लिए लागू होते हैं।'],
+    ['थीम और भाषाएँ', 'वेबसाइट की भाषा और कार्ड की भाषा अलग हो सकती हैं: वेबसाइट की भाषा 🌐 से बदलें और कार्ड की भाषा थीम चुनते समय। रूम में कार्ड की भाषा होस्ट तय करता है। नई थीम टाइल के रूप में दिखती हैं।'],
+    ['कार्ड प्रिंट करें', '“प्रिंट / PDF” पर टैप करके अपना कार्ड प्रिंट करें या PDF में सहेजें।']],
+    'मुख्य पेज पर रूम आपका उपनाम और टिक किए खाने सिर्फ़ तब तक रखता है जब तक रूम मौजूद है; बेकार पड़े रूम 24 घंटे बाद अपने-आप हट जाते हैं।'],
+  fil: [['🎯 Buzzword Bingo', '🎄 Advent calendar', '⚙️ Pangkalahatan'], [
+    ['Paano maglaro?', 'Pumili ng tema at iwanang bukas ang card habang may meeting, tawag o event. I-tick ang parirala kapag narinig mo; ang buong linya ang panalo.'],
+    ['Paano maglaro kasama ang iba?', 'Buksan ang “👥 Maglaro nang sabay”, gumawa ng room at ibahagi ang 6-letrang code o link, o sumali gamit ang code ng kaibigan. Pipili ang host ng iisang board o kanya-kanyang card, at live na mananalo para sa lahat ang unang linya. Dapat kakaiba ang pangalan sa loob ng room.'],
+    ['Puwede ba ang sarili kong mga salita?', 'Oo: piliin ang ✏️ Sariling gawa at i-paste ang hindi bababa sa 24 na parirala, isa bawat linya o pinaghihiwalay ng kuwit, kasama ang opsyonal na libreng square. Sa room, ang mga salita ng host ang gagamitin ng lahat.'],
+    ['Mga tema at wika', 'Puwedeng magkaiba ang wika ng website at ng card: palitan ang wika ng website sa 🌐 at ang wika ng card kapag pumipili ng tema. Sa room, ang host ang magtatakda ng wika ng card. Lalabas bilang tiles ang mga bagong tema.'],
+    ['Mag-print ng card', 'I-tap ang “Print / PDF” para i-print ang card o i-save bilang PDF.']],
+    'Sa main page, itinatabi ng room ang nickname at mga na-tick na square mo habang may room lang; kusang binubura ang mga idle na room pagkalipas ng 24 oras.'],
+  nl: [['🎯 Buzzword Bingo', '🎄 Adventskalender', '⚙️ Algemeen'], [
+    ['Hoe speel ik?', 'Kies een thema en laat de kaart openstaan tijdens een vergadering, call of evenement. Vink een zin af als je hem hoort; een volle rij wint.'],
+    ['Hoe speel ik met anderen?', 'Open “👥 Samen spelen”, maak een kamer en deel de code van 6 letters of de link, of doe mee met de code van een vriend. De host kiest één gedeeld bord of een eigen kaart voor iedereen, en de eerste rij wint live voor iedereen. Namen moeten uniek zijn in een kamer.'],
+    ['Kan ik mijn eigen woorden gebruiken?', 'Ja: kies ✏️ Eigen en plak minstens 24 zinnen, één per regel of gescheiden door komma’s, plus eventueel een gratis vakje. In een kamer gaan de woorden van de host naar iedereen.'],
+    ['Thema’s en talen', 'De taal van de site en die van de kaart mogen verschillen: wijzig de sitetaal via 🌐 en de kaarttaal bij het kiezen van een thema. In een kamer bepaalt de host de kaarttaal. Nieuwe thema’s verschijnen als tegels.'],
+    ['Een kaart printen', 'Tik op “Printen / PDF” om je kaart af te drukken of als pdf op te slaan.']],
+    'Op de hoofdpagina bewaart een kamer je bijnaam en afgevinkte vakjes alleen zolang de kamer bestaat; inactieve kamers worden na 24 uur automatisch verwijderd.'],
+};
 TXT['nl-BE'] = TXT.nl;
+BINGO['nl-BE'] = BINGO.nl;
+const getB = lang => BINGO[lang] || BINGO[String(lang).split('-')[0]] || BINGO.en;
 const get = (lang = localStorage.getItem('bingoSiteLang') || document.documentElement.lang || 'en') =>
   TXT[lang] || TXT[String(lang).split('-')[0]] || TXT.en;
 export const faqLabel = lang => '❓ ' + get(lang)[0];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function openFaq() {
+export function openFaq(opts = {}) {
   const lang = localStorage.getItem('bingoSiteLang') || document.documentElement.lang || 'en';
   const [title, rep, items] = get(lang);
+  const [heads, bingo, privExtra] = getB(lang);
+  const first = opts.section === 'advent' ? 'advent' : 'bingo';
+  const general = items.slice(6).map(([q, a], i) => i === 1 ? [q, a + ' ' + privExtra] : [q, a]);
   let el = document.getElementById('faqSheet');
   if (!el) {
     const css = document.createElement('style');
     css.textContent = `#faqSheet{position:fixed;inset:0;background:#0d1f3666;display:none;align-items:flex-end;justify-content:center;z-index:95}#faqSheet.show{display:flex}
 #faqSheet .fq{width:min(520px,100%);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:#fff;color:#132433;border-radius:22px 22px 0 0;padding:14px 20px max(20px,env(safe-area-inset-bottom));animation:fqUp .25s ease-out;text-align:start}
-#faqSheet h2{margin:0 0 10px;font-size:20px;text-align:center}#faqSheet details{border-top:1px solid #e1e8ef;padding:10px 0}#faqSheet summary{cursor:pointer;font-weight:700;font-size:15px;list-style-position:inside}
+#faqSheet h2{margin:0 0 10px;font-size:20px;text-align:center}#faqSheet h3{margin:14px 0 2px;font-size:15px;font-weight:700;color:#4a6179}#faqSheet details{border-top:1px solid #e1e8ef;padding:10px 0}#faqSheet summary{cursor:pointer;font-weight:700;font-size:15px;list-style-position:inside}
 #faqSheet details p{margin:8px 0 2px;font-size:14px;line-height:1.5;color:#33465a}#faqSheet .fq-row{display:flex;gap:8px;justify-content:center;margin-top:12px;border-top:1px solid #e1e8ef;padding-top:14px}
 #faqSheet .fq-row button{padding:9px 14px;border-radius:12px;border:1px solid #c9d3de;background:#f3f6f9;font:inherit;font-size:14px;font-weight:600;color:#132433;cursor:pointer}
 @keyframes fqUp{from{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){#faqSheet .fq{animation:none}}`;
@@ -170,7 +276,10 @@ export function openFaq() {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') el.classList.remove('show'); });
   }
   el.dir = /^(ar|he|fa|ur)/.test(lang) ? 'rtl' : 'ltr';
-  el.innerHTML = `<div class="fq"><h2>❓ ${esc(title)}</h2>${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}<div class="fq-row"><button type="button" class="rp">🐞 ${esc(rep)}</button><button type="button" class="x">✕</button></div></div>`;
+  const secs = { bingo: [heads[0], bingo], advent: [heads[1], items.slice(0, 6)], general: [heads[2], general] };
+  const order = [first, ...['bingo', 'advent'].filter(k => k !== first), 'general'];
+  const det = ([q, a], open) => `<details${open ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`;
+  el.innerHTML = `<div class="fq"><h2>❓ ${esc(title)}</h2>${order.map((k, n) => `<h3>${esc(secs[k][0])}</h3>${secs[k][1].map((it, i) => det(it, n === 0 && i === 0)).join('')}`).join('')}<div class="fq-row"><button type="button" class="rp">🐞 ${esc(rep)}</button><button type="button" class="x">✕</button></div></div>`;
   el.querySelector('.x').onclick = () => el.classList.remove('show');
   el.querySelector('.rp').onclick = () => { el.classList.remove('show'); openReport({ where: location.pathname + ' faq' }); };
   el.classList.add('show');

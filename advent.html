@@ -695,7 +695,7 @@
     m.textContent = isSubscribed() ? `🔔 ${t('remindOn')}` : `🔔 ${t('remindBtn')}`; m.onclick = () => { setMenu?.(false); openSheet(); };
     $('iosTitle').textContent = t('iosTitle'); $('iosBody').textContent = t('iosBody'); $('ios1').textContent = t('ios1'); $('ios2').textContent = t('ios2'); $('ios3').textContent = t('ios3'); $('iosOk').textContent = t('gotIt');
   }
-  function renderFaqMenu() { $('faqMenu').textContent = faqLabel(uiLang); $('faqLink').textContent = faqLabel(uiLang); $('faqMenu').onclick = $('faqLink').onclick = () => { setMenu?.(false); openFaq(); }; }
+  function renderFaqMenu() { $('faqMenu').textContent = faqLabel(uiLang); $('faqLink').textContent = faqLabel(uiLang); $('faqMenu').onclick = $('faqLink').onclick = () => { setMenu?.(false); openFaq({ section: 'advent' }); }; }
   function renderReportMenu() { $('reportMenu').textContent = $('reportLink').textContent = '🐞 ' + reportText(uiLang)[0]; $('reportMenu').onclick = $('reportLink').onclick = () => { setMenu?.(false); const d = !$('playView').classList.contains('hidden') ? $('playView').dataset.door : ''; openReport({ where: `advent ${cal}${preview ? ' practice' : ''}${d ? ' door ' + d : ''}` }); }; }
   function renderAngelEntry() {
     const p = deedsFor(cal);
