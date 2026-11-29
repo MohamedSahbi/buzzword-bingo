@@ -31,8 +31,8 @@ function style() {
   .sharebar a,.sharebar button{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;transition:transform .12s}
   .sharebar a:hover,.sharebar button:hover{transform:translateY(-2px)}
   .sharetip{font-size:13px;font-weight:700;margin:4px 0 0;opacity:.85}.sharebar .native{background:#132433}.sharebar .image{background:#f2b84b}.sharebar .copy{background:#e9eef3;color:#132433}
-  .sharebar.compact{flex-wrap:nowrap;justify-content:center;gap:10px;margin:0}.sharebar.compact a,.sharebar.compact button.ic{width:44px;height:44px;flex:0 0 auto}
-  .sharebar.compact .cprimary{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:44px;border-radius:14px;background:#132433;font:inherit;font-weight:800;font-size:16px;padding:0 14px}.sharebar.compact .cprimary svg{flex:0 0 auto}
+  .sharebar.compact{flex-wrap:nowrap;justify-content:center;gap:8px;margin:0}.sharebar.compact a,.sharebar.compact button.ic{width:42px;height:42px;flex:0 0 auto}
+  .sharebar.compact .cprimary{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:42px;border-radius:14px;background:#132433;font:inherit;font-weight:800;font-size:16px;padding:0 14px}.sharebar.compact .cprimary svg{flex:0 0 auto}
   .sharebar a:focus-visible,.sharebar button:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}`;
   document.head.appendChild(s);
 }
