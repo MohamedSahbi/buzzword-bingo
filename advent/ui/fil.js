@@ -90,4 +90,5 @@ export default {
   dupName: "May {name} na sa team na ito. Ikaw ba iyon sa ibang telepono?",
   dupYes: "Oo, ako iyon",
   dupNo: "Gumamit ng ibang pangalan",
+  nameTaken: "May gumagamit na ng “{name}” dito. Magdagdag ng initial, hal. “{name} K.”",
 };

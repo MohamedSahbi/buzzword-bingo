@@ -68,6 +68,7 @@ export default {
     "st.enterName": "먼저 이름을 입력해 주세요.",
     "st.enterCode": "여섯 자리 방 코드를 입력해 주세요.",
     "st.notFound": "방을 찾을 수 없어요. 코드를 확인하고 다시 시도해 주세요.",
+    "st.nameTaken": "“{name}”은(는) 이미 사용 중이에요. “{name} K.”처럼 이니셜을 붙여 주세요.",
     "st.connected": "{code} 방에 연결됐어요.",
     "st.fbFailed": "Firebase 연결 실패: {err}",
     "st.invite": "{code} 방 초대를 받았어요. 이름을 입력하고 ‘방 참여하기’를 누르세요.",

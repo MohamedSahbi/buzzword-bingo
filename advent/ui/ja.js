@@ -90,4 +90,5 @@ export default {
   dupName: "このチームにはすでに{name}さんがいます。別のスマホのあなたですか？",
   dupYes: "はい、私です",
   dupNo: "別の名前にする",
+  nameTaken: "「{name}」はすでに使われています。「{name} K.」のようにイニシャルを足してください。",
 };

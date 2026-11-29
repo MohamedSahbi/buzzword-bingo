@@ -90,4 +90,5 @@ export default {
   dupName: "In questo team c'è già un {name}. Sei tu su un altro telefono?",
   dupYes: "Sì, sono io",
   dupNo: "Usa un altro nome",
+  nameTaken: "«{name}» è già usato qui. Aggiungi un’iniziale, es. «{name} K.»",
 };

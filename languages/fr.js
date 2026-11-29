@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Indiquez d’abord votre prénom.",
     "st.enterCode": "Saisissez le code à six caractères.",
     "st.notFound": "Salon introuvable. Vérifiez le code.",
+    "st.nameTaken": "« {name} » est déjà pris ici. Ajoutez une initiale, par ex. « {name} K. »",
     "st.connected": "Connecté au salon {code}.",
     "st.fbFailed": "Échec de connexion à Firebase : {err}",
     "st.invite": "Invitation au salon {code}. Indiquez votre prénom puis cliquez sur Rejoindre.",

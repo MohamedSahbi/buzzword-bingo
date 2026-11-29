@@ -90,4 +90,5 @@ export default {
   dupName: "이 팀에는 이미 {name}님이 있어요. 다른 휴대폰의 본인인가요?",
   dupYes: "네, 저예요",
   dupNo: "다른 이름 사용",
+  nameTaken: "“{name}”은(는) 이미 사용 중이에요. “{name} K.”처럼 이니셜을 붙여 주세요.",
 };

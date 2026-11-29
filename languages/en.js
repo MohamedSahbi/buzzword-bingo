@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Enter your name first.",
     "st.enterCode": "Enter the six-character room code.",
     "st.notFound": "Room not found. Check the code and try again.",
+    "st.nameTaken": "“{name}” is already taken here. Add an initial, e.g. “{name} K.”",
     "st.connected": "Connected to room {code}.",
     "st.fbFailed": "Firebase connection failed: {err}",
     "st.invite": "Invite detected for room {code}. Enter your name and select Join room.",

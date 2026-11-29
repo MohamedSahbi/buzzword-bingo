@@ -68,6 +68,7 @@ export default {
     "st.enterName": "اكتب اسمك أولاً.",
     "st.enterCode": "اكتب رمز الغرفة المكوّن من ستة أحرف.",
     "st.notFound": "لم يتم العثور على الغرفة. تحقق من الرمز.",
+    "st.nameTaken": "الاسم «{name}» مستخدم هنا بالفعل. أضف حرفًا، مثل «{name} ك.»",
     "st.connected": "تم الاتصال بالغرفة {code}.",
     "st.fbFailed": "فشل الاتصال بـ Firebase: {err}",
     "st.invite": "دعوة إلى الغرفة {code}. اكتب اسمك ثم اضغط انضمام.",

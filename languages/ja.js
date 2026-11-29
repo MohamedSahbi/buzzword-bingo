@@ -68,6 +68,7 @@ export default {
     "st.enterName": "先に名前を入力してください。",
     "st.enterCode": "6文字のルームコードを入力してください。",
     "st.notFound": "ルームが見つかりません。コードを確認してもう一度お試しください。",
+    "st.nameTaken": "「{name}」はすでに使われています。「{name} K.」のようにイニシャルを足してください。",
     "st.connected": "ルーム {code} に接続しました。",
     "st.fbFailed": "Firebase に接続できませんでした：{err}",
     "st.invite": "ルーム {code} への招待です。名前を入力して「ルームに参加」を押してください。",

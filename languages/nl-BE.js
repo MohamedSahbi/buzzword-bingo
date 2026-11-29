@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Vul eerst je naam in.",
     "st.enterCode": "Vul de kamercode van zes tekens in.",
     "st.notFound": "Kamer niet gevonden. Controleer de code en probeer opnieuw.",
+    "st.nameTaken": "“{name}” is hier al in gebruik. Voeg een initiaal toe, bijv. “{name} K.”",
     "st.connected": "Verbonden met kamer {code}.",
     "st.fbFailed": "Verbinding met Firebase mislukt: {err}",
     "st.invite": "Uitnodiging voor kamer {code}. Vul je naam in en kies Kamer binnengaan.",

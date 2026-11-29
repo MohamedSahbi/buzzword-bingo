@@ -441,7 +441,7 @@
   }
   async function joinRoom(codeInput){
     if(!await requireFirebase())return; const name=cleanName(),code=cleanCode(codeInput||els.joinCode.value);if(!name){setStatus('st.enterName','error');return}if(code.length!==6){setStatus('st.enterCode','error');return}localStorage.setItem('bingoName',name);
-    try{const snap=await get(ref(db,`rooms/${code}/meta`));if(!snap.exists()){setStatus('st.notFound','error');return}await update(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:Date.now()});await connectRoom(code);await addActivity('act.joined',{name});touchRoom(true)}catch(e){showError(e)}
+    try{const snap=await get(ref(db,`rooms/${code}/meta`));if(!snap.exists()){setStatus('st.notFound','error');return}const others=(await get(ref(db,`rooms/${code}/players`))).val()||{};if(Object.entries(others).some(([id,p])=>id!==uid&&String(p.name||'').trim().toLowerCase()===name.trim().toLowerCase())){setStatus('st.nameTaken','error',{name});els.playerName.focus();els.playerName.select();return}await update(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:Date.now()});await connectRoom(code);await addActivity('act.joined',{name});touchRoom(true)}catch(e){showError(e)}
   }
   async function connectRoom(code){
     disconnectListeners();roomCode=code;endedByMe=false;seenActivity=null; const roomRef=ref(db,`rooms/${code}`); const playerRef=ref(db,`rooms/${code}/players/${uid}`);

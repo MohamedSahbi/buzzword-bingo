@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Bitte zuerst deinen Namen eingeben.",
     "st.enterCode": "Bitte den sechsstelligen Raumcode eingeben.",
     "st.notFound": "Raum nicht gefunden. Bitte den Code prüfen.",
+    "st.nameTaken": "„{name}“ ist hier schon vergeben. Füg eine Initiale hinzu, z. B. „{name} K.“",
     "st.connected": "Mit Raum {code} verbunden.",
     "st.fbFailed": "Verbindung zu Firebase fehlgeschlagen: {err}",
     "st.invite": "Einladung für Raum {code} erkannt. Namen eingeben und auf Beitreten klicken.",

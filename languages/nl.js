@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Vul eerst je naam in.",
     "st.enterCode": "Vul de roomcode van zes tekens in.",
     "st.notFound": "Room niet gevonden. Controleer de code en probeer het opnieuw.",
+    "st.nameTaken": "“{name}” is hier al in gebruik. Voeg een initiaal toe, bijv. “{name} K.”",
     "st.connected": "Verbonden met room {code}.",
     "st.fbFailed": "Verbinding met Firebase mislukt: {err}",
     "st.invite": "Uitnodiging voor room {code}. Vul je naam in en kies Meedoen.",

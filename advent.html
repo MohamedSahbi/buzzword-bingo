@@ -1093,6 +1093,8 @@
     const { D, db, uid } = await firebase(); leaveLive();
     const offset = await new Promise(r => D.onValue(D.ref(db, '.info/serverTimeOffset'), x => r(x.val() || 0), { onlyOnce: true }));
     if (!(await D.get(D.ref(db, `live/${code}/meta`))).exists()) throw new Error(t('teamNotFound'));
+    const others = (await D.get(D.ref(db, `live/${code}/players`))).val() || {}, me = normName(myName());
+    if (Object.entries(others).some(([id, p]) => id !== uid && normName(p.name) === me)) throw new Error(t('nameTaken', { name: myName() }));
     live = { code, offset, uid, meta: null, players: {} };
     await D.set(D.ref(db, `live/${code}/players/${uid}`), { name: myName(), pts: 0, found: 0 });
     live.unsub = D.onValue(D.ref(db, `live/${code}`), x => { const v = x.val(); if (!live || !v?.meta) return; live.meta = v.meta; live.players = v.players || {}; onLive?.(); });
@@ -1153,9 +1155,9 @@
     try {
       const res = await connectTeam(code, opt);
       if (res?.dup) {
-        dupEl.innerHTML = `<p>${esc(t('dupName', { name: res.dup.name }))}</p><div class="row"><button class="btn primary" type="button" data-y>${esc(t('dupYes'))}</button><button class="btn" type="button" data-n>${esc(t('dupNo'))}</button></div>`; dupEl.classList.remove('hidden');
-        dupEl.querySelector('[data-y]').onclick = e => { e.target.disabled = true; tryJoin(code, btn, dupEl, nameEl, { force: true, sameAs: res.dup.uid }); };
-        dupEl.querySelector('[data-n]').onclick = () => { dupEl.classList.add('hidden'); const f = nameEl || $('pName'); f.focus(); f.select?.(); };
+        // Names are unique per team: ask for another one (an initial is enough).
+        dupEl.innerHTML = `<p>${esc(t('nameTaken', { name: res.dup.name }))}</p>`; dupEl.classList.remove('hidden');
+        const f = nameEl || $('pName'); f.focus(); f.select?.(); f.addEventListener('input', () => dupEl.classList.add('hidden'), { once: true });
       }
     } catch (e) { teamError(e); } finally { btn.disabled = false; }
   }

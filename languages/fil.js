@@ -69,6 +69,7 @@ export default {
     "st.enterName": "Ilagay muna ang pangalan mo.",
     "st.enterCode": "Ilagay ang anim na character na room code.",
     "st.notFound": "Hindi makita ang room. Tingnan ulit ang code at subukan muli.",
+    "st.nameTaken": "May gumagamit na ng “{name}” dito. Magdagdag ng initial, hal. “{name} K.”",
     "st.connected": "Konektado ka na sa room {code}.",
     "st.fbFailed": "Hindi makakonekta sa Firebase: {err}",
     "st.invite": "May invite para sa room {code}. Ilagay ang pangalan mo at piliin ang Sumali sa room.",

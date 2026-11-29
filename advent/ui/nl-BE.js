@@ -90,4 +90,5 @@ export default {
   dupName: "Er zit al een {name} in dit team. Ben jij dat op een andere gsm?",
   dupYes: "Ja, dat ben ik",
   dupNo: "Andere naam gebruiken",
+  nameTaken: "“{name}” is hier al in gebruik. Voeg een initiaal toe, bijv. “{name} K.”",
 };

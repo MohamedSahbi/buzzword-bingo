@@ -90,4 +90,5 @@ export default {
   dupName: "Ya hay un {name} en este equipo. ¿Eres tú en otro móvil?",
   dupYes: "Sí, soy yo",
   dupNo: "Usar otro nombre",
+  nameTaken: "«{name}» ya está en uso aquí. Añade una inicial, p. ej. «{name} K.»",
 };

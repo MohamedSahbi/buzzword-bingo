@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Inserisci prima il tuo nome.",
     "st.enterCode": "Inserisci il codice di sei caratteri.",
     "st.notFound": "Stanza non trovata. Controlla il codice.",
+    "st.nameTaken": "«{name}» è già usato qui. Aggiungi un’iniziale, es. «{name} K.»",
     "st.connected": "Connesso alla stanza {code}.",
     "st.fbFailed": "Connessione a Firebase non riuscita: {err}",
     "st.invite": "Invito alla stanza {code}. Inserisci il nome e clicca Entra.",

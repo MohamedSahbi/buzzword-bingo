@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Digite seu nome primeiro.",
     "st.enterCode": "Digite o código da sala de seis caracteres.",
     "st.notFound": "Sala não encontrada. Confira o código e tente de novo.",
+    "st.nameTaken": "“{name}” já está em uso aqui. Adicione uma inicial, ex.: “{name} K.”",
     "st.connected": "Conectado à sala {code}.",
     "st.fbFailed": "Falha na conexão com o Firebase: {err}",
     "st.invite": "Convite para a sala {code} detectado. Digite seu nome e clique em Entrar na sala.",

@@ -68,6 +68,7 @@ export default {
     "st.enterName": "Nejdřív zadejte své jméno.",
     "st.enterCode": "Zadejte šestimístný kód místnosti.",
     "st.notFound": "Místnost nenalezena. Zkontrolujte kód.",
+    "st.nameTaken": "Jméno „{name}“ už tu někdo má. Přidejte iniciálu, např. „{name} K.“",
     "st.connected": "Připojeno do místnosti {code}.",
     "st.fbFailed": "Připojení k Firebase selhalo: {err}",
     "st.invite": "Pozvánka do místnosti {code}. Zadejte jméno a klikněte na Připojit se.",
