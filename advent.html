@@ -884,20 +884,28 @@
     }
     function speakOrRead(text) {
       const useVoice = $('useVoice')?.checked;
-      const readTime = Math.max(2400, text.length * 65);
+      // Same calm pace as the chat: each line gets at least the time a chat message of that length would,
+      // or the time it takes to say it, plus a breath. Deterministic, so live rooms stay in sync.
+      const len = text.length, readTime = Math.max((900 + Math.min(2600, 600 + len * 35)) * 1.25, len * 72) + 900;
       if (!useVoice) { timer = setTimeout(next, readTime); return; }
-      if (live) { try { const u = new SpeechSynthesisUtterance(text); u.lang = C().locale; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} timer = setTimeout(next, readTime); return; }
+      if (live) { try { const u = voiceLine(text); speechSynthesis.speak(u); } catch {} timer = setTimeout(next, readTime); return; }
       try {
-        const u = new SpeechSynthesisUtterance(text); u.lang = C().locale;
-        const v = speechSynthesis.getVoices().find(v => C().voice.some(l => v.lang.replace('_', '-').toLowerCase().startsWith(l.toLowerCase())));
-        if (v) u.voice = v; u.rate = 0.98;
-        let moved = false; const go = () => { if (!moved) { moved = true; clearTimeout(timer); setTimeout(next, 350); } };
+        const u = voiceLine(text);
+        let moved = false; const go = () => { if (!moved) { moved = true; clearTimeout(timer); setTimeout(next, 900); } };
         u.onend = go; u.onerror = go; timer = setTimeout(go, readTime + 4000);
         speechSynthesis.speak(u); $('status').textContent = t('listenNow');
       } catch { timer = setTimeout(next, readTime); }
     }
+    // Pick the most natural voice for the calendar's language; robotic engines (eSpeak, "compact") only if nothing else.
+    function bestVoice() {
+      const vs = speechSynthesis.getVoices().filter(v => C().voice.some(l => v.lang.replace('_', '-').toLowerCase().startsWith(l.toLowerCase())));
+      const score = v => (/natural|neural|enhanced|premium|google|siri|online/i.test(v.name) ? 10 : 0) + (v.lang.replace('_', '-').toLowerCase() === String(C().locale).toLowerCase() ? 3 : 0) - (/espeak|compact|robot/i.test(v.name) ? 20 : 0);
+      return vs.sort((a, b) => score(b) - score(a))[0] ? { v: vs[0], good: score(vs[0]) > -10 } : null;
+    }
+    function voiceLine(text) { const u = new SpeechSynthesisUtterance(text); u.lang = C().locale; const b = bestVoice(); if (b) u.voice = b.v; u.rate = 1; return u; }
     if (door.type === 'listen' && voiceOk) {
-      const checkVoice = () => { const has = speechSynthesis.getVoices().some(v => C().voice.some(l => v.lang.replace('_', '-').toLowerCase().startsWith(l.toLowerCase()))); if (!has && speechSynthesis.getVoices().length) { $('useVoice').checked = false; $('useVoice').disabled = true; $('status').textContent = t('noVoice'); } };
+      // No voice, or only a robotic one: start with captions only (the switch stays available).
+      const checkVoice = () => { if (!speechSynthesis.getVoices().length) return; const b = bestVoice(); if (!b) { $('useVoice').checked = false; $('useVoice').disabled = true; $('status').textContent = t('noVoice'); } else if (!b.good) $('useVoice').checked = false; };
       checkVoice(); speechSynthesis.onvoiceschanged = checkVoice;
     }
     // Study phase: the card is veiled until Start, then players get a short look before the round begins.
