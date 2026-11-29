@@ -25,14 +25,18 @@ const example = LANGUAGES.cs; // a non-English example of "written for the cultu
 const safeNotes = notes.replace(/[`<>]/g, '').slice(0, 500);
 
 async function gemini(prompt) {
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+  let res;
+  try { res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.8 },
     }),
-  });
+  }); } catch (e) {   // network error or a reply that took too long: try the next model
+    const i = MODELS.indexOf(MODEL); if (i + 1 < MODELS.length) { console.log(`↪ ${MODEL}: ${e.cause?.code || e.message}, trying ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; return gemini(prompt); }
+    fail(`Gemini request failed: ${e.message}`);
+  }
   if (!res.ok) {
     const body = await res.text(), i = MODELS.indexOf(MODEL);
     if ((res.status === 404 || res.status === 429 || res.status >= 500) && i + 1 < MODELS.length) { console.log(`↪ ${MODEL}: ${res.status}, trying ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; await new Promise(r => setTimeout(r, 3000)); return gemini(prompt); }
@@ -58,7 +62,7 @@ Return JSON: {"label": "<the language's own name for itself, e.g. Polski>", "dir
 English UI strings:
 ${JSON.stringify(en.ui, null, 1)}`;
 
-const topicsPrompt = `You are writing word lists for a buzzword bingo game played by ${name} speakers (ISO "${code}").
+const topicsPrompt = (list) => `You are writing word lists for a buzzword bingo game played by ${name} speakers (ISO "${code}").
 Write phrases people in that culture actually say or know. Do NOT translate the English lists: use local office jargon
 (including English loanwords only where locals really use them), local customs, local food, films and TV shown at
 Christmas in those countries, local saints' days and markets. Prefer the most widely recognised culture for the language.
@@ -73,14 +77,17 @@ Topics:
 For each topic return "free": the single most typical phrase, prefixed with "★ ", and "words": 36 unique phrases,
 each at most ${'40'} characters, none equal to the free phrase.
 ${RULES}
-Return JSON: {"topics": {${TOPICS.map(t => `"${t}": {"free": "...", "words": [...]}`).join(', ')}}}
+Only these topics this time: ${list.join(", ")}.
+Return JSON: {"topics": {${list.map(t => `"${t}": {"free": "...", "words": [...]}`).join(', ')}}}
 
 Example of the style for Czech (culturally native, not translated):
 ${JSON.stringify({ christmas: example.topics.christmas, office: example.topics.office }, null, 1)}`;
 
 console.log(`Generating ${name} (${code}) with ${MODEL}…`);
-const [uiPart, topicPart] = await Promise.all([gemini(uiPrompt), gemini(topicsPrompt)]);
-let lang = { code, label: uiPart.label, dir: uiPart.dir, ui: uiPart.ui, topics: topicPart.topics };
+// Smaller requests (2–3 topics each) finish well inside the 5-minute response limit.
+const half = Math.ceil(TOPICS.length / 2);
+const [uiPart, tA, tB] = await Promise.all([gemini(uiPrompt), gemini(topicsPrompt(TOPICS.slice(0, half))), gemini(topicsPrompt(TOPICS.slice(half)))]);
+let lang = { code, label: uiPart.label, dir: uiPart.dir, ui: uiPart.ui, topics: { ...tA.topics, ...tB.topics } };
 
 let { errors, warnings } = validateLanguage(code, lang, en);
 if (errors.length) {
