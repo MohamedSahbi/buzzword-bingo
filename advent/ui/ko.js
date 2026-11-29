@@ -24,6 +24,7 @@ export default {
   nav_cal: '캘린더', nav_score: '점수 & 팀', menu: '메뉴',
   sound: '소리', soloScore: '내 점수',
   shareNative: "공유하기",
+  scoreDetails: "점수 상세",
   shareImage: "결과 이미지 저장",
   shareAttach: "이미지를 저장했어요. 게시물에 첨부하세요.",
   rotateTip: "팁: 휴대폰을 가로로 돌리면 채팅과 카드 전체를 한 번에 볼 수 있어요.",

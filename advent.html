@@ -87,13 +87,12 @@
   .unlock{display:block;width:100%;margin:12px 0 4px;font-size:16px;padding:12px;animation:pop .4s ease}
   .back-chip{display:inline-flex;align-items:center;gap:8px;border:0;background:#eef3f8;color:#132433;border-radius:999px;padding:6px 14px 6px 6px;font:inherit;font-weight:700;cursor:pointer;transition:background .15s}
   .back-chip:hover{background:#e2eaf2}.back-chip .arr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font-size:22px;line-height:1;box-shadow:0 1px 3px #0d22361f}
-  .result-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:14px}
+  .result-actions{display:grid;gap:10px}
   .act-primary,.act-secondary{border-radius:14px;padding:14px 12px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;transition:transform .1s,filter .15s}
   .act-primary{border:0;background:var(--berry);color:#fff;box-shadow:0 6px 16px #b3261e40}.act-primary:hover{filter:brightness(1.07)}
   .act-secondary{background:#fff;color:#132433;border:1.5px solid #cdd8e3}.act-secondary:hover{background:#f4f7fa}
   .act-primary:active,.act-secondary:active,.back-chip:active{transform:scale(.97)}
   .act-primary:focus-visible,.act-secondary:focus-visible,.back-chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  @media (max-width:420px){.result-actions{grid-template-columns:1fr}}
   .next-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #f2d48b;font-weight:700;color:#3a2500}
   .sheet{position:fixed;inset:0;background:#0d1f3666;display:none;align-items:flex-end;justify-content:center;z-index:70}.sheet.show{display:flex}
   .sheet-card{width:min(520px,100%);background:#fff;color:#132433;border-radius:22px 22px 0 0;padding:10px 22px max(20px,env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center;animation:sheetUp .28s ease-out}
@@ -167,8 +166,29 @@
   .stat small{display:block;font-size:11px;color:var(--muted)}
   .stat b{font-size:20px}
   .note{font-size:13px;color:var(--muted);min-height:20px;margin:8px 0 0}
-  .result{margin-top:14px;padding:14px;border-radius:14px;background:#fff6df;border:1px solid #f2d08a}
-  .result pre{white-space:pre-wrap;background:#fff;border-radius:10px;padding:10px;font-size:13px;margin:8px 0}
+  .result{margin-top:14px;display:grid;gap:14px}
+  .res-hero{position:relative;overflow:hidden;text-align:center;padding:20px 16px 18px;border-radius:18px;color:var(--snow);background:radial-gradient(120% 90% at 50% 0%,#1d4a70 0%,var(--night2) 55%,var(--night) 100%);box-shadow:inset 0 0 0 1px #f2b84b55}
+  .res-door{font-family:Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.02em;opacity:.9}
+  .res-score{font-family:Georgia,serif;font-weight:700;font-size:64px;line-height:1.05;color:var(--gold);font-variant-numeric:tabular-nums;margin:6px 0 2px;text-shadow:0 2px 14px #f2b84b55}
+  .res-score small{font-size:.42em;vertical-align:.5em;margin-inline-end:6px}
+  .res-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .res-pill{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:800;background:var(--gold);color:#3a2500;animation:pop .4s ease}
+  .res-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .res-chip{display:inline-flex;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#eef3f8;color:var(--ink)}.res-chip b{font-variant-numeric:tabular-nums}
+  .res-chip.pos b{color:#0f5132}.res-chip.neg{background:#fbeeed;color:#8a5a58}.res-chip.neg b{color:#a4413b}
+  .res-details{border:1px solid var(--line);border-radius:14px;background:#fbfdff}
+  .res-details summary{cursor:pointer;list-style:none;padding:11px 14px;font-weight:700;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}.res-details summary::-webkit-details-marker{display:none}
+  .res-details summary::after{content:'▾';transition:transform .2s}.res-details[open] summary::after{transform:rotate(180deg)}
+  .res-details dl{margin:0;padding:0 14px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px}.res-details dt{color:var(--ink)}.res-details dd{margin:0;text-align:end;font-weight:700;font-variant-numeric:tabular-nums}.res-details dd.neg{color:#a4413b}
+  .res-details dt.tot,.res-details dd.tot{border-top:1px solid var(--line);padding-top:8px;margin-top:2px;font-size:16px;font-family:Georgia,serif;font-weight:700}
+  .res-next{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#fff7e3,#ffeec2);border:1px solid #f2d48b;color:#3a2500;box-shadow:0 4px 12px #f2b84b26}
+  .res-next .gift{font-size:30px;line-height:1}.res-next .txt{flex:1;min-width:0;font-weight:700;font-size:14px}.res-next .cd{display:block;font-family:Georgia,serif;font-size:24px;color:#8a1d17;font-variant-numeric:tabular-nums;line-height:1.2}
+  .res-bell{flex:0 0 auto;border:1.5px solid #e3bd6a;background:#fff;color:#3a2500;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.res-bell.on{background:#e6f4ec;border-color:#9fd3b5;color:#0f5132}
+  .res-bell:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .result .muted{text-align:center}
+  .res-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.res-extra:has(>:only-child){grid-template-columns:1fr}
+  .res-gold{border:0;background:var(--gold);color:#3a2500;box-shadow:0 4px 12px #f2b84b55}
+  @media (min-width:700px) and (orientation:landscape){.res-score{font-size:72px}}
   .boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
   .box{min-height:96px;border-radius:12px;border:2px dashed #b9c7d3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;position:relative;color:var(--muted);font-size:26px;overflow:hidden}
   .box.done{border:0;color:var(--fg)}
@@ -614,7 +634,7 @@
   // Link shared with results: the calendar in the same culture (never a door's content).
   const shareUrl = () => { const u = new URL(location.origin + location.pathname); u.searchParams.set('lang', cal); return u.href; };
   const footer = () => (location.host + location.pathname).replace(/\/(advent\.html)?$/, '');
-  const shareTo = (el, text, card = null) => shareBar(el, { text, url: shareUrl(), card: card && { footer: footer(), ...card }, labels: { share: esc(t('shareNative')), copy: esc(t('share')), copied: esc(t('copied')), image: esc(t('shareImage')), attachText: t('shareAttach') } });
+  const shareTo = (el, text, card = null, compact = false) => shareBar(el, { compact, text, url: shareUrl(), card: card && { footer: footer(), ...card }, labels: { share: esc(t('shareNative')), copy: esc(t('share')), copied: esc(t('copied')), image: esc(t('shareImage')), attachText: t('shareAttach') } });
   // The side game is a reward, never a rival to today's door: in season its banner only shows once today's door
   // is played (the result screen unlocks it). It is always reachable, quietly, from the ☰ menu.
   const todayDoor = () => (seasonMode() || preview) ? doorNums().find(isToday) : null;
@@ -625,18 +645,21 @@
   // Next step right under the score: when the next door opens, with the bell next to it.
   function nextLineHtml() {
     const at = nextRelease(), n = at ? doorNums().find(d => releaseAt(d) === at) : null;
-    const left = at ? at - Date.now() : 0, h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60;
-    const when = n ? `<span>🎁 ${esc(t('nextDoorIn', { n, time: h ? `${h} h ${m} min` : `${m} min` }))}</span>` : '';
-    const bell = !remindAvailable() ? '' : isSubscribed() ? `<b class="ok-txt">${esc(t('remindOn'))}</b>` : isBlocked() ? '' : `<button class="btn primary" id="remindBtn" type="button">🔔 ${esc(t('remindBtn'))}</button>`;
-    return when || bell ? `<div class="next-line">${when}${bell}</div>` : '';
+    const bell = !remindAvailable() ? '' : isBlocked() && !isSubscribed() ? '' : `<button class="res-bell${isSubscribed() ? ' on' : ''}" id="remindBtn" type="button">🔔 ${esc(isSubscribed() ? t('remindOn').replace(/\s*✓\s*$/, '') : t('remindBtn'))}</button>`;
+    if (!n) return bell ? `<div class="res-next"><div class="txt"></div>${bell}</div>` : '';
+    const [pre, post = ''] = t('nextDoorIn', { n, time: '\u0001' }).split('\u0001');
+    return `<div class="res-next"><span class="gift" aria-hidden="true">🎁</span><div class="txt">${esc(pre)}<span class="cd" id="nextCd" data-at="${at}">${esc(fmtLeft(at))}</span>${esc(post)}</div>${bell}</div>`;
   }
+  const fmtLeft = at => { const left = Math.max(0, at - Date.now()), h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60; return h ? `${h} h ${m} min` : `${m} min`; };
+  let nextCdTimer = 0;
+  function tickNext() { clearInterval(nextCdTimer); const paint = () => { const e = $('nextCd'); if (!e?.isConnected) return clearInterval(nextCdTimer); e.textContent = fmtLeft(+e.dataset.at); }; nextCdTimer = setInterval(paint, 15000); }
   function remindCardHtml() {
     return '';
     return `<div class="remind" id="remindCard"><span class="ic">🔔</span><div class="grow"><b>${esc(t('remindTitle'))}</b><span>${esc(isBlocked() ? t('remindDenied') : t('remindBody'))}</span></div>${isBlocked() ? '' : `<button class="btn primary" id="remindBtn" type="button">${esc(t('remindBtn'))}</button>`}</div>`;
   }
   async function askReminders(btn) {
     if (needsInstall()) { $('iosSheet').classList.add('show'); return; }
-    try { const f = await firebase(); if (await subscribe({ ...f, vapidKey, prefs: { ...pushPrefs(), sample: t('pushDoor', { n: doorNums().find(isToday) || 1 }) } })) { if (btn?.isConnected) { btn.outerHTML = `<b class="ok-txt">${esc(t('remindOn'))}</b>`; } renderRemindMenu(); } else if (isBlocked()) { const c = $('remindCard'); if (c) c.outerHTML = remindCardHtml(); } } catch (e) { console.warn('reminders', e); }
+    try { const f = await firebase(); if (await subscribe({ ...f, vapidKey, prefs: { ...pushPrefs(), sample: t('pushDoor', { n: doorNums().find(isToday) || 1 }) } })) { if (btn?.isConnected) { btn.classList.add('on'); btn.textContent = `🔔 ${t('remindOn').replace(/\s*✓\s*$/, '')}`; } renderRemindMenu(); } else if (isBlocked()) { const c = $('remindCard'); if (c) c.outerHTML = remindCardHtml(); } } catch (e) { console.warn('reminders', e); }
   }
   // One sheet for every reminder state: ask, manage (keep / turn off) or explain a browser block.
   function openSheet() {
@@ -657,7 +680,7 @@
     localStorage.setItem('bbAskN', asks + 1); localStorage.setItem('bbAskAt', Date.now());
     setTimeout(openSheet, 1400);
   }
-  function wireRemind() { const b = $('remindBtn'); if (b) b.onclick = () => askReminders(b); }
+  function wireRemind() { const b = $('remindBtn'); if (b) b.onclick = () => { if (b.classList.contains('res-bell')) openSheet(); else askReminders(b); }; }
   function renderRemindMenu() {
     const bb = $('bellBtn'); if (bb) { bb.classList.toggle('hidden', !remindAvailable()); bb.classList.toggle('on', isSubscribed()); bb.title = isSubscribed() ? t('remindOn') : t('remindBtn'); }
     const m = $('remindMenu'); if (!m) return; m.classList.toggle('hidden', !remindAvailable());
@@ -735,6 +758,12 @@
   let popping = false;
   function closeDoor() { if (history.state?.door != null && !popping) { popping = true; history.back(); return; } popping = false; stopGame(); stopGame = () => {}; leaveLive(); exitFullscreen(); document.body.classList.remove('playing'); $('playView').classList.add('hidden'); $('calendarView').classList.remove('hidden'); simTick(); renderBanner(); tickCountdown(); renderAngelEntry(); renderRemindMenu(); renderDoors(); renderSolo(); renderTeam(); }
   // Score = game parts + on-the-day bonus + streak bonus (10 per consecutive earlier door also played on its day, max 50).
+  function countUp(el, to) {
+    if (!el || to < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t0 = performance.now(), D = 900; el.textContent = '0';
+    const step = now => { if (!el.isConnected) return; const k = Math.min(1, (now - t0) / D); el.textContent = String(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
   function finishDoor(n, res, door) {
     const onDay = isToday(n), parts = [...res.parts];
     if (onDay) {
@@ -750,9 +779,18 @@
     else if (!seasonMode()) pushPracticeScore(n, total);   // practice: test the team board before the season (best run counts)
     sfx.bell();
     const share = `🎄 ${t('title')} · ${C().label} · ${n}.\n${door.shareLine}\n⭐ ${total}`;
-    $('result').innerHTML = `<div class="result"><b style="font-size:18px">${esc(t('result', { n, pts: total }))}</b><table class="bd">${parts.filter(([, v]) => v).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v > 0 ? '+' : ''}${v}</td></tr>`).join('')}<tr class="tot"><td>${esc(t('total'))}</td><td>${total}</td></tr></table>${nextLineHtml()}${!first && seasonMode() ? `<div class="muted">${esc(t('firstOnly'))}</div>` : ''}<pre>${esc(share)}</pre><div id="shareBox"></div>${remindCardHtml()}${onDay ? `<button class="btn gold unlock" id="bonusGame">🎁 ${esc(deedsFor(cal).title)} ▶</button>` : ''}<div class="result-actions"><button class="act-primary" id="back2" type="button">🎄 ${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button><button class="act-secondary" id="again" type="button">↻ ${esc(t('replay'))}</button></div></div>`;
+    const shown = parts.filter(([, v]) => v), fmt = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}`;
+    const has = k => parts.some(([l, v]) => l === t(k) && v > 0);
+    const pills = [has('b_bingo') && `🎉 ${t('b_bingo')}`, has('b_full') && `🃏 ${t('b_full')}`, has('b_star') && t('b_star')].filter(Boolean);
+    const chips = [...shown].sort((x, y) => Math.abs(y[1]) - Math.abs(x[1])).slice(0, 3);
+    $('result').innerHTML = `<div class="result"><div class="res-hero" aria-label="${esc(t('result', { n, pts: total }))}"><div class="res-door">🎁 ${n}. · ${esc(t('t_' + (door.type || 'predict')))}</div><div class="res-score"><small>⭐</small><span id="resScore">${total}</span></div>${pills.length ? `<div class="res-pills">${pills.map(x => `<span class="res-pill">${esc(x)}</span>`).join('')}</div>` : ''}</div>
+      ${chips.length ? `<div class="res-chips">${chips.map(([k, v]) => `<span class="res-chip ${v < 0 ? 'neg' : 'pos'}">${esc(k)} <b>${fmt(v)}</b></span>`).join('')}</div>` : ''}
+      <details class="res-details"><summary>${esc(t('scoreDetails'))}</summary><dl>${shown.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="${v < 0 ? 'neg' : ''}">${fmt(v)}</dd>`).join('')}<dt class="tot">${esc(t('total'))}</dt><dd class="tot">${total}</dd></dl></details>
+      ${nextLineHtml()}${!first && seasonMode() ? `<div class="muted">${esc(t('firstOnly'))}</div>` : ''}<div id="shareBox"></div>${remindCardHtml()}
+      <div class="result-actions"><button class="act-primary" id="back2" type="button">🎄 ${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button><div class="res-extra">${onDay ? `<button class="act-secondary res-gold" id="bonusGame" type="button">🎁 ${esc(deedsFor(cal).title)}</button>` : ''}<button class="act-secondary" id="again" type="button">↻ ${esc(t('replay'))}</button></div></div></div>`;
+    countUp($('resScore'), total); tickNext();
     if (!$('joinKeep')) $('result').insertAdjacentHTML('beforeend', '<div id="joinKeep"></div>'); renderLiveJoin();
-    shareTo($('shareBox'), share, { kicker: `🎄 ${t('title')} · ${C().label}`, title: `${n}. · ${t('t_' + (door.type || 'predict'))}`, big: String(total), bigLabel: '⭐', lines: String(door.shareLine || '').split('\n').slice(0, 7) });
+    shareTo($('shareBox'), share, { kicker: `🎄 ${t('title')} · ${C().label}`, title: `${n}. · ${t('t_' + (door.type || 'predict'))}`, big: String(total), bigLabel: '⭐', lines: String(door.shareLine || '').split('\n').slice(0, 7) }, true);
     $('again').onclick = () => openDoor(n); $('back2').onclick = closeDoor; wireRemind(); maybeAskSheet(); if ($('bonusGame')) $('bonusGame').onclick = openAngel;
     $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (onDay) setTimeout(() => magic($('result').firstChild, parts.length > res.parts.length + 1), 600);   // big burst when a streak bonus was added

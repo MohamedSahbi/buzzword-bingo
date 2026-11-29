@@ -24,6 +24,7 @@ export default {
   sound: 'Suono', soloScore: 'Il tuo punteggio',
   nav_cal: 'Calendario', nav_score: 'Punti e squadra', menu: 'Menu',
   shareNative: "Condividi",
+  scoreDetails: "Dettaglio punti",
   shareImage: "Salva l’immagine del risultato",
   shareAttach: "Immagine salvata: allegala al tuo post.",
   rotateTip: "Consiglio: gira il telefono in orizzontale per vedere chat e cartella insieme.",

@@ -24,6 +24,7 @@ export default {
   sound: 'Ton', soloScore: 'Deine Punkte',
   nav_cal: 'Kalender', nav_score: 'Punkte & Team', menu: 'Menü',
   shareNative: "Teilen",
+  scoreDetails: "Punktedetails",
   shareImage: "Ergebnis als Bild speichern",
   shareAttach: "Bild gespeichert: Häng es an deinen Beitrag an.",
   rotateTip: "Tipp: Dreh dein Handy quer, dann siehst du Chat und ganze Karte zugleich.",

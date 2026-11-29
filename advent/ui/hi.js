@@ -24,6 +24,7 @@ export default {
   sound: 'आवाज़', soloScore: 'आपका स्कोर',
   nav_cal: 'कैलेंडर', nav_score: 'स्कोर और टीम', menu: 'मेन्यू',
   shareNative: "शेयर करें",
+  scoreDetails: "स्कोर का ब्योरा",
   shareImage: "रिज़ल्ट की इमेज सेव करें",
   shareAttach: "इमेज सेव हो गई: इसे अपनी पोस्ट में अटैच करें।",
   rotateTip: "टिप: फ़ोन को आड़ा कर लें, चैट और पूरा कार्ड एक साथ दिखेगा।",

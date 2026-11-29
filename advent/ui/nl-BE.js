@@ -1,6 +1,7 @@
 // Vlaams (België): Advent calendar interface text (same keys as ADVENT_UI.en in advent/ui.js).
 export default {
   shareNative: 'Delen',
+  scoreDetails: "Scoredetails",
   shareAttach: 'Afbeelding bewaard: voeg ze toe aan je bericht.',
   shareImage: 'Resultaat als afbeelding bewaren',
   title: 'Adventskalender', back: '← Buzzword Bingo', culture: 'Kalender',

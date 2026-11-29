@@ -24,6 +24,7 @@ export default {
   sound: 'الصوت', soloScore: 'نتيجتك',
   nav_cal: 'الروزنامة', nav_score: 'النتيجة والفريق', menu: 'القائمة',
   shareNative: "مشاركة",
+  scoreDetails: "تفاصيل النقاط",
   shareImage: "حفظ صورة النتيجة",
   shareAttach: "تم حفظ الصورة: أرفقها بمنشورك.",
   rotateTip: "نصيحة: أدر هاتفك أفقيًا لترى المحادثة والبطاقة كاملة معًا.",

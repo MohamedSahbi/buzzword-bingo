@@ -24,6 +24,7 @@ export default {
   sound: 'Geluid', soloScore: 'Jouw score',
   nav_cal: 'Kalender', nav_score: 'Score & team', menu: 'Menu',
   shareNative: 'Delen',
+  scoreDetails: "Scoredetails",
   shareImage: 'Resultaat als afbeelding opslaan',
   shareAttach: 'Afbeelding opgeslagen: voeg hem toe aan je bericht.',
   rotateTip: "Tip: draai je telefoon op zijn kant, dan zie je de chat en de hele kaart tegelijk.",

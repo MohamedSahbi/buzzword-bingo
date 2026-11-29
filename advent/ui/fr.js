@@ -24,6 +24,7 @@ export default {
   sound: 'Son', soloScore: 'Votre score',
   nav_cal: 'Calendrier', nav_score: 'Score et équipe', menu: 'Menu',
   shareNative: "Partager",
+  scoreDetails: "Détail des points",
   shareImage: "Enregistrer l’image du résultat",
   shareAttach: "Image enregistrée : joignez-la à votre publication.",
   rotateTip: "Astuce : tournez votre téléphone à l’horizontale pour voir la conversation et toute la grille.",

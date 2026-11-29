@@ -24,6 +24,7 @@ export default {
   sound: 'Som', soloScore: 'Sua pontuação',
   nav_cal: 'Calendário', nav_score: 'Placar e time', menu: 'Menu',
   shareNative: "Compartilhar",
+  scoreDetails: "Detalhes da pontuação",
   shareImage: "Salvar imagem do resultado",
   shareAttach: "Imagem salva: anexe ao seu post.",
   rotateTip: "Dica: vire o celular na horizontal para ver a conversa e a cartela inteira.",

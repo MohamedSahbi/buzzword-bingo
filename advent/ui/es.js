@@ -24,6 +24,7 @@ export default {
   nav_cal: 'Calendario', nav_score: 'Puntos y equipo', menu: 'Menú',
   sound: 'Sonido', soloScore: 'Tu puntuación',
   shareNative: "Compartir",
+  scoreDetails: "Detalle de puntos",
   shareImage: "Guardar imagen del resultado",
   shareAttach: "Imagen guardada: adjúntala a tu publicación.",
   rotateTip: "Consejo: gira el móvil en horizontal para ver el chat y todo el cartón a la vez.",

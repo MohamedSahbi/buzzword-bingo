@@ -24,6 +24,7 @@ export default {
   sound: '音', soloScore: 'あなたの得点',
   nav_cal: 'カレンダー', nav_score: 'スコアとチーム', menu: 'メニュー',
   shareNative: "シェア",
+  scoreDetails: "スコアの内訳",
   shareImage: "結果を画像で保存",
   shareAttach: "画像を保存しました。投稿に添付してください。",
   rotateTip: "ヒント：スマホを横向きにすると、チャットとカード全体が同時に見られます。",

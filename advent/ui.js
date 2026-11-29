@@ -18,6 +18,7 @@ export const ADVENT_UI = {
   ja, 'pt-BR': ptBR, 'pt-PT': ptPT, hi, fr, de, it, ar, fil, ko, nl, 'nl-BE': nlBE, es,
   en: {
     shareNative: 'Share',
+    scoreDetails: 'Score details',
     nameTaken: "“{name}” is already taken here. Add an initial, e.g. “{name} K.”",
     leaveTitle: "Leave this round?",
     leaveBody: "Your score for this door won’t count.",
@@ -111,6 +112,7 @@ export const ADVENT_UI = {
   },
   cs: {
     shareNative: 'Sdílet',
+    scoreDetails: 'Detail bodů',
     nameTaken: "Jméno „{name}“ už tu někdo má. Přidejte iniciálu, např. „{name} K.“",
     leaveTitle: "Opustit toto kolo?",
     leaveBody: "Skóre za toto okénko se nezapočítá.",

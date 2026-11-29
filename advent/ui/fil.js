@@ -24,6 +24,7 @@ export default {
   sound: 'Tunog', soloScore: 'Iskor mo',
   nav_cal: 'Kalendaryo', nav_score: 'Iskor at team', menu: 'Menu',
   shareNative: "I-share",
+  scoreDetails: "Detalye ng puntos",
   shareImage: "I-save ang result image",
   shareAttach: "Na-save ang picture: i-attach mo sa post mo.",
   rotateTip: "Tip: ipahiga ang phone para makita mo ang chat at buong card nang sabay.",

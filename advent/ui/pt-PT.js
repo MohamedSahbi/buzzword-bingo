@@ -24,6 +24,7 @@ export default {
   sound: 'Som', soloScore: 'A tua pontuação',
   nav_cal: 'Calendário', nav_score: 'Pontos e equipa', menu: 'Menu',
   shareNative: "Partilhar",
+  scoreDetails: "Detalhe dos pontos",
   shareImage: "Guardar imagem do resultado",
   shareAttach: "Imagem guardada: anexa-a à tua publicação.",
   rotateTip: "Dica: roda o telemóvel na horizontal para veres a conversa e o cartão inteiro.",
