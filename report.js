@@ -21,6 +21,7 @@ const TXT = {
   nl: ['Probleem melden', 'Wat gebeurde er? Wat had je verwacht?', 'Versturen', 'Bedankt! We lezen elke melding.', 'Er ging iets mis. Probeer het opnieuw.', 'Annuleren', "We sturen alleen je bericht, deze pagina, je taal en de naam van je browser. Vermeld geen namen of contactgegevens."],
 };
 TXT['nl-BE'] = TXT.nl;
+TXT['ar-TN'] = TXT.fr;   // Tunisian (Latin letters): French texts
 export const reportText = (lang = localStorage.getItem('bingoSiteLang') || document.documentElement.lang || 'en') =>
   TXT[lang] || TXT[String(lang).split('-')[0]] || TXT.en;
 

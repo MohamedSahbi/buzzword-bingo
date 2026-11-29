@@ -247,6 +247,8 @@ const BINGO = {
 };
 TXT['nl-BE'] = TXT.nl;
 BINGO['nl-BE'] = BINGO.nl;
+// Tunisian is written in Latin letters (Tounsi); its readers also read French, so the FAQ shows the French text.
+TXT['ar-TN'] = TXT.fr; BINGO['ar-TN'] = BINGO.fr;
 const getB = lang => BINGO[lang] || BINGO[String(lang).split('-')[0]] || BINGO.en;
 const get = (lang = localStorage.getItem('bingoSiteLang') || document.documentElement.lang || 'en') =>
   TXT[lang] || TXT[String(lang).split('-')[0]] || TXT.en;
@@ -275,7 +277,7 @@ export function openFaq(opts = {}) {
     el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') el.classList.remove('show'); });
   }
-  el.dir = /^(ar|he|fa|ur)/.test(lang) ? 'rtl' : 'ltr';
+  el.dir = /^(ar|he|fa|ur)(?!-TN)/.test(lang) ? 'rtl' : 'ltr';
   const secs = { bingo: [heads[0], bingo], advent: [heads[1], items.slice(0, 6)], general: [heads[2], general] };
   const order = [first, ...['bingo', 'advent'].filter(k => k !== first), 'general'];
   const det = ([q, a], open) => `<details${open ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`;
