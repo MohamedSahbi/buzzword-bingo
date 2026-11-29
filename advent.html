@@ -284,7 +284,7 @@
     .bingo-door .study{grid-auto-flow:row}
   }
 
-  .made-by{text-align:center;font-size:12px;opacity:.65;margin:18px 0 90px}.made-by a{color:inherit}
+  .made-by{text-align:center;font-size:12px;opacity:.65;margin:18px 0 90px}.made-by a{color:inherit}.linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
   /* Language pop-up: identical to the main page's */
   .modal{position:fixed;inset:0;background:#0d1f36aa;display:none;place-items:center;padding:20px;z-index:60}.modal.show{display:grid}
   .modal-card{width:min(520px,100%);background:#fff;color:#132433;border-radius:18px;padding:22px;box-shadow:0 24px 70px #0005}.modal-card h2{margin-top:0}
@@ -337,6 +337,7 @@
       <button id="practiceBtn" class="pill m-only" type="button"></button>
       <button id="angelMenu" class="pill" type="button"></button>
       <button id="remindMenu" class="pill hidden" type="button"></button>
+      <button id="faqMenu" class="pill" type="button"></button>
       <button id="reportMenu" class="pill" type="button"></button>
     </div>
   </header>
@@ -384,7 +385,7 @@
 <nav class="tabbar" id="tabbar"><button type="button" data-tab="cal">🎄 <span id="navCal"></span></button><button type="button" data-tab="score">🏆 <span id="navScore"></span></button></nav>
 
   <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-  <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a></footer>
+  <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a> · <button type="button" id="reportLink" class="linkish"></button> · <button type="button" id="faqLink" class="linkish"></button></footer>
 <script type="module">
   import { ADVENT_UI } from './advent/ui.js';
   import * as ADVENT_INDEX from './advent/index.js';
@@ -394,6 +395,7 @@
   import { firebaseConfig, vapidKey } from './firebase-config.js';
   import { needsInstall, pushSupported, isSubscribed, isBlocked, subscribe, updatePrefs, unsubscribe } from './push.js';
   import { openReport, reportText } from './report.js';
+  import { openFaq, faqLabel } from './faq.js';
   import { track } from './track.js';
   import { mountPredict } from './advent/predict.js';
   import { PREDICT_IDEAS } from './advent/predict-ideas.js';
@@ -549,7 +551,7 @@
     $('title').innerHTML = `🎄 <span>${esc(t('title'))}</span>`;
     $('subtitle').textContent = C().tagline;
     $('navCal').textContent = t('nav_cal'); $('navScore').textContent = t('nav_score'); menuBtn.setAttribute('aria-label', t('menu')); $('practiceBtn').textContent = '🎯 ' + (preview ? t('previewExit') : t('previewBtn')); $('practiceBtn').classList.toggle('hidden', !metas[cal] || !(tester || preview));
-    simTick(); syncSound(); renderRemindMenu(); renderReportMenu(); renderBanner(); tickCountdown(); renderAngelEntry(); renderDoors(); renderSolo(); renderTeamStatic(); renderTeam();
+    simTick(); syncSound(); renderRemindMenu(); renderReportMenu(); renderFaqMenu(); renderBanner(); tickCountdown(); renderAngelEntry(); renderDoors(); renderSolo(); renderTeamStatic(); renderTeam();
   }
   function renderBanner() {
     const b = $('banner'); b.classList.add('hidden');
@@ -693,7 +695,8 @@
     m.textContent = isSubscribed() ? `🔔 ${t('remindOn')}` : `🔔 ${t('remindBtn')}`; m.onclick = () => { setMenu?.(false); openSheet(); };
     $('iosTitle').textContent = t('iosTitle'); $('iosBody').textContent = t('iosBody'); $('ios1').textContent = t('ios1'); $('ios2').textContent = t('ios2'); $('ios3').textContent = t('ios3'); $('iosOk').textContent = t('gotIt');
   }
-  function renderReportMenu() { $('reportMenu').textContent = '🐞 ' + reportText(uiLang)[0]; $('reportMenu').onclick = () => { setMenu?.(false); const d = !$('playView').classList.contains('hidden') ? $('playView').dataset.door : ''; openReport({ where: `advent ${cal}${preview ? ' practice' : ''}${d ? ' door ' + d : ''}` }); }; }
+  function renderFaqMenu() { $('faqMenu').textContent = faqLabel(uiLang); $('faqLink').textContent = faqLabel(uiLang); $('faqMenu').onclick = $('faqLink').onclick = () => { setMenu?.(false); openFaq(); }; }
+  function renderReportMenu() { $('reportMenu').textContent = $('reportLink').textContent = '🐞 ' + reportText(uiLang)[0]; $('reportMenu').onclick = $('reportLink').onclick = () => { setMenu?.(false); const d = !$('playView').classList.contains('hidden') ? $('playView').dataset.door : ''; openReport({ where: `advent ${cal}${preview ? ' practice' : ''}${d ? ' door ' + d : ''}` }); }; }
   function renderAngelEntry() {
     const p = deedsFor(cal);
     $('angelMenu').textContent = `😇😈 ${p.title}`; $('angelMenu').onclick = () => { setMenu?.(false); openAngel(); };
@@ -717,7 +720,7 @@
     const s = loadScores(), vals = Object.values(s);
     $('soloTitle').textContent = t('soloScore');
     $('soloTotal').textContent = seasonMode() ? vals.reduce((a, v) => a + v.pts, 0) : '—';
-    $('soloDetail').textContent = seasonMode() ? `${vals.length} / ${doorNums().length}` : t('previewOn');
+    $('soloDetail').textContent = seasonMode() ? `${vals.length} / ${doorNums().length}` : t('simOn');
   }
 
   // ---------- play view ----------

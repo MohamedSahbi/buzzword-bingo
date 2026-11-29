@@ -196,7 +196,7 @@
   <div id="boss" class="boss" aria-hidden="true"><div class="boss-bar"><b id="bossFile"></b><span class="boss-menu"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span></span></div><div class="boss-fx">fx&nbsp;&nbsp;=SUM(B2:B8)</div><div class="boss-grid" id="bossGrid"></div><div class="boss-hint" id="bossHint"></div></div>
 
   <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-  <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a> · <button type="button" id="reportLink" class="linkish"></button></footer>
+  <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a> · <button type="button" id="faqLink" class="linkish"></button> · <button type="button" id="reportLink" class="linkish"></button></footer>
 <script type="module">
   import { firebaseConfig } from './firebase-config.js';
   import { LANGUAGES, TOPIC_KEYS, translate, topicData, detectLanguage } from './languages/index.js';
@@ -205,6 +205,7 @@
   import { canFullscreen, toggleFullscreen } from './fullscreen.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
   import { openReport, reportText } from './report.js';
+  import { openFaq, faqLabel } from './faq.js';
   import { track } from './track.js';
   import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
   import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, push, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
@@ -501,9 +502,9 @@
   }
 
   // ---- Report a problem (report.js: own texts, sheet and Firebase write) ----
-  { const rl = document.getElementById('reportLink'); const paint = () => { rl.textContent = '🐞 ' + reportText()[0]; };
+  { const rl = document.getElementById('reportLink'); const paint = () => { rl.textContent = '🐞 ' + reportText()[0]; const fl = document.getElementById('faqLink'); fl.textContent = faqLabel(); };
     paint(); addEventListener('storage', paint); document.addEventListener('visibilitychange', paint);
-    rl.onclick = () => openReport({ where: 'main page' }); }
+    rl.onclick = () => openReport({ where: 'main page' }); document.getElementById('faqLink').onclick = () => openFaq(); }
   // ---- Phones: ☰ menu and bottom tabs ----
   const menuBtn = $('menuBtn'), topActions = $('topActions');
   function setMenu(open){ topActions.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '☰' }
