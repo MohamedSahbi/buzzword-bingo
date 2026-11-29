@@ -25,7 +25,13 @@ export function mountAngel(root, ctx) {
   }
 
   function play() {
-    const deck = [...pack.deeds].sort(() => Math.random() - .5).slice(0, ROUNDS);
+    // Fresh deeds first: deeds already seen on this device go to the back until every deed has been played once.
+    const seenKey = `bbDeedsSeen:${pack.code || ''}`; let seen = []; try { seen = JSON.parse(localStorage.getItem(seenKey)) || []; } catch {}
+    const key = d => JSON.stringify(d), mix = a => a.sort(() => Math.random() - .5);
+    let fresh = mix(pack.deeds.filter(d => !seen.includes(key(d))));
+    if (fresh.length < ROUNDS) { seen = []; fresh = [...fresh, ...mix(pack.deeds.filter(d => !fresh.includes(d)))]; }
+    const deck = fresh.slice(0, ROUNDS);
+    try { localStorage.setItem(seenKey, JSON.stringify([...seen, ...deck.map(key)].slice(-400))); } catch {}
     let i = 0, score = 0, streak = 0, answered = false, t0 = 0;
     const log = [], times = [];
     root.innerHTML = `<div class="angel-top"><span id="aRound"></span><span id="aStreak"></span><b id="aScore">0</b></div>

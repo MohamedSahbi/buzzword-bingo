@@ -101,7 +101,7 @@
   .door.locked.rattle{animation:rattle .5s ease-in-out}
   @keyframes rattle{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}}
   @media (prefers-reduced-motion:reduce){.peek-gift,.door.locked.rattle{animation:none}}
-  .snow.blizzard i{animation-duration:1.6s!important;opacity:1}.sleigh{position:fixed;top:22%;left:-160px;z-index:80;font-size:44px;pointer-events:none;animation:fly 4.5s linear forwards;white-space:nowrap}
+  .snow.blizzard i{animation-duration:1.6s!important;opacity:1}.sleigh{position:fixed;top:22%;left:-160px;z-index:80;font-size:44px;pointer-events:none;animation:fly 3s linear forwards;white-space:nowrap}
   @keyframes fly{40%{transform:translate(45vw,-30px)}to{transform:translate(calc(100vw + 320px),20px)}}
   .snow-joke{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:80;background:#fff;color:#132433;border-radius:999px;padding:8px 16px;font-weight:600;box-shadow:0 4px 14px #0005}
   @keyframes sheetUp{from{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){.sheet-card{animation:none}}
@@ -518,12 +518,12 @@
     // A real blizzard: 160 extra flakes for a few seconds, plus a tiny buzz where the phone supports it (Android; no permission).
     const sn = $('snow'), extra = [];
     for (let i = 0; i < 160; i++) { const f = document.createElement('i'), z = 3 + Math.random() * 7; f.style.cssText = `left:${Math.random() * 110 - 5}%;width:${z}px;height:${z}px;--dx:${(Math.random() * 160 - 80).toFixed(0)}px;animation-duration:${(1.2 + Math.random() * 1.6).toFixed(1)}s;animation-delay:-${(Math.random() * 1.5).toFixed(1)}s`; sn.appendChild(f); extra.push(f); }
-    sn.classList.add('blizzard'); setTimeout(() => { sn.classList.remove('blizzard'); extra.forEach(f => f.remove()); }, 4000);
+    sn.classList.add('blizzard'); setTimeout(() => { sn.classList.remove('blizzard'); extra.forEach(f => f.remove()); }, 3000);
     try { navigator.vibrate?.([12, 60, 12]); } catch {}
     const eve = new Date().getMonth() === 11 && new Date().getDate() === 24;
     if (flurries % 5 === 0 || (eve && flurries === 1)) {
-      const s = document.createElement('div'); s.className = 'sleigh'; s.textContent = '🦌🦌🛷🎅'; s.style.direction = 'ltr'; document.body.appendChild(s); setTimeout(() => s.remove(), 4700); jingle();
-      const j = document.createElement('div'); j.className = 'snow-joke'; j.textContent = t('snowJoke'); document.body.appendChild(j); setTimeout(() => j.remove(), 2600);
+      const s = document.createElement('div'); s.className = 'sleigh'; s.textContent = '🦌🦌🛷🎅'; s.style.direction = 'ltr'; document.body.appendChild(s); setTimeout(() => s.remove(), 3200); jingle();
+      const j = document.createElement('div'); j.className = 'snow-joke'; j.textContent = t('snowJoke'); document.body.appendChild(j); setTimeout(() => j.remove(), 2400);
     }
   }
   // "Jingle Bells" refrain (Pierpont, 1857, public domain), played with simple tones: no audio file, no permission.
