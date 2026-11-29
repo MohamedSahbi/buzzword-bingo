@@ -24,7 +24,7 @@ const en = LANGUAGES.en;
 const example = LANGUAGES.cs; // a non-English example of "written for the culture, not translated"
 const safeNotes = notes.replace(/[`<>]/g, '').slice(0, 500);
 
-async function gemini(prompt) {
+async function gemini(prompt, attempt = 1) {
   let res;
   try { res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
     method: 'POST',
@@ -39,6 +39,8 @@ async function gemini(prompt) {
   }
   if (!res.ok) {
     const body = await res.text(), i = MODELS.indexOf(MODEL);
+    // 503 = Google is busy right now: wait and retry the same model a few times before moving on.
+    if ((res.status === 503 || res.status === 500) && attempt < 4) { console.log(`… ${MODEL} busy (${res.status}), retrying in ${15 * attempt}s`); await new Promise(r => setTimeout(r, 15000 * attempt)); return gemini(prompt, attempt + 1); }
     if ((res.status === 404 || res.status === 429 || res.status >= 500) && i + 1 < MODELS.length) { console.log(`↪ ${MODEL}: ${res.status}, trying ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; await new Promise(r => setTimeout(r, 3000)); return gemini(prompt); }
     fail(`Gemini API ${res.status}: ${body.slice(0, 500)}`);
   }
