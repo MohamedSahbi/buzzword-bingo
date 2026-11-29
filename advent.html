@@ -701,7 +701,7 @@
     if (history.state?.door == null) history.pushState({ door: 'angel' }, '');
     stopGame(); stopGame = () => {}; $('playView').classList.remove('bingo-door', 'running', 'ended');
     const p = deedsFor(cal), v = $('playView'); $('calendarView').classList.add('hidden'); v.classList.remove('hidden'); document.body.classList.add('playing');
-    v.innerHTML = `<div class="row" style="margin:0 0 10px"><button class="back-chip" id="backCal" type="button"><span class="arr" aria-hidden="true">‹</span>${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button></div>
+    v.innerHTML = `<div class="row" style="margin:0 0 10px"><button class="back-chip" id="backCal" type="button"><span class="arr" aria-hidden="true">‹</span>${esc(t('backToCal').replace(/^\s*[←→➔‹›<>]\s*/, ''))}</button></div>
       <span class="kind">😇😈 ${esc(p.ui.angel)} / ${esc(p.ui.devil)}</span><h2>${esc(p.title)}</h2><div id="game"></div>`;
     $('backCal').onclick = () => confirmLeave(closeDoor); window.scrollTo({ top: 0, behavior: 'smooth' });
     stopGame = mountAngel($('game'), { pack: p, esc, magic, sfx, bestKey: `bingoAngelBest2:${cal}`, onExit: closeDoor, share: shareTo });
@@ -727,7 +727,7 @@
     skipPredict = false;
     const v = $('playView'); $('calendarView').classList.add('hidden'); v.classList.remove('hidden'); document.body.classList.add('playing');
     const played = seasonMode() && loadScores()[n];
-    v.innerHTML = `<div class="row" style="margin:0 0 10px"><button class="back-chip" id="backCal" type="button"><span class="arr" aria-hidden="true">‹</span>${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button><div class="grow"></div><span class="muted">${esc(fmtDate(n))}</span></div>
+    v.innerHTML = `<div class="row" style="margin:0 0 10px"><button class="back-chip" id="backCal" type="button"><span class="arr" aria-hidden="true">‹</span>${esc(t('backToCal').replace(/^\s*[←→➔‹›<>]\s*/, ''))}</button><div class="grow"></div><span class="muted">${esc(fmtDate(n))}</span></div>
       <span class="kind">${n}. · ${esc(t('t_' + door.type))}</span><h2>${esc(door.title)}</h2><p class="muted" style="margin-top:6px">${esc(t('h_' + door.type))}</p>${predictNote}
       ${played ? `<p class="note">${esc(t('firstOnly'))}</p>` : ''}<div id="game"></div><div id="result"></div>`;
     $('backCal').onclick = () => confirmLeave(closeDoor);
@@ -742,7 +742,7 @@
   function openPredict(n, door = null, startCode = '') {
     stopGame(); stopGame = () => {}; $('playView').classList.remove('bingo-door', 'running', 'ended');
     const v = $('playView'); $('calendarView').classList.add('hidden'); v.classList.remove('hidden'); document.body.classList.add('playing');
-    v.innerHTML = `<div class="row" style="margin:0 0 10px"><button class="back-chip" id="backCal" type="button"><span class="arr" aria-hidden="true">‹</span>${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button><div class="grow"></div><span class="muted">${esc(fmtDate(n))}</span></div>
+    v.innerHTML = `<div class="row" style="margin:0 0 10px"><button class="back-chip" id="backCal" type="button"><span class="arr" aria-hidden="true">‹</span>${esc(t('backToCal').replace(/^\s*[←→➔‹›<>]\s*/, ''))}</button><div class="grow"></div><span class="muted">${esc(fmtDate(n))}</span></div>
       <span class="kind">${n}. · ⭐ ${esc(t('t_predict'))}</span><h2>${esc(door?.title || t('t_predict'))}</h2><div id="game" style="margin-top:8px"></div><div id="result"></div>`;
     $('backCal').onclick = () => confirmLeave(closeDoor); window.scrollTo({ top: 0, behavior: 'smooth' });
     stopGame = mountPredict($('game'), {
@@ -787,7 +787,7 @@
       ${chips.length ? `<div class="res-chips">${chips.map(([k, v]) => `<span class="res-chip ${v < 0 ? 'neg' : 'pos'}">${esc(k)} <b>${fmt(v)}</b></span>`).join('')}</div>` : ''}
       <details class="res-details"><summary>${esc(t('scoreDetails'))}</summary><dl>${shown.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="${v < 0 ? 'neg' : ''}">${fmt(v)}</dd>`).join('')}<dt class="tot">${esc(t('total'))}</dt><dd class="tot">${total}</dd></dl></details>
       ${nextLineHtml()}${!first && seasonMode() ? `<div class="muted">${esc(t('firstOnly'))}</div>` : ''}<div id="shareBox"></div>${remindCardHtml()}
-      <div class="result-actions"><button class="act-primary" id="back2" type="button">🎄 ${esc(t('backToCal').replace(/^\s*[←‹<]\s*/, ''))}</button><div class="res-extra">${onDay ? `<button class="act-secondary res-gold" id="bonusGame" type="button">🎁 ${esc(deedsFor(cal).title)}</button>` : ''}<button class="act-secondary" id="again" type="button">↻ ${esc(t('replay'))}</button></div></div></div>`;
+      <div class="result-actions"><button class="act-primary" id="back2" type="button">🎄 ${esc(t('backToCal').replace(/^\s*[←→➔‹›<>]\s*/, ''))}</button><div class="res-extra">${onDay ? `<button class="act-secondary res-gold" id="bonusGame" type="button">🎁 ${esc(deedsFor(cal).title)}</button>` : ''}<button class="act-secondary" id="again" type="button">↻ ${esc(t('replay'))}</button></div></div></div>`;
     countUp($('resScore'), total); tickNext();
     if (!$('joinKeep')) $('result').insertAdjacentHTML('beforeend', '<div id="joinKeep"></div>'); renderLiveJoin();
     shareTo($('shareBox'), share, { kicker: `🎄 ${t('title')} · ${C().label}`, title: `${n}. · ${t('t_' + (door.type || 'predict'))}`, big: String(total), bigLabel: '⭐', lines: String(door.shareLine || '').split('\n').slice(0, 7) }, true);
