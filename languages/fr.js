@@ -421,6 +421,8 @@ export default {
         "En mode focus",
         "À vos agendas",
         "Bonne déconnexion",
+      ],
+    },
     allhands: {
       free: "★ Est-ce que tout le monde m'entend ?",
       words: [

@@ -431,6 +431,8 @@ export default {
         "Goede verbinding vandaag",
         "Tot de volgende call",
         "Prettige avond verder",
+      ],
+    },
     allhands: {
       free: "★ Kunnen jullie mij horen?",
       words: [

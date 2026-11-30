@@ -426,6 +426,8 @@ export default {
         "Bom fim de semana a todos",
         "Até logo na próxima call",
         "Já vos oiço bem",
+      ],
+    },
     allhands: {
       free: "★ Alguém tem perguntas?",
       words: [

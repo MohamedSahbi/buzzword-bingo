@@ -426,6 +426,8 @@ export default {
         "Send ko ang link",
         "Recorded ang meeting",
         "See you tomorrow",
+      ],
+    },
     allhands: {
       free: "★ Kita po ba ang screen?",
       words: [

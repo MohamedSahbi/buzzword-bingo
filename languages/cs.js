@@ -421,6 +421,8 @@ export default {
         "Dám ti práva prezentovat",
         "Bude z toho zápis?",
         "Záznam ze schůzky",
+      ],
+    },
     allhands: {
       free: "★ Vidíte moji prezentaci?",
       words: [

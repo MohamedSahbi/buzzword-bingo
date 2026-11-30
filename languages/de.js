@@ -423,6 +423,8 @@ export default {
         "Wir warten noch auf die anderen",
         "Pünktlicher Feierabend",
         "Laptop zuklappen",
+      ],
+    },
     allhands: {
       free: "★ Könnt ihr meine Folien sehen?",
       words: [

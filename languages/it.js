@@ -425,6 +425,8 @@ export default {
         "Chiudo la videocamera",
         "Il cane abbaia",
         "Buon weekend da casa",
+      ],
+    },
     allhands: {
       free: "★ Riuscite a vedere le slide?",
       words: [

@@ -427,6 +427,8 @@ export default {
         "Virtuele achtergrond",
         "Broodje achter de laptop",
         "Einde van de online sessie",
+      ],
+    },
     allhands: {
       free: "★ Kan iedereen mij horen?",
       words: [

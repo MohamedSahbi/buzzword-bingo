@@ -431,6 +431,8 @@ export default {
         "Volto em cinco minutos",
         "Foco total hoje",
         "Fim de expediente",
+      ],
+    },
     allhands: {
       free: "★ Estão me ouvindo?",
       words: [

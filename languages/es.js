@@ -421,6 +421,8 @@ export default {
         "Se me ha caído internet",
         "Ponerse en 'No molestar'",
         "Levantar la mano virtual",
+      ],
+    },
     allhands: {
       free: "★ Abrimos turno de preguntas",
       words: [

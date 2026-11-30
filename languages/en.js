@@ -429,6 +429,8 @@ export default {
         "Dropping off now",
         "Coffee badging",
         "Two days in office",
+      ],
+    },
     allhands: {
       free: "FREE: Can everyone see my screen?",
       words: [
