@@ -11,7 +11,9 @@ const { FIREBASE_SERVICE_ACCOUNT, DATABASE_URL } = process.env;
 if (!FIREBASE_SERVICE_ACCOUNT || !DATABASE_URL) { console.error('FIREBASE_SERVICE_ACCOUNT and DATABASE_URL are required'); process.exit(1); }
 const dryRun = process.env.DRY_RUN === 'true';
 const testAll = process.env.TEST_SEND === 'true';   // send a sample reminder to every subscriber now (testing)
-const WINDOW = 2 * 60 * 60 * 1000;   // a door counts as "just opened" for 2 hours (covers a late or skipped run)
+// GitHub often runs scheduled jobs hours late or skips them (seen: 3 runs a day instead of 24), so a door counts as
+// "just opened" for 20 hours. Each player still gets at most one reminder per door (`last`).
+const WINDOW = 20 * 60 * 60 * 1000;
 const SITE = 'https://buzzword-bingo.app';
 
 const app = initializeApp({ credential: cert(JSON.parse(FIREBASE_SERVICE_ACCOUNT)), databaseURL: DATABASE_URL });

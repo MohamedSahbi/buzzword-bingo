@@ -31,16 +31,23 @@ function style() {
   .sharebar a,.sharebar button{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;padding:0;cursor:pointer;color:#fff;transition:transform .12s}
   .sharebar a:hover,.sharebar button:hover{transform:translateY(-2px)}
   .sharetip{font-size:13px;font-weight:700;margin:4px 0 0;opacity:.85}.sharebar .native{background:#132433}.sharebar .image{background:#f2b84b}.sharebar .copy{background:#e9eef3;color:#132433}
+  .sharebar.compact{flex-wrap:nowrap;justify-content:center;gap:8px;margin:0}.sharebar.compact a,.sharebar.compact button.ic{width:42px;height:42px;flex:0 0 auto}
+  .sharebar.compact .cprimary{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;height:42px;border-radius:14px;background:#132433;font:inherit;font-weight:800;font-size:16px;padding:0 14px}.sharebar.compact .cprimary svg{flex:0 0 auto}
   .sharebar a:focus-visible,.sharebar button:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}`;
   document.head.appendChild(s);
 }
 
 // el: container; text: the result (no link); url: page to link to; labels: { share, copy, copied, image, attachText }
 // card (optional): result card for resultCardBlob(); shared as a picture on phones, downloadable everywhere.
-export function shareBar(el, { text, url, labels, card = null }) {
+export function shareBar(el, { text, url, labels, card = null, compact = false }) {
   style();
   const canNative = typeof navigator.share === 'function';
-  el.innerHTML = `<div class="sharebar" role="group" aria-label="${labels.share}">
+  if (compact) el.innerHTML = `<div class="sharebar compact" role="group" aria-label="${labels.share}">
+    <button type="button" class="cprimary" data-act="native">${svg('native')}<span>${labels.share}</span></button>
+    ${TARGETS.filter(x => ['whatsapp', 'linkedin', 'x'].includes(x[0])).map(([id, name, color, link]) => `<a href="${link(text, url)}" target="_blank" rel="noopener noreferrer" style="background:${color}" data-net="${id}" title="${name}" aria-label="${name}">${svg(id)}</a>`).join('')}
+    ${card ? `<button type="button" class="image ic" data-act="image" title="${labels.image}" aria-label="${labels.image}">${svg('image')}</button>` : ''}
+    <button type="button" class="copy ic" data-act="copy" title="${labels.copy}" aria-label="${labels.copy}">${svg('copy')}</button></div>`;
+  else el.innerHTML = `<div class="sharebar" role="group" aria-label="${labels.share}">
     ${canNative ? `<button type="button" class="native" data-act="native" title="${labels.share}" aria-label="${labels.share}">${svg('native')}</button>` : ''}
     ${TARGETS.map(([id, name, color, link]) => `<a href="${link(text, url)}" target="_blank" rel="noopener noreferrer" style="background:${color}" data-net="${id}" title="${name}" aria-label="${name}">${svg(id)}</a>`).join('')}
     ${card ? `<button type="button" class="image" data-act="image" title="${labels.image}" aria-label="${labels.image}">${svg('image')}</button>` : ''}
@@ -48,7 +55,8 @@ export function shareBar(el, { text, url, labels, card = null }) {
   const native = el.querySelector('[data-act=native]');
   const file = async () => new File([await resultCardBlob(card)], 'buzzword-bingo-result.png', { type: 'image/png' });
   // Phones: share the picture with the text and link when the browser allows files, otherwise text and link.
-  if (native) native.onclick = async () => { try { if (card && canShareFiles()) await navigator.share({ files: [await file()], text: `${text}\n${url}` }); else await navigator.share({ text, url }); } catch {} };
+  if (native && compact && !canNative) native.onclick = async () => { if (card) { save(await file()); } else await navigator.clipboard?.writeText(`${text}\n${url}`).catch(() => {}); };
+  else if (native) native.onclick = async () => { try { if (card && canShareFiles()) await navigator.share({ files: [await file()], text: `${text}\n${url}` }); else await navigator.share({ text, url }); } catch {} };
   const save = f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   // With a result picture the network icons share the picture too. Websites cannot hand a file to one specific app:
   // phones open the share sheet with the picture (the player picks the app there); computers save the picture and
