@@ -2,6 +2,7 @@
 // A scheduled job in the private content repo triages reports with Gemini into private GitHub issues.
 // Self-contained (own texts and styles) so both pages use it the same way: openReport({ where }).
 import { firebaseConfig } from './firebase-config.js';
+import { track } from './track.js';
 
 const TXT = {
   en: ['Report a problem', 'What happened? What did you expect?', 'Send', 'Thanks! We read every report.', 'Something went wrong. Please try again.', 'Cancel', "We send only your message, this page, your language and browser name. Please don’t include names or contact details."],
@@ -20,6 +21,7 @@ const TXT = {
   nl: ['Probleem melden', 'Wat gebeurde er? Wat had je verwacht?', 'Versturen', 'Bedankt! We lezen elke melding.', 'Er ging iets mis. Probeer het opnieuw.', 'Annuleren', "We sturen alleen je bericht, deze pagina, je taal en de naam van je browser. Vermeld geen namen of contactgegevens."],
 };
 TXT['nl-BE'] = TXT.nl;
+TXT['ar-TN'] = TXT.fr;   // Tunisian (Latin letters): French texts
 export const reportText = (lang = localStorage.getItem('bingoSiteLang') || document.documentElement.lang || 'en') =>
   TXT[lang] || TXT[String(lang).split('-')[0]] || TXT.en;
 
@@ -61,6 +63,7 @@ export function openReport({ where = location.pathname } = {}) {
     try {
       const { D, db } = await fb();
       await D.set(D.push(D.ref(db, 'feedback')), { text: text.slice(0, 1000), where: String(where).slice(0, 120), lang: (localStorage.getItem('bingoSiteLang') || document.documentElement.lang || '').slice(0, 8), ua: browserName(), at: Date.now() });
+      track('report-sent');
       el.querySelector('.rp').innerHTML = `<h2>💌</h2><p class="rp-msg">${thanks}</p>`; setTimeout(() => el.classList.remove('show'), 1800);
     } catch (e) { console.warn('report', e); msg.hidden = false; msg.textContent = err; go.disabled = false; }
   };

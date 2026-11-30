@@ -10,10 +10,12 @@ import { validateLanguage, languageModule, TOPICS } from './validate-language.mj
 
 const [code, name, notes = ''] = process.argv.slice(2);
 const KEY = process.env.GEMINI_API_KEY;
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+// Free-tier quotas per model are small and names change: try these in order, skipping missing or exhausted models.
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-flash-latest'].filter(Boolean);
+let MODEL = MODELS[0];
 const fail = msg => { console.error(`✗ ${msg}`); process.exit(1); };
 
-if (!/^[a-z]{2,3}$/.test(code || '')) fail('First argument must be a 2–3 letter ISO 639-1 code, e.g. "pl".');
+if (!/^[a-z]{2,3}(-[A-Z]{2})?$/.test(code || '')) fail('First argument must be a language code like "pl" or a regional one like "ar-TN".');
 if (!name) fail('Second argument must be the language name in English, e.g. "Polish".');
 if (!KEY) fail('GEMINI_API_KEY is not set.');
 if (LANGUAGES[code] || existsSync(new URL(`../languages/${code}.js`, import.meta.url))) fail(`Language "${code}" already exists.`);
@@ -22,16 +24,26 @@ const en = LANGUAGES.en;
 const example = LANGUAGES.cs; // a non-English example of "written for the culture, not translated"
 const safeNotes = notes.replace(/[`<>]/g, '').slice(0, 500);
 
-async function gemini(prompt) {
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+async function gemini(prompt, attempt = 1) {
+  let res;
+  try { res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.8 },
     }),
-  });
-  if (!res.ok) fail(`Gemini API ${res.status}: ${(await res.text()).slice(0, 500)}`);
+  }); } catch (e) {   // network error or a reply that took too long: try the next model
+    const i = MODELS.indexOf(MODEL); if (i + 1 < MODELS.length) { console.log(`↪ ${MODEL}: ${e.cause?.code || e.message}, trying ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; return gemini(prompt); }
+    fail(`Gemini request failed: ${e.message}`);
+  }
+  if (!res.ok) {
+    const body = await res.text(), i = MODELS.indexOf(MODEL);
+    // 503 = Google is busy right now: wait and retry the same model a few times before moving on.
+    if ((res.status === 503 || res.status === 500) && attempt < 4) { console.log(`… ${MODEL} busy (${res.status}), retrying in ${15 * attempt}s`); await new Promise(r => setTimeout(r, 15000 * attempt)); return gemini(prompt, attempt + 1); }
+    if ((res.status === 404 || res.status === 429 || res.status >= 500) && i + 1 < MODELS.length) { console.log(`↪ ${MODEL}: ${res.status}, trying ${MODELS[i + 1]}`); MODEL = MODELS[i + 1]; await new Promise(r => setTimeout(r, 3000)); return gemini(prompt); }
+    fail(`Gemini API ${res.status}: ${body.slice(0, 500)}`);
+  }
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
   try { return JSON.parse(text); } catch { fail(`Gemini did not return JSON: ${text.slice(0, 300)}`); }
@@ -52,7 +64,7 @@ Return JSON: {"label": "<the language's own name for itself, e.g. Polski>", "dir
 English UI strings:
 ${JSON.stringify(en.ui, null, 1)}`;
 
-const topicsPrompt = `You are writing word lists for a buzzword bingo game played by ${name} speakers (ISO "${code}").
+const topicsPrompt = (list) => `You are writing word lists for a buzzword bingo game played by ${name} speakers (ISO "${code}").
 Write phrases people in that culture actually say or know. Do NOT translate the English lists: use local office jargon
 (including English loanwords only where locals really use them), local customs, local food, films and TV shown at
 Christmas in those countries, local saints' days and markets. Prefer the most widely recognised culture for the language.
@@ -67,14 +79,17 @@ Topics:
 For each topic return "free": the single most typical phrase, prefixed with "★ ", and "words": 36 unique phrases,
 each at most ${'40'} characters, none equal to the free phrase.
 ${RULES}
-Return JSON: {"topics": {${TOPICS.map(t => `"${t}": {"free": "...", "words": [...]}`).join(', ')}}}
+Only these topics this time: ${list.join(", ")}.
+Return JSON: {"topics": {${list.map(t => `"${t}": {"free": "...", "words": [...]}`).join(', ')}}}
 
 Example of the style for Czech (culturally native, not translated):
 ${JSON.stringify({ christmas: example.topics.christmas, office: example.topics.office }, null, 1)}`;
 
 console.log(`Generating ${name} (${code}) with ${MODEL}…`);
-const [uiPart, topicPart] = await Promise.all([gemini(uiPrompt), gemini(topicsPrompt)]);
-let lang = { code, label: uiPart.label, dir: uiPart.dir, ui: uiPart.ui, topics: topicPart.topics };
+// Smaller requests (2–3 topics each) finish well inside the 5-minute response limit.
+const half = Math.ceil(TOPICS.length / 2);
+const [uiPart, tA, tB] = await Promise.all([gemini(uiPrompt), gemini(topicsPrompt(TOPICS.slice(0, half))), gemini(topicsPrompt(TOPICS.slice(half)))]);
+let lang = { code, label: uiPart.label, dir: uiPart.dir, ui: uiPart.ui, topics: { ...tA.topics, ...tB.topics } };
 
 let { errors, warnings } = validateLanguage(code, lang, en);
 if (errors.length) {
@@ -100,7 +115,9 @@ const indexUrl = new URL('../languages/index.js', import.meta.url);
 let index = readFileSync(indexUrl, 'utf8');
 const imports = [...index.matchAll(/^import \w+ from '\.\/\w+\.js';$/gm)];
 const last = imports[imports.length - 1];
-index = index.slice(0, last.index + last[0].length) + `\nimport ${code} from './${code}.js';` + index.slice(last.index + last[0].length);
-index = index.replace(/export const LANGUAGES = \{([^}]*)\};/, (_, list) => `export const LANGUAGES = {${list.trimEnd()}, ${code} };`);
+// Regional codes need a JS-safe name: ar-TN → arTN, registered as 'ar-TN': arTN (like pt-BR).
+const id = code.replace(/-(\w+)/, (_, r) => r.toUpperCase()), key = code.includes('-') ? `'${code}': ${id}` : code;
+index = index.slice(0, last.index + last[0].length) + `\nimport ${id} from './${code}.js';` + index.slice(last.index + last[0].length);
+index = index.replace(/export const LANGUAGES = \{([^}]*)\};/, (_, list) => `export const LANGUAGES = {${list.trimEnd()}, ${key} };`);
 writeFileSync(indexUrl, index);
 console.log(`✓ Wrote languages/${code}.js (${lang.label}, ${lang.dir}) and registered it.`);

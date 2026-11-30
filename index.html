@@ -196,15 +196,20 @@
   <div id="boss" class="boss" aria-hidden="true"><div class="boss-bar"><b id="bossFile"></b><span class="boss-menu"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span></span></div><div class="boss-fx">fx&nbsp;&nbsp;=SUM(B2:B8)</div><div class="boss-grid" id="bossGrid"></div><div class="boss-hint" id="bossHint"></div></div>
 
   <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
-  <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a> · <button type="button" id="reportLink" class="linkish"></button></footer>
+  <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a> · <button type="button" id="faqLink" class="linkish"></button> · <button type="button" id="reportLink" class="linkish"></button></footer>
 <script type="module">
   import { firebaseConfig } from './firebase-config.js';
   import { LANGUAGES, TOPIC_KEYS, translate, topicData, detectLanguage } from './languages/index.js';
-  const PICK_KEYS = [...TOPIC_KEYS, 'custom'];
+  // The Advent theme stays out of the main page (the Advent calendar is its own game, and two "Advent"s confused people).
+  // Christmas is seasonal: shown 15 Nov – 6 Jan. Existing rooms with those themes keep working (labels still exist).
+  const inSeason = (d => (d.getMonth() === 10 && d.getDate() >= 15) || d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
+  const PICK_KEYS = [...TOPIC_KEYS.filter(k => k !== 'advent' && (k !== 'christmas' || inSeason)), 'custom'];
   import { shareBar } from './share.js';
   import { canFullscreen, toggleFullscreen } from './fullscreen.js';
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
   import { openReport, reportText } from './report.js';
+  import { openFaq, faqLabel } from './faq.js';
+  import { track } from './track.js';
   import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
   import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, push, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
@@ -391,7 +396,7 @@
     els.editCustom.classList.toggle('hidden',!(els.topic.value==='custom'&&!room));
     els.createEditCustom.classList.toggle('hidden',els.createTopic.value!=='custom');
   }
-  function openCustom(ctx){ customCtx=ctx; const c=loadCustom(); els.customWords.value=c?c.words.join('\n'):''; els.customFree.value=c?c.free:''; els.customModal.classList.add('show'); updateCustomCount(); setTimeout(()=>els.customWords.focus(),0) }
+  function openCustom(ctx){ track('custom-bingo'); customCtx=ctx; const c=loadCustom(); els.customWords.value=c?c.words.join('\n'):''; els.customFree.value=c?c.free:''; els.customModal.classList.add('show'); updateCustomCount(); setTimeout(()=>els.customWords.focus(),0) }
   function updateCustomCount(){ const n=parseWords(els.customWords.value).length, ok=n>=CUSTOM_MIN; els.customCount.textContent=t('custom.count',{n,min:CUSTOM_MIN}); els.customCount.className=ok?'good':'bad'; els.customNeed.textContent=ok?'':t('custom.need',{min:CUSTOM_MIN}); els.customNeed.className=ok?'':'bad'; els.customSave.disabled=!ok }
   function closeCustom(saved){
     els.customModal.classList.remove('show');
@@ -432,16 +437,16 @@
     catch(e){setStatus('st.fbFailed','error',{err:errorText(e)});return false}
   }
   async function requireFirebase(){ if(db&&uid)return true; els.firebaseNotice.classList.remove('hidden');setStatus('st.needConfig','error');return false }
-  async function createRoom(){
+  async function createRoom(){ track('room-created');
     if(els.createTopic.value==='custom'&&!loadCustom()){openCustom('create');return} if(!await requireFirebase())return; const name=cleanName(); if(!name){setStatus('st.enterName','error');return} localStorage.setItem('bingoName',name);els.createRoom.disabled=true;
     try{ let code, snap; do{code=randomCode();snap=await get(ref(db,`rooms/${code}/meta`))}while(snap.exists()); const seed=crypto.randomUUID(); const now=Date.now(); const cust=els.createTopic.value==='custom'?loadCustom():null;
       await set(ref(db,`rooms/${code}/meta`),{hostId:uid,hostName:name,topic:els.createTopic.value,lang:els.createLang.value,mode:els.createMode.value,seed,createdAt:now,lastActive:serverTimestamp(),version:1,...(cust?{custom:{words:cust.words,free:cust.free||t('custom.freeDefault')}}:{})});
       await set(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:now,marks:{}}); els.createModal.classList.remove('show'); await connectRoom(code); await addActivity('act.created',{name})
     }catch(e){showError(e)}finally{els.createRoom.disabled=false}
   }
-  async function joinRoom(codeInput){
+  async function joinRoom(codeInput){ track('room-joined');
     if(!await requireFirebase())return; const name=cleanName(),code=cleanCode(codeInput||els.joinCode.value);if(!name){setStatus('st.enterName','error');return}if(code.length!==6){setStatus('st.enterCode','error');return}localStorage.setItem('bingoName',name);
-    try{const snap=await get(ref(db,`rooms/${code}/meta`));if(!snap.exists()){setStatus('st.notFound','error');return}await update(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:Date.now()});await connectRoom(code);await addActivity('act.joined',{name});touchRoom(true)}catch(e){showError(e)}
+    try{const snap=await get(ref(db,`rooms/${code}/meta`));if(!snap.exists()){setStatus('st.notFound','error');return}const others=(await get(ref(db,`rooms/${code}/players`))).val()||{};if(Object.entries(others).some(([id,p])=>id!==uid&&String(p.name||'').trim().toLowerCase()===name.trim().toLowerCase())){setStatus('st.nameTaken','error',{name});els.playerName.focus();els.playerName.select();return}await update(ref(db,`rooms/${code}/players/${uid}`),{name,online:true,joinedAt:Date.now()});await connectRoom(code);await addActivity('act.joined',{name});touchRoom(true)}catch(e){showError(e)}
   }
   async function connectRoom(code){
     disconnectListeners();roomCode=code;endedByMe=false;seenActivity=null; const roomRef=ref(db,`rooms/${code}`); const playerRef=ref(db,`rooms/${code}/players/${uid}`);
@@ -500,9 +505,9 @@
   }
 
   // ---- Report a problem (report.js: own texts, sheet and Firebase write) ----
-  { const rl = document.getElementById('reportLink'); const paint = () => { rl.textContent = '🐞 ' + reportText()[0]; };
+  { const rl = document.getElementById('reportLink'); const paint = () => { rl.textContent = '🐞 ' + reportText()[0]; const fl = document.getElementById('faqLink'); fl.textContent = faqLabel(); };
     paint(); addEventListener('storage', paint); document.addEventListener('visibilitychange', paint);
-    rl.onclick = () => openReport({ where: 'main page' }); }
+    rl.onclick = () => openReport({ where: 'main page' }); document.getElementById('faqLink').onclick = () => openFaq({ section: 'bingo' }); }
   // ---- Phones: ☰ menu and bottom tabs ----
   const menuBtn = $('menuBtn'), topActions = $('topActions');
   function setMenu(open){ topActions.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '☰' }
