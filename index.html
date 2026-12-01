@@ -99,6 +99,7 @@
   body[data-view=landing] #landing{display:grid}body[data-view=setup] #setup{display:block}body[data-view=game] #game{display:grid}body[data-view=game] .how{display:block}
   /* While playing, the card gets the room: the Advent banner lives on the landing page. */
   body[data-view=game] #adventBanner{display:none!important}
+  body.in-room #gameBack{display:none}
   .landing{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;max-width:1040px;margin:0 auto;padding:clamp(12px,4vh,44px) 8px}
   .l-title{margin:0 0 12px;font-size:clamp(30px,3.5vw,46px);line-height:1.08;letter-spacing:-.04em}
   .l-sub{margin:0 0 24px;color:var(--muted);font-size:17px}
@@ -205,6 +206,7 @@
     <div class="layout" id="game">
       <section class="panel game" id="paneCard">
         <div class="toolbar">
+          <button id="gameBack" class="linkish back" type="button"><span aria-hidden="true">←</span> <span data-i18n="setup.back"></span></button>
           <div id="themeSlotGame"><div class="theme-ctl" id="themeCtl">
             <button id="themeBtn" class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="tl" id="topicLabel" data-i18n="topic"></span> <b id="themeName"></b></button>
             <button id="editCustom" class="btn small custom-edit hidden" type="button" data-i18n="custom.edit"></button>
@@ -624,6 +626,8 @@
   $('chooseTeam').addEventListener('click',()=>{ setView('setup'); setTimeout(()=>els.playerName.focus(),50) });
   $('chooseJoin').addEventListener('click',()=>{ setView('setup'); setTimeout(()=>els.joinCode.focus(),50) });
   $('setupBack').addEventListener('click',()=>setView('landing'));
+  // Solo game → back to the start screen (the card is kept; "Play on my own" resumes it). In a room, Leave room does this.
+  $('gameBack').addEventListener('click',()=>setView('landing'));
   $('homeBtn').addEventListener('click',e=>{ e.preventDefault(); if(!room) setView('landing') });
   $('preview').innerHTML='<div class="pv-l"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div><div class="pv-g">'+Array.from({length:25},(_,i)=>`<span class="pv-c${i===12?' free':''}${[10,11,12,13,14].includes(i)?' on line':[3,17,21].includes(i)?' on':''}"></span>`).join('')+'</div>';
   { let saved=false; try{ saved=!!JSON.parse(localStorage.getItem('bingoSolo')) }catch{} setView(new URLSearchParams(location.search).has('room')?'setup':saved?'game':'landing') }
