@@ -567,7 +567,13 @@
       $('goPredict').onclick = () => openPredict(pn);
     }
     else if (Date.now() >= releaseAt(1) && nextRelease()) {
-      const st = streakNow(); b.innerHTML = `<span class="cd" id="cdown"></span>${st > 1 ? `<span class="cd">🔥 ${st}</span>` : ''}`; b.classList.remove('hidden');
+      // Today's door not played yet: say so and offer it. Played: "Door N opens in …" with the live countdown.
+      const st = streakNow(), td = todayDoor(), nx = doorNums().find(k => !unlocked(k));
+      const [pre, post = ''] = t('nextDoorIn', { n: nx, time: '\u0000' }).split('\u0000');
+      b.innerHTML = td && !todayDone()
+        ? `<span class="ic">🎁</span><span>${esc(fmtDate(td))}</span><button class="pill primary" id="goToday">${esc(t('peekPlayToday'))}</button>${st > 1 ? `<span class="cd">🔥 ${st}</span>` : ''}`
+        : `<span class="ic">🎁</span><span>${esc(pre.replace(/^🎁\s*/, ''))}<span class="cd" id="cdown" data-bare="1"></span>${esc(post)}</span>${st > 1 ? `<span class="cd">🔥 ${st}</span>` : ''}`;
+      b.classList.remove('hidden'); if ($('goToday')) $('goToday').onclick = () => openDoor(td);
     }
     else if (Date.now() < releaseAt(1)) { b.innerHTML = `<span class="ic">⏳</span><span>${esc(t('opensOn'))}</span><span class="cd" id="cdown"></span>${tester ? `<button class="pill" id="goPreview">${esc(t('previewBtn'))}</button>` : ''}`; b.classList.remove('hidden'); if (tester) $('goPreview').onclick = () => { preview = true; const u = new URL(location.href); u.searchParams.set('preview', '1'); history.replaceState(null, '', u); renderAll(); }; }
   }
@@ -577,7 +583,7 @@
   function streakNow() { const sc = loadScores(); let k = doorNums().filter(n => unlocked(n)).pop(), d = 0; if (k && !sc[k]?.onDay) k--; for (; k && sc[k]?.onDay; k--) d++; return d; }
   function tickCountdown() {
     clearInterval(cdTimer); const at = nextRelease(); if (!at) return;
-    const paint = () => { const el = $('cdown'); if (!el) return clearInterval(cdTimer); const ms = Math.max(0, at - Date.now()); if (!ms) { clearInterval(cdTimer); renderAll(); return; } const h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60; el.textContent = `🎁 ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; };
+    const paint = () => { const el = $('cdown'); if (!el) return clearInterval(cdTimer); const ms = Math.max(0, at - Date.now()); if (!ms) { clearInterval(cdTimer); renderAll(); return; } const h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60; el.textContent = `${el.dataset.bare ? '' : '🎁 '}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`; };
     paint(); cdTimer = setInterval(paint, 1000);
   }
   // Tapping a wrapped door: it rattles like a present, then a sheet teases what is coming.
