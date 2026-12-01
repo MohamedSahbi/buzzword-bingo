@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /advent/
+Disallow: /scripts/
+
+Sitemap: https://buzzword-bingo.app/sitemap.xml
