@@ -189,6 +189,14 @@
   .res-extra{display:grid;grid-template-columns:1fr 1fr;gap:10px}.res-extra:has(>:only-child){grid-template-columns:1fr}
   .res-gold{border:0;background:var(--gold);color:#3a2500;box-shadow:0 4px 12px #f2b84b55}
   @media (min-width:700px) and (orientation:landscape){.res-score{font-size:72px}}
+  /* Laptop/desktop: while a door is open, drop the page title, intro and banner so the whole round fits the screen;
+     squares are capped by the screen height (4 rows + chat header must fit), and the header keeps only what has no other home. */
+  @media (min-width:900px) and (min-height:561px){
+    body.playing #title, body.playing #subtitle, body.playing #banner{display:none}
+    #hdrActions #remindMenu, #hdrActions #faqMenu, #hdrActions #reportMenu{display:none}
+    .bingo-door .sq{aspect-ratio:auto;height:clamp(58px, calc((100vh - 330px) / 4), 118px);font-size:clamp(12.5px, 1.05vw, 15px)}
+    .bingo-door .split{align-items:start}
+  }
   .boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
   .box{min-height:96px;border-radius:12px;border:2px dashed #b9c7d3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;position:relative;color:var(--muted);font-size:26px;overflow:hidden}
   .box.done{border:0;color:var(--fg)}
@@ -733,6 +741,7 @@
   let stopGame = () => {}, skipPredict = false;
   const predictDoor = () => doorNums().find(n => doorType(n) === 'predict');
   async function openDoor(n) {
+    if (matchMedia('(min-width:900px)').matches) requestAnimationFrame(() => window.scrollTo({ top: 0 }));
     track(`door-open-${doorType(n)}`);
     if (history.state?.door == null) history.pushState({ door: n }, '');
     $('playView').dataset.door = n;
