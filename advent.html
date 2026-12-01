@@ -571,7 +571,7 @@
       const st = streakNow(), td = todayDoor(), nx = doorNums().find(k => !unlocked(k));
       const [pre, post = ''] = t('nextDoorIn', { n: nx, time: '\u0000' }).split('\u0000');
       b.innerHTML = td && !todayDone()
-        ? `<span class="ic">🎁</span><span>${esc(fmtDate(td))}</span><button class="pill primary" id="goToday">${esc(t('peekPlayToday'))}</button>${st > 1 ? `<span class="cd">🔥 ${st}</span>` : ''}`
+        ? `<span class="ic">🎁</span><button class="pill primary" id="goToday">${esc(t('peekPlayToday'))}</button>${st > 1 ? `<span class="cd">🔥 ${st}</span>` : ''}`
         : `<span class="ic">🎁</span><span>${esc(pre.replace(/^🎁\s*/, ''))}<span class="cd" id="cdown" data-bare="1"></span>${esc(post)}</span>${st > 1 ? `<span class="cd">🔥 ${st}</span>` : ''}`;
       b.classList.remove('hidden'); if ($('goToday')) $('goToday').onclick = () => openDoor(td);
     }
