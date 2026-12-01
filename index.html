@@ -75,17 +75,12 @@
     body[data-tab=play] #paneCard,body[data-tab=play] #paneActivity{display:none}
     body[data-tab=activity] #paneCard,body[data-tab=activity] #panePlay,body[data-tab=activity] #panePlayers{display:none}
   }
-    .hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:-6px 0 18px;padding:14px 18px;border-radius:16px;background:linear-gradient(100deg,#eaf2ff,#f6f9fc);border:1px solid var(--line)}
-    .hero .premise{margin:0;font-size:17px;font-weight:800;color:#1b2d40;flex:1 1 320px}
-    .hero-actions{display:flex;gap:8px;flex-wrap:wrap}.hero-actions .btn{flex:none;text-decoration:none}
-    .hero .btn.primary{background:var(--brand);color:#fff}.hero .btn.advent{background:#0d2236;color:#f2b84b}
-    @media (max-width:860px){.hero{margin:0 0 12px;padding:12px}.hero .premise{font-size:15px}.hero-actions{width:100%}.hero-actions .btn{flex:1;text-align:center}}
     .made-by{text-align:center;font-size:12px;opacity:.65;margin:18px 0 90px}.made-by a{color:inherit}
   #fsBtn.fs-on{background:#f2b84b;color:#132433}
 .linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 
-  /* ---------- redesign: one banner, one mode choice, one card ---------- */
-  .topbar{margin-bottom:10px}.brand h1{font-size:clamp(22px,2.4vw,28px)}.logo{width:42px;height:42px;font-size:21px}
+  /* ---------- guided start: landing -> (setup) -> game ---------- */
+  .topbar{margin-bottom:10px}.brand{text-decoration:none;color:inherit}.brand h1{font-size:clamp(22px,2.4vw,28px)}.logo{width:42px;height:42px;font-size:21px}
   .top-actions{display:flex;gap:8px;align-items:center}
   .conn-pill{display:none}body.in-room .conn-pill{display:inline-flex}
   .menu-wrap{position:relative}.menu-btn{display:inline-flex;font-size:20px;line-height:1;padding:6px 12px;font-weight:900}
@@ -98,35 +93,62 @@
   .ab-ic{font-size:28px;line-height:1}.ab-text{flex:1;min-width:0;font:700 clamp(17px,2vw,23px)/1.2 Georgia,'Times New Roman',serif}
   .ab-cta{flex:none;text-decoration:none;background:#f2b84b;color:#132433;font-weight:800;border-radius:999px;padding:8px 20px;box-shadow:0 3px 0 #b9852b}.ab-cta:hover{filter:brightness(1.06)}
   .ab-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}.ab-soon{flex:none;color:#f2b84b;font-weight:800;white-space:nowrap}
-  .hero{margin:0 0 10px;padding:6px 6px 6px 18px;gap:12px;flex-wrap:nowrap}.hero .premise{font-size:16px;flex:1 1 auto}
-  .hero .tabs{margin:0;flex:none}.hero .tab{padding:6px 18px;white-space:nowrap}
+  .status{min-height:0;margin:0 0 8px}.status:empty{display:none}
+  /* views */
+  #landing,#setup,#game,.how{display:none}
+  body[data-view=landing] #landing{display:grid}body[data-view=setup] #setup{display:block}body[data-view=game] #game{display:grid}body[data-view=game] .how{display:block}
+  .landing{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;max-width:1040px;margin:0 auto;padding:clamp(12px,4vh,44px) 8px}
+  .l-title{margin:0 0 12px;font-size:clamp(30px,3.5vw,46px);line-height:1.08;letter-spacing:-.04em}
+  .l-sub{margin:0 0 24px;color:var(--muted);font-size:17px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .choice{display:grid;gap:6px;align-content:start;text-align:start;padding:18px;border-radius:18px;border:2px solid var(--brand);background:#fff;color:var(--ink);font:inherit;box-shadow:var(--shadow)}
+  .choice:hover{border-color:var(--brand2)}.choice:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+  .choice .ce{font-size:30px;line-height:1}.choice strong{font-size:18px}.choice .ct{font-size:14px;line-height:1.35;color:var(--muted)}
+  .choice.primary{background:var(--brand);color:#fff}.choice.primary:hover{background:var(--brand2)}.choice.primary .ct{color:#e3efff}
+  .l-join{margin-top:16px;font-size:14px;color:var(--brand2)}
+  .preview{justify-self:center;width:min(100%,360px);padding:16px;border-radius:22px;background:#fff;border:1px solid rgba(157,174,191,.4);box-shadow:var(--shadow);transform:rotate(2deg);pointer-events:none;user-select:none}
+  .pv-l,.pv-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr}.pv-l{margin-bottom:6px}.pv-l b{text-align:center;color:var(--brand);font-size:18px}
+  .pv-c{position:relative;aspect-ratio:1;display:grid;place-items:center;border:1px solid #c8d3df;border-radius:9px;background:#fbfdff}
+  .pv-c::after{content:"";width:56%;height:5px;border-radius:3px;background:#d7e0e9;box-shadow:0 9px 0 #e4ebf2;margin-bottom:9px}
+  .pv-c.on{background:var(--mark);border-color:#4e92df}.pv-c.on::after{background:#8fc0f5;box-shadow:0 9px 0 #b9d8f8}.pv-c.line{box-shadow:inset 0 0 0 2px #f2b84b}
+  .pv-c.free{background:var(--free);border-color:#e6b83c}.pv-c.free::after{content:"★";width:auto;height:auto;background:none;box-shadow:none;margin:0;color:#b98300;font-size:20px}
+  .setup{max-width:520px;margin:6px auto 20px}.setup-card{padding:20px}.setup h2{margin:6px 0 14px;font-size:22px}
+  .back{color:var(--muted);font-size:14px;text-decoration:none}.back:hover{text-decoration:underline}
+  .btn.big{padding:13px 14px;font-size:16px}
+  .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .join-row{display:flex;gap:10px;align-items:end}.join-row .field{flex:1;min-width:0}
+  .theme-ctl{position:relative;display:flex;gap:8px;align-items:center}
+  .theme-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid #bcc8d5;background:#fff;border-radius:12px;padding:8px 12px;color:var(--ink);text-align:start}
+  .theme-btn .tl{color:var(--muted);font-size:13px}.theme-btn::after{content:"▾";color:var(--muted);margin-inline-start:auto}
+  #themeSlotSetup .theme-btn{flex:1}
+  .theme-pop{display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:36;width:min(520px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 40px #0003}.theme-pop.open{display:block}
+  .toolbar{align-items:center;justify-content:space-between;margin-bottom:10px}
+  .card-actions{display:flex;gap:8px}
+  .letters,.board{max-width:620px;margin-inline:auto}.letters{margin-bottom:6px}
   .how{margin:14px auto 0;max-width:620px;border-top:0}.how summary{color:var(--muted);font-size:13px;text-align:center}
-  body:not(.in-room) #panePlayers,body:not(.in-room) #paneActivity,body:not(.in-room) .tabbar button[data-tab=activity]{display:none}
-  .letters,.board{max-width:620px;margin-inline:auto}.letters{margin-bottom:6px}.card-actions{display:flex;gap:8px;margin-bottom:10px}.card-actions .btn{flex:1}
+  body:not(.in-room) #panePlayers,body:not(.in-room) #paneActivity,body:not(.in-room) #panePlay{display:none}
   @media(min-width:721px){
     .shell{max-width:1160px;padding:14px 24px 6px}
-    body:not(.has-side) .side{display:none}body:not(.has-side) .layout{grid-template-columns:1fr}
-    .layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+    body:not(.in-room) .side{display:none}body:not(.in-room) #game{grid-template-columns:1fr}
+    #game{grid-template-columns:minmax(0,1fr) 320px;gap:16px}
     .game{padding:12px 18px 14px}
-    .toolbar{margin-bottom:8px}
-    .field.topic-field{flex:1 1 auto}.topic-field>label{display:none}
-    .topic-field{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:100%}.tiles{display:contents}.custom-edit{margin:0}
-    .tile{flex-direction:row;align-items:center;gap:5px;padding:4px 10px;border-width:1.5px;border-radius:999px;font-size:12.5px}.tile .te{font-size:16px}.tile .tn{display:block;white-space:nowrap}
-    .card-area{--bw:min(620px,max(420px,calc(100dvh - 318px)));display:grid;grid-template-columns:1fr var(--bw) 1fr;gap:14px;align-items:start}
-    .card-main{grid-column:2}.card-actions{grid-column:3;grid-row:1;display:grid;gap:8px;justify-self:start;width:max-content;max-width:100%}
-    .card-main .letters,.card-main .board{max-width:none}
-    .status{min-height:0;margin:0 0 6px}.status:empty{display:none}
     .board,.letters{gap:6px}.letters span{font-size:22px;line-height:1.1}
-    .hero .tab{flex:1}.hero .tabs.mode{min-width:300px}
   }
-  @media(max-width:720px){.hero{display:none}.advent-banner{padding:14px 12px 10px;gap:10px;flex-wrap:wrap}.ab-ic{font-size:26px}.ab-text{flex:1 1 150px;font-size:16px}.ab-cta{width:100%;text-align:center}#langBtnText{display:none}.how{margin-bottom:6px}}
-  @media print{.advent-banner,.hero,.how{display:none!important}}
+  @media(max-width:720px){
+    .advent-banner{padding:14px 12px 10px;gap:10px;flex-wrap:wrap}.ab-ic{font-size:26px}.ab-text{flex:1 1 150px;font-size:16px}.ab-cta{width:100%;text-align:center}
+    #langBtnText{display:none}
+    .landing{grid-template-columns:1fr;gap:22px;padding:14px 2px}.l-sub{font-size:15px;margin-bottom:16px}.choices{grid-template-columns:1fr}.choice{grid-template-columns:auto 1fr;column-gap:12px;padding:14px}.choice .ce{grid-row:span 2;align-self:center}
+    .preview{width:min(78%,300px);padding:12px}
+    .toolbar{flex-direction:column;align-items:stretch}.toolbar .btn{flex:1}.theme-btn{flex:1}.card-actions .btn{flex:1}
+    body:not(.in-room) .tabbar,body:not([data-view=game]) .tabbar{display:none}body:not(.in-room){padding-bottom:12px}
+  }
+  @media print{#game{display:block!important}.advent-banner,.landing,.setup,.how,.status{display:none!important}}
 </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><div class="logo">▦</div><h1>Buzzword Bingo</h1></div>
+      <a class="brand" id="homeBtn" href="." data-i18n-aria="landing.home"><div class="logo">▦</div><h1>Buzzword Bingo</h1></a>
       <div class="top-actions" id="topActions">
         <div class="pill conn-pill"><span id="connectionDot" class="dot"></span><span id="connectionText"></span></div>
         <button id="langBtn" class="pill lang-btn" type="button" data-i18n-title="settings.open" data-i18n-aria="settings.open">🌐 <span id="langBtnText"></span></button>
@@ -146,37 +168,60 @@
     <section class="advent-banner hidden" id="adventBanner"><span class="ab-ic" aria-hidden="true">🎄</span><div class="ab-text" data-i18n="advent.banner"></div>
       <a id="adventCta" class="ab-cta hidden" href="advent.html" data-i18n="advent.cta"></a><span id="adventSoon" class="ab-soon hidden" data-i18n="advent.soon"></span></section>
 
-    <!-- One-line premise and the single Solo / Play together choice (phones use the bottom tabs). -->
-    <section class="hero" id="hero"><p class="premise" data-i18n="hero.premise"></p>
-      <div class="tabs mode" role="group"><button id="soloTab" class="tab active" type="button" aria-pressed="true">🎯 <span data-i18n="solo"></span></button><button id="multiTab" class="tab" type="button" aria-pressed="false">👥 <span data-i18n="nav.play"></span></button></div></section>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
 
-    <div class="layout">
+    <!-- LANDING: what this is, and two ways to play. -->
+    <section class="landing" id="landing">
+      <div class="landing-main">
+        <h2 class="l-title" data-i18n="hero.premise"></h2>
+        <p class="l-sub" data-i18n="landing.sub"></p>
+        <div class="choices">
+          <button id="chooseSolo" class="choice primary" type="button"><span class="ce" aria-hidden="true">🎯</span><strong data-i18n="landing.solo.title"></strong><span class="ct" data-i18n="landing.solo.text"></span></button>
+          <button id="chooseTeam" class="choice" type="button"><span class="ce" aria-hidden="true">👥</span><strong data-i18n="landing.team.title"></strong><span class="ct" data-i18n="landing.team.text"></span></button>
+        </div>
+        <button id="chooseJoin" class="linkish l-join" type="button" data-i18n="landing.join"></button>
+      </div>
+      <div class="preview" id="preview" aria-hidden="true"></div>
+    </section>
+
+    <!-- SETUP: only for "Play with colleagues". -->
+    <section class="setup" id="setup"><div class="panel setup-card">
+      <button id="setupBack" class="linkish back" type="button"><span aria-hidden="true">←</span> <span data-i18n="setup.back"></span></button>
+      <h2 data-i18n="setup.title"></h2>
+      <div class="stack">
+        <div class="field"><label for="playerName" data-i18n="yourName"></label><input id="playerName" maxlength="24" autocomplete="nickname" data-i18n-ph="namePh"></div>
+        <div class="field"><label data-i18n="topic"></label><div id="themeSlotSetup"></div></div>
+        <div class="field"><label for="createLang" data-i18n="cardLang"></label><select id="createLang"></select></div>
+        <div class="field"><label for="createMode" data-i18n="gameMode"></label><select id="createMode"><option value="shared" data-i18n="modeShared"></option><option value="individual" data-i18n="modeIndividual"></option></select></div>
+        <button id="createRoom" class="btn primary big" type="button" data-i18n="createRoom"></button>
+        <div class="or"><span data-i18n="setup.or"></span></div>
+        <div class="join-row"><div class="field"><label for="joinCode" data-i18n="roomCode"></label><input id="joinCode" maxlength="6" autocomplete="off" placeholder="ABC234" dir="ltr" style="text-transform:uppercase"></div><button id="joinRoom" class="btn" type="button" data-i18n="joinRoom"></button></div>
+        <p id="firebaseNotice" class="notice hidden" data-i18n="fbNotice"></p>
+      </div></div></section>
+
+    <!-- GAME: the card; players and activity only in a room. -->
+    <div class="layout" id="game">
       <section class="panel game" id="paneCard">
         <div class="toolbar">
-          <div class="field topic-field"><label id="topicLabel" data-i18n="topic"></label><select id="topic" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="topicTiles" class="tiles" role="group" aria-labelledby="topicLabel"></div><button id="editCustom" class="btn small custom-edit hidden" type="button" data-i18n="custom.edit"></button></div>
+          <div id="themeSlotGame"><div class="theme-ctl" id="themeCtl">
+            <button id="themeBtn" class="theme-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="tl" id="topicLabel" data-i18n="topic"></span> <b id="themeName"></b></button>
+            <button id="editCustom" class="btn small custom-edit hidden" type="button" data-i18n="custom.edit"></button>
+            <div class="theme-pop" id="themePop"><select id="topic" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="topicTiles" class="tiles" role="group" aria-labelledby="topicLabel"></div></div>
+          </div></div>
+          <div class="card-actions"><button id="newCard" class="btn primary"></button><button id="resetMarks" class="btn" data-i18n="resetMarks"></button></div>
         </div>
         <div id="roomBanner" class="room-banner"><div><span class="mini" data-i18n="roomCodeLabel"></span><br><span id="roomCode" class="room-code"></span></div><div><strong id="roomMode"></strong><br><span id="roomHost" class="mini"></span></div><button id="copyInvite" class="btn small primary" data-i18n="copyInvite"></button></div>
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-        <div class="card-area"><div class="card-actions"><button id="newCard" class="btn primary"></button><button id="resetMarks" class="btn" data-i18n="resetMarks"></button></div>
-        <div class="card-main"><div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
-        <div id="board" class="board"></div></div></div>
+        <div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+        <div id="board" class="board"></div>
         <div id="win" class="win" role="alert" data-i18n="win"></div>
         <div id="winShare"></div>
       </section>
 
       <aside class="side">
-        <section class="panel" id="panePlay">
-          <div id="multiControls" class="stack">
-            <div class="field"><label for="playerName" data-i18n="yourName"></label><input id="playerName" maxlength="24" autocomplete="nickname" data-i18n-ph="namePh"></div>
-            <button id="openCreate" class="btn primary" data-i18n="createRoom"></button>
-            <div class="divider"></div>
-            <div class="field"><label for="joinCode" data-i18n="roomCode"></label><input id="joinCode" maxlength="6" autocomplete="off" placeholder="ABC234" dir="ltr" style="text-transform:uppercase"></div>
-            <button id="joinRoom" class="btn" data-i18n="joinRoom"></button>
-            <button id="leaveRoom" class="btn hidden" data-i18n="leaveRoom"></button>
-            <button id="endRoom" class="btn danger hidden" data-i18n="endRoom"></button>
-            <p id="firebaseNotice" class="notice hidden" data-i18n="fbNotice"></p>
-          </div>
-        </section>
+        <section class="panel" id="panePlay"><div id="multiControls" class="stack">
+          <button id="leaveRoom" class="btn hidden" data-i18n="leaveRoom"></button>
+          <button id="endRoom" class="btn danger hidden" data-i18n="endRoom"></button>
+        </div></section>
 
         <section class="panel" id="panePlayers">
           <h2><span data-i18n="players"></span> <span id="playerCount" class="mini"></span></h2>
@@ -197,13 +242,8 @@
     <button type="button" data-tab="activity">💬 <span data-i18n="nav.activity"></span><i class="badge" id="actBadge"></i></button>
   </nav>
 
-  <div id="createModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="createTitle">
-    <div class="modal-card"><h2 id="createTitle" data-i18n="createTitle"></h2><div class="stack">
-      <div class="field"><label for="createLang" data-i18n="cardLang"></label><select id="createLang"></select></div>
-      <div class="field"><label for="createTopic" data-i18n="topic"></label><select id="createTopic"></select><button id="createEditCustom" class="btn small custom-edit hidden" type="button" data-i18n="custom.edit"></button></div>
-      <div class="field"><label for="createMode" data-i18n="gameMode"></label><select id="createMode"><option value="shared" data-i18n="modeShared"></option><option value="individual" data-i18n="modeIndividual"></option></select></div>
-      <p class="help" data-i18n="createHelp"></p>
-    </div><div class="modal-actions"><button id="cancelCreate" class="btn" data-i18n="cancel"></button><button id="createRoom" class="btn primary" data-i18n="createRoom"></button></div></div>
+  <div id="createModal" class="modal" hidden>
+    <select id="createTopic"></select><button id="createEditCustom" class="hidden" type="button"></button><button id="cancelCreate" type="button"></button>
   </div>
 
   <div id="customModal" class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="customTitle">
@@ -247,7 +287,7 @@
   import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, push, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
   const $ = id => document.getElementById(id);
-  const els = ['topic','newCard','resetMarks','print','board','win','status','soloTab','multiTab','multiControls','playerName','openCreate','joinCode','joinRoom','leaveRoom','endRoom','players','playerCount','feed','roomBanner','roomCode','roomMode','roomHost','copyInvite','createModal','createTopic','createLang','createMode','cancelCreate','createRoom','connectionDot','connectionText','firebaseNotice','hostModal','hostModalTitle','hostModalBody','hostModalActions','langBtn','langBtnText','langModal','siteLang','cardLang','langRoomNote','langDone','soundBtn','bossBtn','boss','bossFile','bossGrid','bossHint','topicTiles','editCustom','createEditCustom','customModal','customWords','customFree','customCount','customNeed','customSave','customCancel'].reduce((o,id)=>(o[id]=$(id),o),{});
+  const els = ['topic','newCard','resetMarks','print','board','win','status','multiControls','playerName','joinCode','joinRoom','leaveRoom','endRoom','players','playerCount','feed','roomBanner','roomCode','roomMode','roomHost','copyInvite','createModal','createTopic','createLang','createMode','cancelCreate','createRoom','connectionDot','connectionText','firebaseNotice','hostModal','hostModalTitle','hostModalBody','hostModalActions','langBtn','langBtnText','langModal','siteLang','cardLang','langRoomNote','langDone','soundBtn','bossBtn','boss','bossFile','bossGrid','bossHint','topicTiles','editCustom','createEditCustom','customModal','customWords','customFree','customCount','customNeed','customSave','customCancel'].reduce((o,id)=>(o[id]=$(id),o),{});
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('REPLACE_ME');
   let app, auth, db, uid = null, roomCode = null, room = null, unsubscribers = [], soloBoard = [], soloMarks = {}, soloSeed = Date.now().toString();
   // Room lifecycle: hosts can end or hand over a room; if the host is away for HOST_GRACE_MS the
@@ -425,6 +465,7 @@
   }
   let prevTopic='mixed', customCtx='solo';
   function syncCustomUi(){
+    els.createTopic.value=els.topic.value; $('themeName').textContent=t(`topic.${els.topic.value}`); $('themeBtn').disabled=els.topic.disabled;
     [...els.topicTiles.children].forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.key===els.topic.value));b.disabled=els.topic.disabled});
     els.editCustom.classList.toggle('hidden',!(els.topic.value==='custom'&&!room));
     els.createEditCustom.classList.toggle('hidden',els.createTopic.value!=='custom');
@@ -440,13 +481,12 @@
   }
   function saveCustom(){ const words=parseWords(els.customWords.value); if(words.length<CUSTOM_MIN)return; const free=els.customFree.value.trim().slice(0,CUSTOM_LEN);
     localStorage.setItem('bingoCustom',JSON.stringify({words,free})); closeCustom(true);
-    if(customCtx==='solo'){ els.topic.value='custom'; syncCustomUi(); freshSolo() } else syncCustomUi() }
-  function showTab(multi){ multi=multi||!!room; document.body.classList.toggle('has-side',multi);els.soloTab.classList.toggle('active',!multi);els.multiTab.classList.toggle('active',multi);els.soloTab.setAttribute('aria-pressed',String(!multi));els.multiTab.setAttribute('aria-pressed',String(multi));if(multi&&!configured)els.firebaseNotice.classList.remove('hidden') }
+    if(customCtx==='solo'){ els.topic.value='custom'; syncCustomUi(); if(document.body.dataset.view!=='setup') freshSolo() } else syncCustomUi() }
   function syncRoomUi(){
-    const active=!!room; document.body.classList.toggle('in-room',active); if(!active&&document.body.dataset.tab==='activity')setTab('play'); els.roomBanner.classList.toggle('show',active); els.leaveRoom.classList.toggle('hidden',!active); els.joinRoom.classList.toggle('hidden',active); els.openCreate.classList.toggle('hidden',active); els.joinCode.parentElement.classList.toggle('hidden',active);
+    const active=!!room; document.body.classList.toggle('in-room',active); if(!active&&document.body.dataset.tab==='activity')setTab('play'); els.roomBanner.classList.toggle('show',active); els.leaveRoom.classList.toggle('hidden',!active); els.joinRoom.classList.toggle('hidden',active); els.joinCode.parentElement.classList.toggle('hidden',active);
     els.endRoom.classList.toggle('hidden',!active||room.meta.hostId!==uid);
     els.connectionDot.classList.toggle('on',active);els.connectionText.textContent=active?t('conn.live',{code:roomCode}):t('conn.solo'); els.topic.disabled=active; syncCustomUi();
-    if(active){els.roomCode.textContent=roomCode;els.roomMode.textContent=`${t(room.meta.mode==='shared'?'roomShared':'roomIndividual')} · 🔒 ${langLabel(currentLang())}`;els.roomHost.textContent=t('hostedBy',{name:room.meta.hostName});els.topic.value=PICK_KEYS.includes(room.meta.topic)?room.meta.topic:'mixed';syncCustomUi();showTab(true)}
+    if(active){els.roomCode.textContent=roomCode;els.roomMode.textContent=`${t(room.meta.mode==='shared'?'roomShared':'roomIndividual')} · 🔒 ${langLabel(currentLang())}`;els.roomHost.textContent=t('hostedBy',{name:room.meta.hostName});els.topic.value=PICK_KEYS.includes(room.meta.topic)?room.meta.topic:'mixed';syncCustomUi();if(document.body.dataset.view!=='game')setView('game')}
     updateHostControls();
   }
   function updateHostControls(){ const isHost=room?.meta.hostId===uid; els.newCard.textContent=t(room?'newGame':'newCard'); els.newCard.disabled=!!room&&!isHost;els.resetMarks.disabled=!!room&&!isHost }
@@ -491,7 +531,7 @@
     const url=new URL(location.href);url.searchParams.set('room',code);history.replaceState(null,'',url)
   }
   function disconnectListeners(){unsubscribers.forEach(off=>off());unsubscribers=[];clearInterval(hostTimer);hostTimer=null}
-  async function leaveRoom(removeSelf=true,msgKey='st.left',type='success'){ const old=roomCode;disconnectListeners();closeModal();if(db&&old&&uid){const pRef=ref(db,`rooms/${old}/players/${uid}`);try{await onDisconnect(pRef).cancel()}catch{}if(removeSelf){try{await remove(pRef)}catch{}}}room=null;roomCode=null;history.replaceState(null,'',location.pathname);syncRoomUi();renderBoard();renderPlayers();renderFeed();setStatus(msgKey,type) }
+  async function leaveRoom(removeSelf=true,msgKey='st.left',type='success'){ const old=roomCode;disconnectListeners();closeModal();if(db&&old&&uid){const pRef=ref(db,`rooms/${old}/players/${uid}`);try{await onDisconnect(pRef).cancel()}catch{}if(removeSelf){try{await remove(pRef)}catch{}}}room=null;roomCode=null;history.replaceState(null,'',location.pathname);syncRoomUi();setView('landing');renderBoard();renderPlayers();renderFeed();setStatus(msgKey,type) }
   async function hostNewGame(){ if(!room||room.meta.hostId!==uid)return;try{await update(ref(db,`rooms/${roomCode}`),{'meta/seed':crypto.randomUUID(),sharedMarks:null,winners:null,activity:null});const players=room.players||{};await Promise.all(Object.keys(players).map(id=>remove(ref(db,`rooms/${roomCode}/players/${id}/marks`))));await addActivity('act.newGame',{name:cleanName()});touchRoom(true)}catch(e){showError(e)} }
   async function hostReset(){ if(!room||room.meta.hostId!==uid)return;try{await update(ref(db,`rooms/${roomCode}`),{sharedMarks:null,winners:null});await Promise.all(Object.keys(room.players||{}).map(id=>remove(ref(db,`rooms/${roomCode}/players/${id}/marks`))));await addActivity('act.reset',{name:cleanName()});touchRoom(true)}catch(e){showError(e)} }
   function errorText(e){ const code=e?.code||''; if(code.includes('permission-denied'))return t('err.permission'); if(code.includes('auth'))return t('err.auth'); return e?.message||t('err.generic') }
@@ -548,7 +588,7 @@
   moreMenu.addEventListener('click', e => { if (e.target.closest('button,a')) setMenu(false) });
   document.addEventListener('click', e => { if (moreMenu.classList.contains('open') && !moreMenu.contains(e.target)) setMenu(false) });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && moreMenu.classList.contains('open')) { setMenu(false); menuBtn.focus() } });
-  function setTab(tab){ document.body.dataset.tab = tab; if (matchMedia('(max-width:720px)').matches) showTab(tab === 'play'); document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'activity') $('actBadge').classList.remove('show'); window.scrollTo({ top: 0 }) }
+  function setTab(tab){ document.body.dataset.tab = tab; document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'activity') $('actBadge').classList.remove('show'); window.scrollTo({ top: 0 }) }
   document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
   setTab('card');
 
@@ -556,7 +596,7 @@
   populateSelects(); els.playerName.value=localStorage.getItem('bingoName')||''; loadSolo(); applyI18n();
   els.soundBtn.addEventListener('click',toggleSound); els.bossBtn.addEventListener('click',()=>toggleBoss(true)); els.boss.addEventListener('click',()=>toggleBoss(false));
   els.langBtn.addEventListener('click',openLangSettings); els.langDone.addEventListener('click',saveLangSettings); els.langModal.addEventListener('click',e=>{if(e.target===els.langModal)saveLangSettings()});
-  els.topic.addEventListener('change',()=>{ if(els.topic.value==='custom'&&!loadCustom()){syncCustomUi();openCustom('solo');return} syncCustomUi(); freshSolo() });
+  els.topic.addEventListener('change',()=>{ if(els.topic.value==='custom'&&!loadCustom()){syncCustomUi();openCustom('solo');return} syncCustomUi(); if(document.body.dataset.view!=='setup') freshSolo() });
   els.editCustom.addEventListener('click',()=>openCustom('solo')); els.createEditCustom.addEventListener('click',()=>openCustom('create'));
   els.createTopic.addEventListener('change',()=>{ syncCustomUi(); if(els.createTopic.value==='custom'&&!loadCustom())openCustom('create') });
   els.customWords.addEventListener('input',updateCustomCount); els.customCancel.addEventListener('click',()=>closeCustom(false)); els.customSave.addEventListener('click',saveCustom);
@@ -567,12 +607,26 @@
   const syncSiteLang=()=>{ const s=pickLang(localStorage.getItem('bingoSiteLang'))||siteLang, p=localStorage.getItem('bingoCardLang')||'auto'; if(s===siteLang&&p===cardPref) return; const before=soloCardLang(); siteLang=s; cardPref=p; applyI18n(); if(!room&&soloCardLang()!==before) freshSolo(); };
   addEventListener('storage',e=>{ if(e.key==='bingoSiteLang'||e.key==='bingoCardLang') syncSiteLang() }); addEventListener('pageshow',syncSiteLang); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncSiteLang() });
   if(canFullscreen()){ $('fsBtn').classList.remove('hidden'); $('fsBtn').addEventListener('click',()=>toggleFullscreen()); }
-  els.soloTab.addEventListener('click',()=>showTab(false)); els.multiTab.addEventListener('click',()=>{ showTab(true); setTimeout(()=>els.playerName.focus(),150) });
-  els.openCreate.addEventListener('click',async()=>{if(await requireFirebase()){els.createTopic.value=els.topic.value;syncCustomUi();els.createLang.value=soloCardLang();els.createModal.classList.add('show')}}); els.cancelCreate.addEventListener('click',()=>els.createModal.classList.remove('show')); els.createModal.addEventListener('click',e=>{if(e.target===els.createModal)els.createModal.classList.remove('show')}); els.createRoom.addEventListener('click',createRoom);
+  els.cancelCreate.addEventListener('click',()=>els.createModal.classList.remove('show')); els.createModal.addEventListener('click',e=>{if(e.target===els.createModal)els.createModal.classList.remove('show')}); els.createRoom.addEventListener('click',createRoom);
   els.joinCode.addEventListener('input',e=>e.target.value=cleanCode(e.target.value)); els.joinRoom.addEventListener('click',()=>joinRoom()); els.leaveRoom.addEventListener('click',openLeave); els.endRoom.addEventListener('click',openEndRoom); els.hostModal.addEventListener('click',e=>{if(e.target===els.hostModal)closeModal()});
   els.copyInvite.addEventListener('click',async()=>{const u=new URL(location.href);u.searchParams.set('room',roomCode);await navigator.clipboard.writeText(u.href);setStatus('st.inviteCopied','success')});
 
-  if(configured){ initFirebase().then(async ok=>{if(!ok)return;const q=new URLSearchParams(location.search).get('room');if(q){showTab(true);els.joinCode.value=cleanCode(q);setStatus('st.invite','',{code:cleanCode(q)});setTab('play')}}) } else { els.firebaseNotice.classList.remove('hidden') }
+  // ---- Views: landing -> (setup, colleagues only) -> game ----
+  function closeTheme(){ $('themePop').classList.remove('open'); $('themeBtn').setAttribute('aria-expanded','false') }
+  function setView(v){ const prev=document.body.dataset.view; document.body.dataset.view=v; closeTheme(); if(v!=='landing') $(v==='setup'?'themeSlotSetup':'themeSlotGame').append($('themeCtl'));
+    if(v==='setup'&&prev!=='setup') els.createLang.value=soloCardLang(); if(prev!==v) window.scrollTo(0,0) }
+  $('themeBtn').addEventListener('click',e=>{ e.stopPropagation(); const o=!$('themePop').classList.contains('open'); $('themePop').classList.toggle('open',o); $('themeBtn').setAttribute('aria-expanded',String(o)) });
+  $('themePop').addEventListener('click',e=>{ if(e.target.closest('.tile')) closeTheme() });
+  document.addEventListener('click',e=>{ if(!$('themeCtl').contains(e.target)) closeTheme() }); document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeTheme() });
+  $('chooseSolo').addEventListener('click',()=>{ setView('game'); els.board.scrollIntoView({block:'nearest'}) });
+  $('chooseTeam').addEventListener('click',()=>{ setView('setup'); setTimeout(()=>els.playerName.focus(),50) });
+  $('chooseJoin').addEventListener('click',()=>{ setView('setup'); setTimeout(()=>els.joinCode.focus(),50) });
+  $('setupBack').addEventListener('click',()=>setView('landing'));
+  $('homeBtn').addEventListener('click',e=>{ e.preventDefault(); if(!room) setView('landing') });
+  $('preview').innerHTML='<div class="pv-l"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div><div class="pv-g">'+Array.from({length:25},(_,i)=>`<span class="pv-c${i===12?' free':''}${[10,11,12,13,14].includes(i)?' on line':[3,17,21].includes(i)?' on':''}"></span>`).join('')+'</div>';
+  { let saved=false; try{ saved=!!JSON.parse(localStorage.getItem('bingoSolo')) }catch{} setView(new URLSearchParams(location.search).has('room')?'setup':saved?'game':'landing') }
+
+  if(configured){ initFirebase().then(async ok=>{if(!ok)return;const q=new URLSearchParams(location.search).get('room');if(q){setView('setup');els.joinCode.value=cleanCode(q);setStatus('st.invite','',{code:cleanCode(q)})}}) } else { els.firebaseNotice.classList.remove('hidden') }
 </script>
 </body>
 </html>
