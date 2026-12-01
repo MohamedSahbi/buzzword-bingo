@@ -912,7 +912,10 @@
       if (!nextSeg) return 600;
       if (/^§react/.test(nextSeg.raw)) return 500 + pace() * 500;
       const len = nextSeg.text.replace(/^§\w+\s*/, '').length;
-      return (300 + pace() * 1200 + Math.min(2600, 600 + len * 35)) * 1.25;   // pause + typing time; seeded so live rooms stay in sync
+      // pause + typing time, plus ~20 s of extra reading time spread over the whole chat (testers found it too fast).
+      // Seeded and deterministic, so live rooms stay in sync.
+      const extra = 20000 / Math.max(8, segs.filter(x => !/^§react/.test(x.raw)).length);
+      return (300 + pace() * 1200 + Math.min(2600, 600 + len * 35)) * 1.25 + extra;
     }
     function showTyping(who) { const el = document.createElement('div'); el.className = 'typing'; el.innerHTML = `${esc(t('typing', { who }))} <i></i><i></i><i></i>`; feed.appendChild(el); feed.scrollTop = feed.scrollHeight; return el; }
     function showChat(seg) {
