@@ -85,34 +85,36 @@
 .linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 
   /* ---------- redesign: one banner, one mode choice, one card ---------- */
-  .topbar{margin-bottom:14px}.brand h1{font-size:clamp(22px,2.4vw,28px)}.logo{width:42px;height:42px;font-size:21px}
+  .topbar{margin-bottom:10px}.brand h1{font-size:clamp(22px,2.4vw,28px)}.logo{width:42px;height:42px;font-size:21px}
   .top-actions{display:flex;gap:8px;align-items:center}
   .conn-pill{display:none}body.in-room .conn-pill{display:inline-flex}
   .menu-wrap{position:relative}.menu-btn{display:inline-flex;font-size:20px;line-height:1;padding:6px 12px;font-weight:900}
   .more-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:35;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px #0003;min-width:230px}
   .more-menu.open{display:flex}
   .more-menu .pill{border:0;background:transparent;border-radius:10px;justify-content:flex-start;width:100%;padding:10px 12px;font-size:14px;color:var(--ink)}.more-menu .pill:hover{background:#eef3f8}
-  .advent-banner{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:14px 18px 12px;border-radius:16px;color:#f7fbff;overflow:hidden;
+  .advent-banner{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:12px 18px 8px;border-radius:16px;color:#f7fbff;overflow:hidden;
     background:radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#ffffff24 1px,transparent 1.5px) 17px 17px/34px 34px,linear-gradient(100deg,#0d2236,#143552 60%,#1b4468);box-shadow:0 10px 26px #0d223633}
   .advent-banner::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:repeating-linear-gradient(45deg,#b3261e 0 12px,#f2b84b 12px 24px)}
-  .ab-ic{font-size:32px;line-height:1}.ab-text{flex:1;min-width:0;font:700 clamp(17px,2vw,23px)/1.2 Georgia,'Times New Roman',serif}
-  .ab-cta{flex:none;text-decoration:none;background:#f2b84b;color:#132433;font-weight:800;border-radius:999px;padding:10px 20px;box-shadow:0 3px 0 #b9852b}.ab-cta:hover{filter:brightness(1.06)}
+  .ab-ic{font-size:28px;line-height:1}.ab-text{flex:1;min-width:0;font:700 clamp(17px,2vw,23px)/1.2 Georgia,'Times New Roman',serif}
+  .ab-cta{flex:none;text-decoration:none;background:#f2b84b;color:#132433;font-weight:800;border-radius:999px;padding:8px 20px;box-shadow:0 3px 0 #b9852b}.ab-cta:hover{filter:brightness(1.06)}
   .ab-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}.ab-soon{flex:none;color:#f2b84b;font-weight:800;white-space:nowrap}
-  .hero{margin:0 0 12px;padding:8px 8px 8px 18px;gap:12px;flex-wrap:nowrap}.hero .premise{font-size:16px;flex:1 1 auto}
-  .hero .tabs{margin:0;flex:none}.hero .tab{padding:8px 18px;white-space:nowrap}
+  .hero{margin:0 0 10px;padding:6px 6px 6px 18px;gap:12px;flex-wrap:nowrap}.hero .premise{font-size:16px;flex:1 1 auto}
+  .hero .tabs{margin:0;flex:none}.hero .tab{padding:6px 18px;white-space:nowrap}
   .how{margin:14px auto 0;max-width:620px;border-top:0}.how summary{color:var(--muted);font-size:13px;text-align:center}
   body:not(.in-room) #panePlayers,body:not(.in-room) #paneActivity,body:not(.in-room) .tabbar button[data-tab=activity]{display:none}
-  .letters,.board{max-width:620px;margin-inline:auto}.letters{margin-bottom:6px}
+  .letters,.board{max-width:620px;margin-inline:auto}.letters{margin-bottom:6px}.card-actions{display:flex;gap:8px;margin-bottom:10px}.card-actions .btn{flex:1}
   @media(min-width:721px){
     .shell{max-width:1160px;padding:14px 24px 6px}
     body:not(.has-side) .side{display:none}body:not(.has-side) .layout{grid-template-columns:1fr}
     .layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px}
     .game{padding:12px 18px 14px}
-    .toolbar{flex-wrap:nowrap;align-items:flex-start;gap:12px;margin-bottom:10px}
+    .toolbar{margin-bottom:8px}
     .field.topic-field{flex:1 1 auto}.topic-field>label{display:none}
-    .tiles{display:flex;flex-wrap:wrap;gap:6px}
-    .tile{flex-direction:row;align-items:center;gap:5px;padding:5px 11px;border-width:1.5px;border-radius:999px;font-size:13px}.tile .te{font-size:16px}.tile .tn{display:block;white-space:nowrap}
-    .toolbar>.btn{flex:none;white-space:nowrap}#newCard{background:var(--brand);color:#fff}#newCard:hover{background:var(--brand2)}
+    .topic-field{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:100%}.tiles{display:contents}.custom-edit{margin:0}
+    .tile{flex-direction:row;align-items:center;gap:5px;padding:4px 10px;border-width:1.5px;border-radius:999px;font-size:12.5px}.tile .te{font-size:16px}.tile .tn{display:block;white-space:nowrap}
+    .card-area{--bw:min(620px,max(420px,calc(100dvh - 318px)));display:grid;grid-template-columns:1fr var(--bw) 1fr;gap:14px;align-items:start}
+    .card-main{grid-column:2}.card-actions{grid-column:3;grid-row:1;display:grid;gap:8px;justify-self:start;width:max-content;max-width:100%}
+    .card-main .letters,.card-main .board{max-width:none}
     .status{min-height:0;margin:0 0 6px}.status:empty{display:none}
     .board,.letters{gap:6px}.letters span{font-size:22px;line-height:1.1}
     .hero .tab{flex:1}.hero .tabs.mode{min-width:300px}
@@ -152,13 +154,12 @@
       <section class="panel game" id="paneCard">
         <div class="toolbar">
           <div class="field topic-field"><label id="topicLabel" data-i18n="topic"></label><select id="topic" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="topicTiles" class="tiles" role="group" aria-labelledby="topicLabel"></div><button id="editCustom" class="btn small custom-edit hidden" type="button" data-i18n="custom.edit"></button></div>
-          <button id="newCard" class="btn"></button>
-          <button id="resetMarks" class="btn" data-i18n="resetMarks"></button>
         </div>
         <div id="roomBanner" class="room-banner"><div><span class="mini" data-i18n="roomCodeLabel"></span><br><span id="roomCode" class="room-code"></span></div><div><strong id="roomMode"></strong><br><span id="roomHost" class="mini"></span></div><button id="copyInvite" class="btn small primary" data-i18n="copyInvite"></button></div>
         <div id="status" class="status" role="status" aria-live="polite"></div>
-        <div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
-        <div id="board" class="board"></div>
+        <div class="card-area"><div class="card-actions"><button id="newCard" class="btn primary"></button><button id="resetMarks" class="btn" data-i18n="resetMarks"></button></div>
+        <div class="card-main"><div class="letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+        <div id="board" class="board"></div></div></div>
         <div id="win" class="win" role="alert" data-i18n="win"></div>
         <div id="winShare"></div>
       </section>
