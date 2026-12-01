@@ -55,23 +55,17 @@
   .boss-grid{overflow:auto;flex:1}.boss table{border-collapse:collapse;min-width:100%}.boss td,.boss th{border:1px solid #e1e1e1;padding:3px 8px;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
   .boss th{background:#f3f3f3;color:#666;font-weight:400}.boss td.lbl{text-align:start}.boss tr:last-child td{font-weight:600}.boss-hint{padding:6px 12px;color:#888;font-size:12px;border-top:1px solid #e1e1e1}
   .topbar{flex-wrap:wrap}
-  .menu-btn,.m-only,.m-label,.tabbar{display:none}
+  .tabbar{display:none}
   .cell{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:normal;word-break:normal}
   /* ---------- phones: app bar + ☰ menu + bottom tabs ---------- */
   @media(max-width:720px){
     body{padding-bottom:76px}
     .shell{padding:0 10px 10px}
     .topbar{position:sticky;top:0;z-index:30;margin:0 -10px 10px;padding:10px 12px;background:#eef4fbf2;backdrop-filter:blur(6px);flex-wrap:nowrap;align-items:center;border-bottom:1px solid var(--line)}
-    .topbar h1{font-size:22px}.sub{display:none}.logo{width:38px;height:38px}
-    .menu-btn{display:inline-flex;margin-inline-start:auto;font-size:18px;padding:6px 12px}
-    .top-actions{display:none}
-    .top-actions.open{display:flex;position:absolute;top:58px;inset-inline-end:10px;flex-direction:column;align-items:stretch;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 40px #0003;min-width:220px}
-    .top-actions.open .pill{justify-content:flex-start;width:100%;padding:10px 12px;font-size:15px}
-    .top-actions.open .m-only{display:inline-flex}.top-actions.open .m-label{display:inline}
-    #print{display:none}
+    .topbar h1{font-size:22px}.logo{width:38px;height:38px}
     .toolbar{gap:8px}.toolbar .field{width:100%}.toolbar .btn{flex:1}
     .cell{font-size:clamp(8.5px,2.75vw,12px);padding:3px;line-height:1.12}
-    .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0001}
+    .tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0001}
     .tabbar button{position:relative;border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
     .tabbar button.on{color:var(--brand);background:#eaf2ff}
     .tabbar .badge{position:absolute;top:4px;inset-inline-end:28%;width:8px;height:8px;border-radius:50%;background:#e0453a;display:none}
@@ -89,29 +83,70 @@
     .made-by{text-align:center;font-size:12px;opacity:.65;margin:18px 0 90px}.made-by a{color:inherit}
   #fsBtn.fs-on{background:#f2b84b;color:#132433}
 .linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+
+  /* ---------- redesign: one banner, one mode choice, one card ---------- */
+  .topbar{margin-bottom:14px}.brand h1{font-size:clamp(22px,2.4vw,28px)}.logo{width:42px;height:42px;font-size:21px}
+  .top-actions{display:flex;gap:8px;align-items:center}
+  .conn-pill{display:none}body.in-room .conn-pill{display:inline-flex}
+  .menu-wrap{position:relative}.menu-btn{display:inline-flex;font-size:20px;line-height:1;padding:6px 12px;font-weight:900}
+  .more-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:35;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px #0003;min-width:230px}
+  .more-menu.open{display:flex}
+  .more-menu .pill{border:0;background:transparent;border-radius:10px;justify-content:flex-start;width:100%;padding:10px 12px;font-size:14px;color:var(--ink)}.more-menu .pill:hover{background:#eef3f8}
+  .advent-banner{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 12px;padding:14px 18px 12px;border-radius:16px;color:#f7fbff;overflow:hidden;
+    background:radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/34px 34px,radial-gradient(#ffffff24 1px,transparent 1.5px) 17px 17px/34px 34px,linear-gradient(100deg,#0d2236,#143552 60%,#1b4468);box-shadow:0 10px 26px #0d223633}
+  .advent-banner::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:repeating-linear-gradient(45deg,#b3261e 0 12px,#f2b84b 12px 24px)}
+  .ab-ic{font-size:32px;line-height:1}.ab-text{flex:1;min-width:0;font:700 clamp(17px,2vw,23px)/1.2 Georgia,'Times New Roman',serif}
+  .ab-cta{flex:none;text-decoration:none;background:#f2b84b;color:#132433;font-weight:800;border-radius:999px;padding:10px 20px;box-shadow:0 3px 0 #b9852b}.ab-cta:hover{filter:brightness(1.06)}
+  .ab-cta:focus-visible{outline:3px solid #fff;outline-offset:2px}.ab-soon{flex:none;color:#f2b84b;font-weight:800;white-space:nowrap}
+  .hero{margin:0 0 12px;padding:8px 8px 8px 18px;gap:12px;flex-wrap:nowrap}.hero .premise{font-size:16px;flex:1 1 auto}
+  .hero .tabs{margin:0;flex:none}.hero .tab{padding:8px 18px;white-space:nowrap}
+  .how{margin:14px auto 0;max-width:620px;border-top:0}.how summary{color:var(--muted);font-size:13px;text-align:center}
+  body:not(.in-room) #panePlayers,body:not(.in-room) #paneActivity,body:not(.in-room) .tabbar button[data-tab=activity]{display:none}
+  .letters,.board{max-width:620px;margin-inline:auto}.letters{margin-bottom:6px}
+  @media(min-width:721px){
+    .shell{max-width:1160px;padding:14px 24px 6px}
+    body:not(.has-side) .side{display:none}body:not(.has-side) .layout{grid-template-columns:1fr}
+    .layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+    .game{padding:12px 18px 14px}
+    .toolbar{flex-wrap:nowrap;align-items:flex-start;gap:12px;margin-bottom:10px}
+    .field.topic-field{flex:1 1 auto}.topic-field>label{display:none}
+    .tiles{display:flex;flex-wrap:wrap;gap:6px}
+    .tile{flex-direction:row;align-items:center;gap:5px;padding:5px 11px;border-width:1.5px;border-radius:999px;font-size:13px}.tile .te{font-size:16px}.tile .tn{display:block;white-space:nowrap}
+    .toolbar>.btn{flex:none;white-space:nowrap}#newCard{background:var(--brand);color:#fff}#newCard:hover{background:var(--brand2)}
+    .status{min-height:0;margin:0 0 6px}.status:empty{display:none}
+    .board,.letters{gap:6px}.letters span{font-size:22px;line-height:1.1}
+    .hero .tab{flex:1}.hero .tabs.mode{min-width:300px}
+  }
+  @media(max-width:720px){.hero{display:none}.advent-banner{padding:14px 12px 10px;gap:10px;flex-wrap:wrap}.ab-ic{font-size:26px}.ab-text{flex:1 1 150px;font-size:16px}.ab-cta{width:100%;text-align:center}#langBtnText{display:none}.how{margin-bottom:6px}}
+  @media print{.advent-banner,.hero,.how{display:none!important}}
 </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><div class="logo">▦</div><div><h1>Buzzword Bingo</h1><p class="sub" data-i18n="sub"></p></div></div>
-      <button id="menuBtn" class="pill icon-btn menu-btn" type="button" aria-expanded="false" data-i18n-aria="menu.open">☰</button>
+      <div class="brand"><div class="logo">▦</div><h1>Buzzword Bingo</h1></div>
       <div class="top-actions" id="topActions">
-        <button id="langBtn" class="pill lang-btn" type="button" data-i18n-title="settings.open" data-i18n-aria="settings.open">🌐 <span id="langBtnText"></span></button>
-        <a id="adventLink" class="pill icon-btn" href="advent.html" style="text-decoration:none">🎄 <span data-i18n="advent.open"></span></a>
-        <button id="soundBtn" class="pill icon-btn" type="button"></button>
-        <button id="bossBtn" class="pill icon-btn" type="button" data-i18n-title="boss.open" data-i18n-aria="boss.open">📊 <span class="m-label" data-i18n="boss.open"></span></button>
-        <button id="fsBtn" class="pill icon-btn hidden" type="button" data-i18n-title="fullscreen" data-i18n-aria="fullscreen">⛶ <span class="m-label" data-i18n="fullscreen"></span></button>
-        <button id="printMenu" class="pill icon-btn m-only" type="button">🖨️ <span data-i18n="print"></span></button>
         <div class="pill conn-pill"><span id="connectionDot" class="dot"></span><span id="connectionText"></span></div>
+        <button id="langBtn" class="pill lang-btn" type="button" data-i18n-title="settings.open" data-i18n-aria="settings.open">🌐 <span id="langBtnText"></span></button>
+        <div class="menu-wrap">
+          <button id="menuBtn" class="pill icon-btn menu-btn" type="button" aria-expanded="false" aria-haspopup="true" data-i18n-aria="menu.open">⋯</button>
+          <div class="more-menu" id="moreMenu">
+            <button id="soundBtn" class="pill icon-btn" type="button"></button>
+            <button id="bossBtn" class="pill icon-btn" type="button" data-i18n-title="boss.open" data-i18n-aria="boss.open">📊 <span class="m-label" data-i18n="boss.open"></span></button>
+            <button id="fsBtn" class="pill icon-btn hidden" type="button" data-i18n-title="fullscreen" data-i18n-aria="fullscreen">⛶ <span class="m-label" data-i18n="fullscreen"></span></button>
+            <button id="print" class="pill icon-btn" type="button">🖨️ <span data-i18n="print"></span></button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- One-line premise and the two ways to play (plus the Advent calendar in season). -->
+    <!-- Advent banner: 1-26 Dec the button, in November a teaser, otherwise hidden (see script). -->
+    <section class="advent-banner hidden" id="adventBanner"><span class="ab-ic" aria-hidden="true">🎄</span><div class="ab-text" data-i18n="advent.banner"></div>
+      <a id="adventCta" class="ab-cta hidden" href="advent.html" data-i18n="advent.cta"></a><span id="adventSoon" class="ab-soon hidden" data-i18n="advent.soon"></span></section>
+
+    <!-- One-line premise and the single Solo / Play together choice (phones use the bottom tabs). -->
     <section class="hero" id="hero"><p class="premise" data-i18n="hero.premise"></p>
-      <div class="hero-actions"><button id="heroSolo" class="btn primary" type="button">🎯 <span data-i18n="hero.solo"></span></button>
-        <button id="heroTeam" class="btn" type="button">👥 <span data-i18n="nav.play"></span></button>
-        <a id="heroAdvent" class="btn advent hidden" href="advent.html">🎄 <span data-i18n="advent.open"></span></a></div></section>
+      <div class="tabs mode" role="group"><button id="soloTab" class="tab active" type="button" aria-pressed="true">🎯 <span data-i18n="solo"></span></button><button id="multiTab" class="tab" type="button" aria-pressed="false">👥 <span data-i18n="nav.play"></span></button></div></section>
 
     <div class="layout">
       <section class="panel game" id="paneCard">
@@ -119,7 +154,6 @@
           <div class="field topic-field"><label id="topicLabel" data-i18n="topic"></label><select id="topic" class="hidden" aria-hidden="true" tabindex="-1"></select><div id="topicTiles" class="tiles" role="group" aria-labelledby="topicLabel"></div><button id="editCustom" class="btn small custom-edit hidden" type="button" data-i18n="custom.edit"></button></div>
           <button id="newCard" class="btn"></button>
           <button id="resetMarks" class="btn" data-i18n="resetMarks"></button>
-          <button id="print" class="btn right" data-i18n="print"></button>
         </div>
         <div id="roomBanner" class="room-banner"><div><span class="mini" data-i18n="roomCodeLabel"></span><br><span id="roomCode" class="room-code"></span></div><div><strong id="roomMode"></strong><br><span id="roomHost" class="mini"></span></div><button id="copyInvite" class="btn small primary" data-i18n="copyInvite"></button></div>
         <div id="status" class="status" role="status" aria-live="polite"></div>
@@ -131,9 +165,7 @@
 
       <aside class="side">
         <section class="panel" id="panePlay">
-          <div class="tabs"><button id="soloTab" class="tab active" data-i18n="solo"></button><button id="multiTab" class="tab" data-i18n="multi"></button></div>
-          <div id="soloControls" class="stack"><p class="help" data-i18n="soloHelp"></p><button id="startSolo" class="btn primary" data-i18n="startSolo"></button></div>
-          <div id="multiControls" class="stack hidden">
+          <div id="multiControls" class="stack">
             <div class="field"><label for="playerName" data-i18n="yourName"></label><input id="playerName" maxlength="24" autocomplete="nickname" data-i18n-ph="namePh"></div>
             <button id="openCreate" class="btn primary" data-i18n="createRoom"></button>
             <div class="divider"></div>
@@ -153,10 +185,10 @@
         <section class="panel" id="paneActivity">
           <h2 data-i18n="activity"></h2>
           <div id="feed" class="feed"></div>
-          <details><summary data-i18n="how"></summary><ol class="steps help"><li data-i18n="how1"></li><li data-i18n="how2"></li><li data-i18n="how3"></li><li data-i18n="how4"></li><li data-i18n="how5"></li></ol></details>
         </section>
       </aside>
     </div>
+    <details class="how"><summary data-i18n="how"></summary><ol class="steps help"><li data-i18n="how1"></li><li data-i18n="how2"></li><li data-i18n="how3"></li><li data-i18n="how4"></li><li data-i18n="how5"></li></ol></details>
   </main>
   <nav class="tabbar" id="tabbar" aria-label="Sections">
     <button type="button" data-tab="card">🎯 <span data-i18n="nav.card"></span></button>
@@ -214,7 +246,7 @@
   import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, push, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
   const $ = id => document.getElementById(id);
-  const els = ['topic','newCard','resetMarks','print','board','win','status','soloTab','multiTab','soloControls','multiControls','playerName','openCreate','joinCode','joinRoom','leaveRoom','endRoom','players','playerCount','feed','roomBanner','roomCode','roomMode','roomHost','copyInvite','createModal','createTopic','createLang','createMode','cancelCreate','createRoom','startSolo','connectionDot','connectionText','firebaseNotice','hostModal','hostModalTitle','hostModalBody','hostModalActions','langBtn','langBtnText','langModal','siteLang','cardLang','langRoomNote','langDone','soundBtn','bossBtn','boss','bossFile','bossGrid','bossHint','topicTiles','editCustom','createEditCustom','customModal','customWords','customFree','customCount','customNeed','customSave','customCancel'].reduce((o,id)=>(o[id]=$(id),o),{});
+  const els = ['topic','newCard','resetMarks','print','board','win','status','soloTab','multiTab','multiControls','playerName','openCreate','joinCode','joinRoom','leaveRoom','endRoom','players','playerCount','feed','roomBanner','roomCode','roomMode','roomHost','copyInvite','createModal','createTopic','createLang','createMode','cancelCreate','createRoom','connectionDot','connectionText','firebaseNotice','hostModal','hostModalTitle','hostModalBody','hostModalActions','langBtn','langBtnText','langModal','siteLang','cardLang','langRoomNote','langDone','soundBtn','bossBtn','boss','bossFile','bossGrid','bossHint','topicTiles','editCustom','createEditCustom','customModal','customWords','customFree','customCount','customNeed','customSave','customCancel'].reduce((o,id)=>(o[id]=$(id),o),{});
   const configured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('REPLACE_ME');
   let app, auth, db, uid = null, roomCode = null, room = null, unsubscribers = [], soloBoard = [], soloMarks = {}, soloSeed = Date.now().toString();
   // Room lifecycle: hosts can end or hand over a room; if the host is away for HOST_GRACE_MS the
@@ -408,9 +440,9 @@
   function saveCustom(){ const words=parseWords(els.customWords.value); if(words.length<CUSTOM_MIN)return; const free=els.customFree.value.trim().slice(0,CUSTOM_LEN);
     localStorage.setItem('bingoCustom',JSON.stringify({words,free})); closeCustom(true);
     if(customCtx==='solo'){ els.topic.value='custom'; syncCustomUi(); freshSolo() } else syncCustomUi() }
-  function showTab(multi){ els.soloTab.classList.toggle('active',!multi);els.multiTab.classList.toggle('active',multi);els.soloControls.classList.toggle('hidden',multi);els.multiControls.classList.toggle('hidden',!multi);if(multi&&!configured)els.firebaseNotice.classList.remove('hidden') }
+  function showTab(multi){ multi=multi||!!room; document.body.classList.toggle('has-side',multi);els.soloTab.classList.toggle('active',!multi);els.multiTab.classList.toggle('active',multi);els.soloTab.setAttribute('aria-pressed',String(!multi));els.multiTab.setAttribute('aria-pressed',String(multi));if(multi&&!configured)els.firebaseNotice.classList.remove('hidden') }
   function syncRoomUi(){
-    const active=!!room; els.roomBanner.classList.toggle('show',active); els.leaveRoom.classList.toggle('hidden',!active); els.joinRoom.classList.toggle('hidden',active); els.openCreate.classList.toggle('hidden',active); els.joinCode.parentElement.classList.toggle('hidden',active);
+    const active=!!room; document.body.classList.toggle('in-room',active); if(!active&&document.body.dataset.tab==='activity')setTab('play'); els.roomBanner.classList.toggle('show',active); els.leaveRoom.classList.toggle('hidden',!active); els.joinRoom.classList.toggle('hidden',active); els.openCreate.classList.toggle('hidden',active); els.joinCode.parentElement.classList.toggle('hidden',active);
     els.endRoom.classList.toggle('hidden',!active||room.meta.hostId!==uid);
     els.connectionDot.classList.toggle('on',active);els.connectionText.textContent=active?t('conn.live',{code:roomCode}):t('conn.solo'); els.topic.disabled=active; syncCustomUi();
     if(active){els.roomCode.textContent=roomCode;els.roomMode.textContent=`${t(room.meta.mode==='shared'?'roomShared':'roomIndividual')} · 🔒 ${langLabel(currentLang())}`;els.roomHost.textContent=t('hostedBy',{name:room.meta.hostName});els.topic.value=PICK_KEYS.includes(room.meta.topic)?room.meta.topic:'mixed';syncCustomUi();showTab(true)}
@@ -509,13 +541,13 @@
     paint(); addEventListener('storage', paint); document.addEventListener('visibilitychange', paint);
     rl.onclick = () => openReport({ where: 'main page' }); document.getElementById('faqLink').onclick = () => openFaq({ section: 'bingo' }); }
   // ---- Phones: ☰ menu and bottom tabs ----
-  const menuBtn = $('menuBtn'), topActions = $('topActions');
-  function setMenu(open){ topActions.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '☰' }
-  menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!topActions.classList.contains('open')) });
-  topActions.addEventListener('click', e => { if (e.target.closest('button,a')) setMenu(false) });
-  document.addEventListener('click', e => { if (topActions.classList.contains('open') && !topActions.contains(e.target)) setMenu(false) });
-  $('printMenu').addEventListener('click', () => print());
-  function setTab(tab){ document.body.dataset.tab = tab; document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'activity') $('actBadge').classList.remove('show'); window.scrollTo({ top: 0 }) }
+  const menuBtn = $('menuBtn'), moreMenu = $('moreMenu');
+  function setMenu(open){ moreMenu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '⋯' }
+  menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!moreMenu.classList.contains('open')) });
+  moreMenu.addEventListener('click', e => { if (e.target.closest('button,a')) setMenu(false) });
+  document.addEventListener('click', e => { if (moreMenu.classList.contains('open') && !moreMenu.contains(e.target)) setMenu(false) });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && moreMenu.classList.contains('open')) { setMenu(false); menuBtn.focus() } });
+  function setTab(tab){ document.body.dataset.tab = tab; if (matchMedia('(max-width:720px)').matches) showTab(tab === 'play'); document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); if (tab === 'activity') $('actBadge').classList.remove('show'); window.scrollTo({ top: 0 }) }
   document.querySelectorAll('#tabbar [data-tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
   setTab('card');
 
@@ -528,16 +560,13 @@
   els.createTopic.addEventListener('change',()=>{ syncCustomUi(); if(els.createTopic.value==='custom'&&!loadCustom())openCustom('create') });
   els.customWords.addEventListener('input',updateCustomCount); els.customCancel.addEventListener('click',()=>closeCustom(false)); els.customSave.addEventListener('click',saveCustom);
   els.customModal.addEventListener('click',e=>{if(e.target===els.customModal)closeCustom(false)}); els.customModal.addEventListener('keydown',e=>{if(e.key==='Escape')closeCustom(false)}); els.newCard.addEventListener('click',()=>room?hostNewGame():freshSolo()); els.resetMarks.addEventListener('click',()=>room?hostReset():resetSoloMarks()); els.print.addEventListener('click',()=>print());
-  // Hero: solo jumps to the card, team opens the room controls (on phones via the bottom tabs).
-  const phone=()=>matchMedia('(max-width:860px)').matches;
-  $('heroSolo').addEventListener('click',()=>{ if(room) return; showTab(false); if(phone()) setTab('card'); els.board.scrollIntoView({behavior:'smooth',block:'center'}) });
-  $('heroTeam').addEventListener('click',()=>{ showTab(true); if(phone()) setTab('play'); else els.multiTab.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>els.playerName.focus(),300) });
-  { const m=new Date().getMonth(); $('heroAdvent').classList.toggle('hidden', !(m===10||m===11||m===0)); }
+  // Advent banner: button 1-26 Dec, "opens 1 December" teaser in November, hidden otherwise.
+  { const d=new Date(), m=d.getMonth(), live=m===11&&d.getDate()<=26, soon=m===10; $('adventBanner').classList.toggle('hidden',!(live||soon)); $('adventCta').classList.toggle('hidden',!live); $('adventSoon').classList.toggle('hidden',!soon) }
   // Language changed on the Advent page (other tab, or this page restored with the back button): follow it.
   const syncSiteLang=()=>{ const s=pickLang(localStorage.getItem('bingoSiteLang'))||siteLang, p=localStorage.getItem('bingoCardLang')||'auto'; if(s===siteLang&&p===cardPref) return; const before=soloCardLang(); siteLang=s; cardPref=p; applyI18n(); if(!room&&soloCardLang()!==before) freshSolo(); };
   addEventListener('storage',e=>{ if(e.key==='bingoSiteLang'||e.key==='bingoCardLang') syncSiteLang() }); addEventListener('pageshow',syncSiteLang); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncSiteLang() });
   if(canFullscreen()){ $('fsBtn').classList.remove('hidden'); $('fsBtn').addEventListener('click',()=>toggleFullscreen()); }
-  els.soloTab.addEventListener('click',()=>showTab(false)); els.multiTab.addEventListener('click',()=>showTab(true)); els.startSolo.addEventListener('click',freshSolo);
+  els.soloTab.addEventListener('click',()=>showTab(false)); els.multiTab.addEventListener('click',()=>{ showTab(true); setTimeout(()=>els.playerName.focus(),150) });
   els.openCreate.addEventListener('click',async()=>{if(await requireFirebase()){els.createTopic.value=els.topic.value;syncCustomUi();els.createLang.value=soloCardLang();els.createModal.classList.add('show')}}); els.cancelCreate.addEventListener('click',()=>els.createModal.classList.remove('show')); els.createModal.addEventListener('click',e=>{if(e.target===els.createModal)els.createModal.classList.remove('show')}); els.createRoom.addEventListener('click',createRoom);
   els.joinCode.addEventListener('input',e=>e.target.value=cleanCode(e.target.value)); els.joinRoom.addEventListener('click',()=>joinRoom()); els.leaveRoom.addEventListener('click',openLeave); els.endRoom.addEventListener('click',openEndRoom); els.hostModal.addEventListener('click',e=>{if(e.target===els.hostModal)closeModal()});
   els.copyInvite.addEventListener('click',async()=>{const u=new URL(location.href);u.searchParams.set('room',roomCode);await navigator.clipboard.writeText(u.href);setStatus('st.inviteCopied','success')});
