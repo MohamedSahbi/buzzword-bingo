@@ -277,6 +277,20 @@
 
   <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
   <footer class="made-by">© 2026 <a href="https://mohamedsahbi.com" rel="author">Mohamed Sahbi</a> · <button type="button" id="faqLink" class="linkish"></button> · <button type="button" id="reportLink" class="linkish"></button></footer>
+<script>
+  // If a file fails to load (a network hiccup or a half-updated cache) the page must not stay blank:
+  // refetch the site's files and reload once; if it is still blank, show a Reload button.
+  (() => {
+    const fresh = async () => { const urls = [location.pathname, ...performance.getEntriesByType('resource').map(r => r.name).filter(u => u.startsWith(location.origin) && /\.(js|html|json)(\?|$)/.test(u))]; await Promise.all(urls.map(u => fetch(u, { cache: 'reload' }).catch(() => {}))); location.reload(); };
+    setTimeout(() => {
+      if (document.body.dataset.view) { sessionStorage.removeItem('bbIdxReloaded'); return; }
+      if (!sessionStorage.getItem('bbIdxReloaded')) { sessionStorage.setItem('bbIdxReloaded', '1'); fresh(); return; }
+      const b = document.createElement('button'); b.textContent = '↻ Reload'; b.className = 'btn primary';
+      b.style.cssText = 'position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:18px;padding:14px 28px;z-index:99';
+      b.onclick = fresh; document.body.appendChild(b);
+    }, 7000);
+  })();
+</script>
 <script type="module">
   import { firebaseConfig } from './firebase-config.js';
   import { LANGUAGES, TOPIC_KEYS, translate, topicData, detectLanguage } from './languages/index.js';

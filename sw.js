@@ -7,7 +7,11 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== self.location.origin || !/\.(js|html|json|webmanifest)$|\/$/.test(u.pathname)) return;
   // A navigation request can't be copied with options, so refetch its URL instead.
-  e.respondWith((r.mode === 'navigate' ? fetch(r.url, { cache: 'no-cache' }) : fetch(r, { cache: 'no-cache' })).catch(() => fetch(r)));
+  // GitHub Pages sometimes answers a single file with a 5xx or drops it; one missing module blanks the whole page,
+  // so retry (up to twice, briefly) before handing the response over.
+  const get = () => (r.mode === 'navigate' ? fetch(r.url, { cache: 'no-cache' }) : fetch(r, { cache: 'no-cache' }));
+  const tryGet = async (left = 2) => { try { const res = await get(); if (res.status >= 500 && left) throw 0; return res; } catch { if (!left) return fetch(r); await new Promise(z => setTimeout(z, 400)); return tryGet(left - 1); } };
+  e.respondWith(tryGet());
 });
 self.addEventListener('push', e => {
   let p = {}; try { p = e.data ? e.data.json() : {}; } catch {}
