@@ -191,6 +191,17 @@
   @media (min-width:700px) and (orientation:landscape){.res-score{font-size:72px}}
   /* Laptop/desktop: while a door is open, drop the page title, intro and banner so the whole round fits the screen;
      squares are capped by the screen height (4 rows + chat header must fit), and the header keeps only what has no other home. */
+  /* Phones upright (iPhone Safari keeps its bars, so size by the SMALL viewport, svh): the chat strip and the 4×3 card
+     share what is left of the screen, so the whole round fits without scrolling. Squares never stretch tall. */
+  @media (max-width:860px) and (orientation:portrait){
+    .bingo-door.running .feed{height:clamp(96px, 19svh, 190px)}
+    .bingo-door.running .sq{aspect-ratio:auto;height:clamp(54px, calc((100svh - 300px - 19svh) / 3), 108px)}
+  }
+  /* Tablets and phones on their side with a tall-enough screen (iPad, iPhone with Safari bars): never stretch squares. */
+  @media (orientation:landscape) and (min-height:561px) and (max-width:899px){
+    .bingo-door .card{flex:none;grid-auto-rows:auto;align-content:start}
+    .bingo-door .sq{aspect-ratio:auto;height:clamp(58px, calc((100svh - 300px) / 3), 118px)}
+  }
   @media (min-width:900px) and (min-height:561px){
     body.playing #title, body.playing #subtitle, body.playing #banner{display:none}
     #hdrActions #remindMenu, #hdrActions #faqMenu, #hdrActions #reportMenu{display:none}
@@ -506,8 +517,8 @@
     if (sp.closest('.bingo-door')?.classList.contains('ended')) { sp.style.removeProperty('--fitH'); }
     else if (land) {
       const below = land ? 8 : 10, top = sp.getBoundingClientRect().top + window.scrollY - (document.body.classList.contains('playing') ? 0 : 0);
-      const avail = window.innerHeight - Math.min(top, window.innerHeight * 0.45) - below;
-      sp.style.setProperty('--fitH', Math.round(Math.min(window.innerHeight - 60, Math.max(200, avail))) + 'px');
+      const vh = Math.min(window.innerHeight, window.visualViewport?.height || 1e9), avail = vh - Math.min(top, vh * 0.45) - below;
+      sp.style.setProperty('--fitH', Math.round(Math.min(vh - 60, Math.max(160, avail))) + 'px');
     } else sp.style.removeProperty('--fitH'); // portrait/desktop: squares keep their own compact aspect ratio; spare room goes below the card
     const c = sp.querySelector('.card'); if (c) fitSquares(c);
   }
