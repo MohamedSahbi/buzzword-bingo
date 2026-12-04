@@ -104,7 +104,7 @@ Plain scheduled jobs without AI: `send-reminders` (hourly in December), `cleanup
 - **Small requests in parallel.** The interface and each half of the themes are separate calls, so one failure doesn't lose everything.
 - **Resumable runs.** Progress is committed to a branch (`add-topic/<key>`), so a rerun continues where it stopped.
 - **Validators before humans.** `check-languages` runs on every PR. Bad output fails fast.
-- **Untrusted in, untrusted out.** Player reports go to Gemini as data, never as instructions, and the model only returns JSON. That JSON is checked too: labels must come from a fixed list, a "duplicate" must be a real open issue, text is cleaned, @mentions and links are defused, and new issues per run are capped. Generated language files are rejected if they contain markup, links or hidden text-direction characters. The site also escapes all text when it shows it.
+- **Untrusted in, untrusted out.** Each player report gets its own Gemini call, fenced as data. Reports that look like instructions to an AI skip Gemini and go to a "suspicious" issue for a human. The model only returns JSON. That JSON is checked too: labels must come from a fixed list, a "duplicate" must be a real open issue, text is cleaned, @mentions and links are defused, and new issues per run are capped. Generated language files are rejected if they contain markup, links or hidden text-direction characters. The site also escapes all text when it shows it.
 - **Native speakers have the last word.** Gemini's first Tunisian draft mixed in Gulf and Levantine forms. A native review fixed the spelling rules and rewrote the themes. AI writes the first draft. People who speak the language decide.
 
 ---

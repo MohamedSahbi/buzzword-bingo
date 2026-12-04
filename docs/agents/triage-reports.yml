@@ -23,7 +23,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund firebase-admin@13
       - run: |
-          for l in player-report bug translation idea question severity:high severity:medium severity:low; do
+          for l in player-report bug translation idea question filtered-spam filtered-suspicious severity:high severity:medium severity:low; do
             gh label create "$l" --force >/dev/null 2>&1 || true
           done
         env:
