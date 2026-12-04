@@ -304,6 +304,7 @@
   import { openReport, reportText } from './report.js';
   import { openFaq, faqLabel } from './faq.js';
   import { track } from './track.js';
+  import { activateAppCheck } from './appcheck.js';
   import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
   import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, push, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 
@@ -527,7 +528,7 @@
   // ---- Firebase / rooms ----
   async function initFirebase(){
     if(!configured)return false;
-    try{ app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app); await signInAnonymously(auth); await new Promise(resolve=>{const off=onAuthStateChanged(auth,u=>{if(u){uid=u.uid;off();resolve()}})}); return true }
+    try{ app=initializeApp(firebaseConfig);await activateAppCheck(app,firebaseConfig.appCheckSiteKey);auth=getAuth(app);db=getDatabase(app); await signInAnonymously(auth); await new Promise(resolve=>{const off=onAuthStateChanged(auth,u=>{if(u){uid=u.uid;off();resolve()}})}); return true }
     catch(e){console.warn("firebase",e);setStatus("st.fbFailed","error");return false}
   }
   async function requireFirebase(){ if(db&&uid)return true; els.firebaseNotice.classList.remove('hidden');setStatus('st.needConfig','error');return false }

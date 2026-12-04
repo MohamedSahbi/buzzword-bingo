@@ -30,6 +30,7 @@ async function fb() {
   fbp ??= (async () => {
     const [{ initializeApp, getApps }, A, D] = await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'), import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js')]);
     const app = getApps().find(a => a.name === 'report') || initializeApp(firebaseConfig, 'report');
+    await (await import('./appcheck.js')).activateAppCheck(app, firebaseConfig.appCheckSiteKey);
     await A.signInAnonymously(A.getAuth(app));
     return { D, db: D.getDatabase(app) };
   })();

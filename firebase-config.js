@@ -8,7 +8,9 @@ export const firebaseConfig = {
   projectId: "buzzword-bingo-6eb48",
   storageBucket: "buzzword-bingo-6eb48.firebasestorage.app",
   messagingSenderId: "175931514661",
-  appId: "1:175931514661:web:7dc5227767d187c08f04cc"
+  appId: "1:175931514661:web:7dc5227767d187c08f04cc",
+  // Optional: reCAPTCHA v3 site key for Firebase App Check (public by design). Leave empty to keep App Check off.
+  appCheckSiteKey: ''
 };
 
 // Web Push certificate (public key) from Firebase console → Project settings → Cloud Messaging → Web configuration.

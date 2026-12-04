@@ -157,11 +157,13 @@ AGENTS.md             Rules for AI coding agents
 2. **Hosting:** enable GitHub Pages on `main` / root (or use Firebase Hosting).
 3. **Custom domain: verify it first.** Before you point your domain at GitHub Pages, verify it: profile **Settings → Pages → Add a domain**, add the `_github-pages-challenge-<your-username>` TXT record GitHub shows to your DNS, then click **Verify**. Without this, if your Pages site is ever unpublished or the CNAME removed while DNS still points at GitHub, someone else could claim your domain or a subdomain and serve their own page on it (subdomain takeover). Then add the `A`/`AAAA` records (or a `CNAME` for `www`), put your domain in the `CNAME` file, and tick **Enforce HTTPS**.
 4. **Restrict the Firebase browser key** in Google Cloud Console → Credentials: HTTP referrers = your domain, APIs = Identity Toolkit, Token Service, Firebase Installations, FCM Registration.
-5. **Secrets** (Settings → Secrets → Actions), only needed for the workflows:
+   - If you turn on App Check (next step), also allow the **Firebase App Check API**.
+5. **App Check (optional, blocks bots):** in Firebase console → **App Check**, register the web app with **reCAPTCHA v3** and add your domain. Paste the site key (public) into `appCheckSiteKey` in `firebase-config.js`. Leave it empty to keep App Check off. Watch **App Check → APIs** metrics for a few days in unenforced mode: verified requests should be nearly all. Then click **Enforce** for **Realtime Database** and **Authentication**. For local tests, open the page on `localhost`, copy the debug token from the console and add it under **Manage debug tokens**. GitHub Actions use the Admin SDK with a service account, which bypasses App Check.
+6. **Secrets** (Settings → Secrets → Actions), only needed for the workflows:
    - `FIREBASE_SERVICE_ACCOUNT`: service account key for cleanup and reminders. **Never commit it.**
    - `GEMINI_API_KEY`: free key from Google AI Studio, for the add-language and add-topic agents.
-6. **Local test:** `python3 -m http.server 8080`, then open http://localhost:8080 (ES modules need HTTP).
-7. Before committing language or calendar changes: `node scripts/check-languages.mjs` and `node scripts/check-advent.mjs` must report 0 errors.
+7. **Local test:** `python3 -m http.server 8080`, then open http://localhost:8080 (ES modules need HTTP).
+8. Before committing language or calendar changes: `node scripts/check-languages.mjs` and `node scripts/check-advent.mjs` must report 0 errors.
 
 Add a language or a theme by running the **add-language** or **add-topic** workflow from the Actions tab, or by hand following `docs/`.
 
