@@ -163,6 +163,27 @@ AGENTS.md             Rules for AI coding agents
 6. **Local test:** `python3 -m http.server 8080`, then open http://localhost:8080 (ES modules need HTTP).
 7. Before committing language or calendar changes: `node scripts/check-languages.mjs` and `node scripts/check-advent.mjs` must report 0 errors.
 
+### Optional: private content repo
+
+Not needed to run the game. Without it, bingo, live rooms and themes work as usual, and the Advent calendar uses the public practice calendars in `advent/` with every door open. You need it only for a **spoiler-free calendar that unlocks day by day**, and for the **feedback triage** and **game stats** jobs, which should write to private issues because they contain player feedback.
+
+The layout of mine (the content stays private, the structure doesn't have to):
+
+```
+calendars/<year>/<code>.js        One calendar per culture, same format as advent/<code>.js here
+scripts/check.mjs                 Validates every calendar (phrase counts, lengths, the ★ square)
+scripts/publish.mjs               Writes calendars to the database at /advent/<code>/<year>
+scripts/triage.mjs                Feedback triage agent (copy in docs/agents/)
+scripts/stats.mjs                 Daily play numbers as a comment on a private issue
+.github/workflows/publish.yml     On every push to calendars/ or scripts/: check, then publish
+.github/workflows/triage-reports.yml   Every 3 hours
+.github/workflows/game-stats.yml       Daily in December, weekly the rest of the year
+```
+
+How the time lock works: `publish.mjs` writes a public `meta` (dates, door types, release times) and the `doors`. The database rules in this repo let anyone read a door only from 00:00 on its date in the calendar's own `timezone` (e.g. `Europe/Prague`), so nobody can peek ahead, even with the browser's developer tools. The secrecy comes from the rules, not from hiding the repo structure.
+
+Secrets in the private repo: `FIREBASE_SERVICE_ACCOUNT`, `GEMINI_API_KEY`, and optionally `OWNER_UID` (the anonymous ID of your own phone, to get a push notification when new reports arrive).
+
 Add a language or a theme by running the **add-language** or **add-topic** workflow from the Actions tab, or by hand following `docs/`.
 
 ## License
