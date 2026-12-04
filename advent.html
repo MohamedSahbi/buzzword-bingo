@@ -1111,7 +1111,7 @@
   async function firebase() {
     if (fb) return fb;
     const [{ initializeApp }, A, D] = await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'), import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js')]);
-    const app = initializeApp(firebaseConfig, 'advent'); const auth = A.getAuth(app); const cred = await A.signInAnonymously(auth);
+    const app = initializeApp(firebaseConfig, 'advent'); await (await import('./appcheck.js')).activateAppCheck(app, firebaseConfig.appCheckSiteKey); const auth = A.getAuth(app); const cred = await A.signInAnonymously(auth);
     fb = { D, db: D.getDatabase(app), uid: cred.user.uid, app }; return fb;
   }
   function renderTeamStatic() {
