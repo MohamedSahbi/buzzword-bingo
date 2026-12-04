@@ -121,7 +121,7 @@ Plain scheduled jobs without AI: `send-reminders` (hourly in December), `cleanup
 
 | Item | Cost |
 |---|---|
-| Domain `buzzword-bingo.app` (WordPress.com) | about €10 for the first year (261 CZK) |
+| Domain `buzzword-bingo.app` (WordPress.com), optional | about €10 for the first year (261 CZK) |
 | GitHub Pages, GitHub Actions (public repo), Firebase Spark, Gemini free tier, GoatCounter | free |
 | Claude (coding agent) | my existing Claude Pro subscription |
 
@@ -155,7 +155,7 @@ AGENTS.md             Rules for AI coding agents
 
 1. **Firebase:** create a project, enable **Anonymous** sign-in, create a **Realtime Database** (European region for EU players), paste `database.rules.json` into **Rules** and publish. Register a web app and put its config in `firebase-config.js`. The web config is not a secret: the rules protect the data.
 2. **Hosting:** enable GitHub Pages on `main` / root (or use Firebase Hosting).
-3. **Custom domain: verify it first.** Before you point your domain at GitHub Pages, verify it: profile **Settings → Pages → Add a domain**, add the `_github-pages-challenge-<your-username>` TXT record GitHub shows to your DNS, then click **Verify**. Without this, if your Pages site is ever unpublished or the CNAME removed while DNS still points at GitHub, someone else could claim your domain or a subdomain and serve their own page on it (subdomain takeover). Then add the `A`/`AAAA` records (or a `CNAME` for `www`), put your domain in the `CNAME` file, and tick **Enforce HTTPS**.
+3. **Custom domain (optional).** The game works on the free `https://<your-username>.github.io/<repo>/` address, so skip this step if you don't need your own domain. If you add one, **verify it first**. Before you point your domain at GitHub Pages, verify it: profile **Settings → Pages → Add a domain**, add the `_github-pages-challenge-<your-username>` TXT record GitHub shows to your DNS, then click **Verify**. Without this, if your Pages site is ever unpublished or the CNAME removed while DNS still points at GitHub, someone else could claim your domain or a subdomain and serve their own page on it (subdomain takeover). Then add the `A`/`AAAA` records (or a `CNAME` for `www`), put your domain in the `CNAME` file, and tick **Enforce HTTPS**.
 4. **Restrict the Firebase browser key** in Google Cloud Console → Credentials: HTTP referrers = your domain, APIs = Identity Toolkit, Token Service, Firebase Installations, FCM Registration.
 5. **Secrets** (Settings → Secrets → Actions), only needed for the workflows:
    - `FIREBASE_SERVICE_ACCOUNT`: service account key for cleanup and reminders. **Never commit it.**
