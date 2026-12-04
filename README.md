@@ -104,12 +104,12 @@ Plain scheduled jobs without AI: `send-reminders` (hourly in December), `cleanup
 - **Small requests in parallel.** The interface and each half of the themes are separate calls, so one failure doesn't lose everything.
 - **Resumable runs.** Progress is committed to a branch (`add-topic/<key>`), so a rerun continues where it stopped.
 - **Validators before humans.** `check-languages` runs on every PR. Bad output fails fast.
-- **Untrusted in, untrusted out.** Each player report gets its own Gemini call, fenced as data. Reports that look like instructions to an AI skip Gemini and go to a "suspicious" issue for a human. The model only returns JSON. That JSON is checked too: labels must come from a fixed list, a "duplicate" must be a real open issue, text is cleaned, @mentions and links are defused, and new issues per run are capped. Generated language files are rejected if they contain markup, links or hidden text-direction characters. The site also escapes all text when it shows it.
+- **Untrusted in, untrusted out.** Each player report gets its own Gemini call, fenced as data. Reports that try to instruct an AI (caught by a code check in English, and flagged by Gemini in any language) go to a "suspicious" issue for a human. The model only returns JSON. That JSON is checked too: labels must come from a fixed list, a "duplicate" must be a real open issue, text is cleaned, @mentions and links are defused, and new issues per run are capped. Generated language files are rejected if they contain markup, links or hidden text-direction characters. The site also escapes all text when it shows it.
 - **Native speakers have the last word.** Gemini's first Tunisian draft mixed in Gulf and Levantine forms. A native review fixed the spelling rules and rewrote the themes. AI writes the first draft. People who speak the language decide.
 
 ---
 
-## Limitations
+## Known limitations
 
 - **One browser = one player.** The anonymous ID lives in the browser. Playing on another browser, another phone, or the installed app and the browser on the same phone counts as a new player: scores, team membership and reminders don't follow. Clearing site data loses them too. Fixing this needs an optional sign-in, which I left out on purpose (no accounts, no email).
 - **Free AI models.** The agents use Gemini's free tier, which means Flash models with small daily quotas. They're fine for interface text and major languages, but weaker on dialects and natural local phrasing. That's why every language goes through a PR and native review. A stronger paid model would give a better first draft, but it wouldn't replace the review.
