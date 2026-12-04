@@ -910,7 +910,7 @@
       maybeHint(seg);
       if (door.type === 'chat') { showChat(seg); }
       else if (door.type === 'emoji') {
-        feed.innerHTML = `<div class="riddle">${seg.emoji}<small>${idx} / ${segs.length}</small></div>`;
+        feed.innerHTML = `<div class="riddle">${esc(seg.emoji)}<small>${idx} / ${segs.length}</small></div>`;
       } else { feed.querySelectorAll('.cap.now').forEach(c => c.classList.remove('now')); const c = document.createElement('div'); c.className = 'cap now'; c.textContent = seg.text; feed.appendChild(c); }
       feed.scrollTop = feed.scrollHeight;
     }

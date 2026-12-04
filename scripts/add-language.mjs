@@ -56,7 +56,8 @@ Film, TV and song TITLES are fine; never quote song lyrics.`;
 const uiPrompt = `Translate the user interface of a buzzword bingo web app into ${name} (ISO code "${code}").
 Write it the way a well-made native app in ${name} would: natural, friendly, short. Do not translate word by word.
 Keep every placeholder such as {name}, {code}, {word}, {to}, {lang}, {err} exactly as is.
-Keep emoji, "BINGO", "Firebase", "README.md", "database.rules.json", "PDF", "DevOps", "AI"/"IA"-style acronyms that ${name} speakers use.
+Keep emoji, "BINGO", "PDF" and acronyms such as "AI"/"IA" or "DevOps" the way ${name} speakers write them.
+Plain text only: no HTML, no links, no markdown.
 Keys must stay exactly the same. "topic.*" keys are topic names shown in a dropdown: keep their emoji.
 ${safeNotes ? `Maintainer notes about the audience: ${safeNotes}` : ''}
 Return JSON: {"label": "<the language's own name for itself, e.g. Polski>", "dir": "ltr" or "rtl", "ui": { ...same keys... }}

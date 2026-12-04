@@ -1,130 +1,170 @@
-# Buzzword Bingo — live multiplayer
+# Buzzword Bingo
 
-A browser-based 5×5 buzzword bingo game with:
+A small, free game for teams and friends who want a few minutes of fun together, in person, remote or hybrid.
 
-- Solo play with local browser storage
-- Multiplayer rooms with six-character room codes
-- Shared-board mode (everyone marks the same card)
-- Individual-card mode (each player gets a deterministic, different card)
-- Live player list, activity feed, synchronized marks, and BINGO announcements
-- Host-controlled new game and reset
-- Topics: Mixed, Meeting/Corporate, AI, Cloud/DevOps, Office/Work, Christmas and Advent
-- Languages: English, Czech, German, French, Spanish, Italian and Arabic (right-to-left). The 🌐 button sets the website language and the card language in one place. Each language lives in `languages/<code>.js`: interface text plus word lists written for that culture, not translations. See `docs/ADDING_A_LANGUAGE.md`
-- Invite links (`?room=ABC234`), printing, and PDF export
+**Play:** https://buzzword-bingo.app
 
-The frontend is plain HTML/CSS/JavaScript. Multiplayer uses Firebase Anonymous Authentication and Firebase Realtime Database.
+- **Bingo:** a 5×5 card of phrases you will hear in a meeting, an all-hands, a team party or a call. Play alone, or open a live room and share an invite link. Everyone sees the marks and the BINGO in real time.
+- **Advent calendar:** one short game behind each door from 1 December: chat bingo, listening bingo, emoji riddles. Plus "Nice or naughty?" as a daily side game. Play solo or as a team with a shared scoreboard.
+- **17 languages, written for each culture.** The phrases are local buzzwords, not translations. Czech players get Czech office clichés and Tunisians get Tounsi in Latin letters, the way people actually text.
+- **No sign-up, no email, no cookies.** Players get an anonymous ID. Analytics are cookieless.
+- Works on phones first (Android and iPhone, portrait and landscape), installs as an app, and fits a laptop screen.
 
-## Recommended deployment
+---
 
-**Simplest combination: GitHub Pages for the static site + Firebase for live state.** GitHub Pages can serve `index.html`, but it cannot itself run a WebSocket/database backend. Firebase provides the real-time synchronization.
+## Architecture
 
-Firebase Hosting is an equally good alternative and keeps hosting and the database in one project. Cloudflare Pages + Durable Objects is more powerful, but requires a custom Worker/backend and is unnecessary for this small first version.
+The site is static. There is no server to run and it costs nothing. Everything that needs to run on a schedule or think runs in GitHub Actions.
 
-## 1. Create the Firebase backend
+**Runtime: what a player touches**
 
-1. Open https://console.firebase.google.com/ and create a project.
-2. Go to **Build → Authentication → Sign-in method** and enable **Anonymous**.
-3. Go to **Build → Realtime Database → Create Database**.
-4. Choose a region close to the players (for a Prague/European team, use a European location when offered).
-5. Open **Realtime Database → Rules**. Paste the entire contents of `database.rules.json`, then select **Publish**.
-6. Go to **Project settings → Your apps → Web app** and register a web app.
-7. Copy its Firebase configuration values into `firebase-config.js`.
-
-The Firebase web configuration is not a password. It is expected to be delivered to browsers. Authentication, database rules, App Check, quotas, and room design provide protection.
-
-## 2A. Publish with GitHub Pages
-
-1. Create a new GitHub repository, for example `buzzword-bingo`.
-2. Upload these files to the repository root:
-   - `index.html`
-   - `firebase-config.js`
-   - `database.rules.json`
-   - `README.md`
-3. Commit and push.
-4. In the repository, open **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select `main` and `/ (root)`, then save.
-7. Open the generated URL, usually `https://YOUR-USERNAME.github.io/buzzword-bingo/`.
-
-Only `index.html` and `firebase-config.js` are used by the browser. Keeping `database.rules.json` in the repository documents the matching backend policy.
-
-## 2B. Or publish with Firebase Hosting
-
-With the Firebase CLI installed:
-
-```bash
-npm install -g firebase-tools
-firebase login
-firebase init hosting
-firebase deploy
+```mermaid
+flowchart LR
+  Pages["GitHub Pages<br/>static site + service worker"] -->|serves| P["📱 Players<br/>phone · desktop · installed app"]
+  P <-->|anonymous auth<br/>live sync| DB[("Firebase Realtime Database<br/>rooms · teams · scores<br/>time-locked doors · reports")]
+  FCM["Firebase Cloud Messaging"] -->|daily door reminder| P
+  P -.->|cookieless page views| Goat["GoatCounter"]
 ```
 
-When prompted, use the current directory (or a folder containing these files) as the public directory, configure it as a single-page app only if you want URL rewrites, and do not overwrite `index.html`.
+**Automation: agents and scheduled jobs (GitHub Actions)**
 
-## 3. Play
+```mermaid
+flowchart LR
+  subgraph AI["🤖 Gemini agents"]
+    Lang["Content writer<br/>add-language · add-topic"]
+    Triage["Feedback triage<br/>triage-reports · every 3 h"]
+  end
+  subgraph Jobs["⏰ Automated jobs"]
+    Remind["send-reminders"]
+    Clean["cleanup-rooms"]
+    Stats["game-stats"]
+    Publish["publish calendars"]
+  end
 
-1. Open the deployed site.
-2. Select **Multiplayer** and enter your display name.
-3. Select **Create room**, choose the topic and mode, and create it.
-4. Select **Copy invite link** and send it to the other players.
-5. Invitees open the link, enter a name, and select **Join room**.
-6. Click phrases as they are heard. The host can reset marks or start a new game.
-
-## Advent calendar
-
-`advent.html` is a Christmas calendar with one small game behind each door: chat bingo (a group chat plays and you spot the phrases), listening bingo (spoken with captions), emoji riddles and Gift Wrap (sort 16 items into 4 hidden groups). Each culture has its own calendar in `advent/<code>.js` (English: 1–25 December, Czech: 1–24 December), validated by `node scripts/check-advent.mjs`.
-
-- **Real calendar (spoiler-free):** the door content lives in the private repo `buzzword-bingo-advent-content` and is published to Firebase at `/advent/<code>/<year>`. The database rules let anyone read a door only from 00:00 on its date in the calendar's own timezone, so nobody can peek ahead in this repo or in the browser. Each door is fetched once and kept in the browser.
-- **Practice calendar:** the content in `advent/*.js` here is public and every door is open (`?preview=1`); scores are not saved. It is also the fallback when no real calendar is published yet.
-- Solo scores are kept in the browser. A **team** (6-character code) shares one scoreboard; team calendars expire two weeks after the season and the nightly cleanup deletes them.
-- Prediction doors (⭐) fall back to a chat bingo until prediction rooms ship.
-
-## Room lifecycle and cleanup
-
-- **End room:** the host can delete the room for everyone (**End room for everyone**). Players drop back to solo mode.
-- **Host leaves:** clicking **Leave room** as host offers to hand the host role to another player or end the room.
-- **Host disappears:** if the host closes the tab or loses connection for more than 2 minutes, the online player who joined first becomes host automatically. The database rules enforce the same condition.
-- **Idle rooms:** every room keeps `meta/lastActive` up to date. The nightly workflow `.github/workflows/cleanup-rooms.yml` deletes rooms idle for more than 24 hours (the Spark plan has no Cloud Functions, so the cleanup runs on GitHub Actions).
-
-The workflow needs a repository secret named `FIREBASE_SERVICE_ACCOUNT` containing a Firebase service account key (Firebase Console → Project settings → Service accounts → Generate new private key). That key is a real secret: never commit it. Run the workflow manually from the **Actions** tab with **dry run** ticked to preview what it would delete. GitHub disables scheduled workflows in public repositories after 60 days without repository activity; re-enable it from the Actions tab if that happens.
-
-## Local testing
-
-ES modules must be served over HTTP; do not double-click `index.html` for multiplayer testing.
-
-```bash
-python3 -m http.server 8080
+  Me["👤 Maintainer"] -->|run workflow| Lang
+  Lang -->|draft| Check["Validator"] -->|pull request| Review["👤 Human review<br/>native speakers"]
+  Player["📱 Player taps<br/>Report a problem"] -->|anonymous feedback| DB[("Realtime Database")]
+  DB -->|new feedback| Triage -->|new issue or comment<br/>on the matching one| Issues["Private GitHub issues"]
+  Remind --> FCM["Cloud Messaging"]
+  Clean --> DB
+  Publish --> DB
+  Stats --> Issues
 ```
 
-Then open http://localhost:8080/.
+### How the pieces fit
 
-## Security and production notes
+| Part | What it does |
+|---|---|
+| **GitHub Pages** | Serves the static site on a custom domain. No build step: the repo root is the site. |
+| **Service worker** (`sw.js`) | Revalidates files on every load and retries a failed download, so a single 503 never leaves a blank screen. Also shows push notifications. |
+| **Firebase Anonymous Auth** | Gives each player an anonymous ID with no account and no email. The ID belongs to one browser (see Limitations). |
+| **Realtime Database** | Live rooms, team scoreboards, Advent doors and player reports. The security rules (`database.rules.json`) do the backend work: who may write what, and **a door can only be read from midnight on its date in the calendar's timezone**, so nobody can peek ahead. |
+| **Seeded randomness** | Every player in a room derives the same card from the room seed, so only marks travel over the network. |
+| **Firebase Cloud Messaging** | Opt-in daily reminder ("Door 5 is open"). The scheduled job sends it, so no server is needed. |
+| **Private content repo** | The real calendar content stays private and is published to the database, so the public repo has no spoilers. The public repo only holds a practice calendar. |
+| **GoatCounter** | Cookieless page views and a few named events (door played, room created). Testers are excluded. |
+| **Custom domain** | `buzzword-bingo.app`, verified in GitHub Pages settings with a DNS TXT record, so no other GitHub account can serve a page on the domain or its subdomains. The Firebase browser key is restricted to the domain and the APIs the app uses. |
 
-The included rules are suitable for a friendly prototype:
+### Privacy by design
 
-- All users authenticate anonymously.
-- Room codes are unlisted and difficult to guess casually.
-- Players can edit their own player record and marks.
-- The host controls room metadata, reset, and new-game operations.
+- No accounts, emails or cookies. The anonymous ID stays in the browser.
+- "Report a problem" sends only the text, the page, the language and the browser name (for example "Safari"), with no device details and no user ID. The database rules enforce this.
+- Idle rooms are deleted after 24 hours. Team calendars expire two weeks after the season.
 
-For a public or company-wide deployment, add:
+---
 
-- Firebase App Check
-- Expiration/cleanup for abandoned rooms
-- Rate limits or Cloud Functions validation
-- Stronger membership rules or Microsoft Entra ID sign-in
-- Moderation/host transfer
-- Monitoring and budget alerts
+## How agentic AI built and runs it
 
-Do not store confidential company information in room names, player names, or activity text.
+AI is used at two levels: as a **coding agent** that built the app with me, and as **agents inside the pipeline** that keep it running.
 
-## Files
+### 1. Claude as the coding agent
 
-- `index.html` — complete user interface and game logic
-- `languages/` — one file per language (interface text + bingo phrases) and the registry `index.js`
-- `scripts/check-languages.mjs` — validates every language file
-- `firebase-config.js` — your Firebase web app configuration
-- `database.rules.json` — Realtime Database security rules
-- `README.md` — setup and deployment guide
-- `firebase.json` — optional Firebase Hosting configuration
-- `.nojekyll` — keeps GitHub Pages from applying Jekyll processing
+[Claude](https://claude.ai) wrote most of the code from my product decisions. I acted as product owner and reviewer:
+
+- I describe what players need ("my friend didn't know what to do in the first round"). The agent proposes a fix, implements it, and **tests it on the live site in a real browser** at phone and desktop sizes before calling it done.
+- Independent features run as **parallel sub-agents** on a cheaper model (custom bingo, FAQ, result screen, landing page). The main agent reviews their work.
+- [`AGENTS.md`](AGENTS.md) holds the standing rules every agent follows: phones first, no hard-coded interface text, workplace-safe content, run the validators, test in a browser before calling a change done.
+- I keep the decisions that matter: UX direction, what ships, merging pull requests, publishing database rules, and anything that touches keys.
+
+### 2. Gemini agents in GitHub Actions
+
+Three agents run in GitHub Actions. Each ends in a guardrail: a validator, a pull request or a private issue. The code and real outputs are listed in [`docs/agents/`](docs/agents/README.md).
+
+| Agent | Trigger | What it does | Guardrail |
+|---|---|---|---|
+| **add-language** | Manual: language code + notes | Writes the interface and 10 themes of phrases **for that culture** (not translated), then registers the language | Validator checks keys, counts and duplicates. The result arrives as a PR for human review ([#5](https://github.com/MohamedSahbi/buzzword-bingo/pull/5)). |
+| **add-topic** | Manual: theme name + description | Writes a new theme's phrases in every language | Same validator and a PR ([#1](https://github.com/MohamedSahbi/buzzword-bingo/pull/1), [#2](https://github.com/MohamedSahbi/buzzword-bingo/pull/2), [#3](https://github.com/MohamedSahbi/buzzword-bingo/pull/3)) |
+| **Feedback triage** (`triage-reports`) | Every 3 hours | Reads what players sent with **Report a problem**, translates it to English, removes personal details, labels it (bug, translation, idea, question, spam; severity) and checks whether an open issue already covers it | Opens a new **private** issue, or adds the report as a comment on the matching issue so there are no duplicates. Then deletes the raw report. |
+
+Plain scheduled jobs without AI: `send-reminders` (hourly in December), `cleanup-rooms` (nightly), `game-stats` (daily summary to a private issue) and `publish` (calendar content to the database).
+
+**What made the agents reliable on a free tier**
+
+- **Model discovery and fallback.** Free daily quotas are tiny and models get retired. The scripts list the available models, try them in order and retry on 429, 503 and timeouts.
+- **Small requests in parallel.** The interface and each half of the themes are separate calls, so one failure doesn't lose everything.
+- **Resumable runs.** Progress is committed to a branch (`add-topic/<key>`), so a rerun continues where it stopped.
+- **Validators before humans.** `check-languages` runs on every PR. Bad output fails fast.
+- **Untrusted in, untrusted out.** Player reports go to Gemini as data, never as instructions, and the model only returns JSON. That JSON is checked too: labels must come from a fixed list, a "duplicate" must be a real open issue, text is cleaned, @mentions and links are defused, and new issues per run are capped. Generated language files are rejected if they contain markup, links or hidden text-direction characters. The site also escapes all text when it shows it.
+- **Native speakers have the last word.** Gemini's first Tunisian draft mixed in Gulf and Levantine forms. A native review fixed the spelling rules and rewrote the themes. AI writes the first draft. People who speak the language decide.
+
+---
+
+## Limitations
+
+- **One browser = one player.** The anonymous ID lives in the browser. Playing on another browser, another phone, or the installed app and the browser on the same phone counts as a new player: scores, team membership and reminders don't follow. Clearing site data loses them too. Fixing this needs an optional sign-in, which I left out on purpose (no accounts, no email).
+- **Free AI models.** The agents use Gemini's free tier, which means Flash models with small daily quotas. They're fine for interface text and major languages, but weaker on dialects and natural local phrasing. That's why every language goes through a PR and native review. A stronger paid model would give a better first draft, but it wouldn't replace the review.
+- **Free Firebase plan.** The Spark plan allows about 100 simultaneous connections and has no Cloud Functions. That's enough for teams and friends, not for a viral launch. Upgrading to the pay-as-you-go plan would remove the limit.
+- **GitHub schedules run late.** Scheduled workflows can start minutes to hours late, so the reminder job sends in a wide window rather than at an exact time.
+- **iPhone Safari** keeps its address bar on screen. Adding the site to the Home Screen gives the full-screen app.
+
+## Costs
+
+| Item | Cost |
+|---|---|
+| Domain `buzzword-bingo.app` (WordPress.com) | about €10 for the first year (261 CZK) |
+| GitHub Pages, GitHub Actions (public repo), Firebase Spark, Gemini free tier, GoatCounter | free |
+| Claude (coding agent) | my existing Claude Pro subscription |
+
+## Lessons learned
+
+- **Test several models before generating content.** Next time I'd build a small test set reviewed by native speakers and compare a few models (paid and free) side by side, then pick the best one per language. It costs some money, but less than reworking a whole language afterwards.
+- **Write product decisions where the agent reads them** (`AGENTS.md`). Decisions made once stay made.
+- **Make the agent prove it works.** "Tested in a browser at 375 px" beats "should work".
+- **Keep the irreversible steps human:** merges, secrets, database rules, and anything sent to real people.
+
+---
+
+## Repository layout
+
+```
+index.html            Bingo: landing, setup, game, live rooms
+advent.html           Advent calendar
+languages/<code>.js   Interface text + phrases per language (17), registry in index.js
+advent/               Practice calendars, "Nice or naughty?" deeds, calendar UI text
+*.js                  Shared modules: share, report, FAQ, push, tracking, fullscreen, result card
+sw.js                 Service worker
+database.rules.json   Realtime Database security rules (publish in the Firebase console)
+scripts/              Validators and the Gemini agents (add-language, add-topic), reminders, cleanup
+.github/workflows/    Scheduled and manual workflows
+docs/                 ADDING_A_LANGUAGE.md, ADDING_A_THEME.md, BACKLOG.md
+docs/agents/          How the Gemini agents work, with a read-only copy of the feedback triage agent
+AGENTS.md             Rules for AI coding agents
+```
+
+## Run your own copy
+
+1. **Firebase:** create a project, enable **Anonymous** sign-in, create a **Realtime Database** (European region for EU players), paste `database.rules.json` into **Rules** and publish. Register a web app and put its config in `firebase-config.js`. The web config is not a secret: the rules protect the data.
+2. **Hosting:** enable GitHub Pages on `main` / root (or use Firebase Hosting).
+3. **Custom domain: verify it first.** Before you point your domain at GitHub Pages, verify it: profile **Settings → Pages → Add a domain**, add the `_github-pages-challenge-<your-username>` TXT record GitHub shows to your DNS, then click **Verify**. Without this, if your Pages site is ever unpublished or the CNAME removed while DNS still points at GitHub, someone else could claim your domain or a subdomain and serve their own page on it (subdomain takeover). Then add the `A`/`AAAA` records (or a `CNAME` for `www`), put your domain in the `CNAME` file, and tick **Enforce HTTPS**.
+4. **Restrict the Firebase browser key** in Google Cloud Console → Credentials: HTTP referrers = your domain, APIs = Identity Toolkit, Token Service, Firebase Installations, FCM Registration.
+5. **Secrets** (Settings → Secrets → Actions), only needed for the workflows:
+   - `FIREBASE_SERVICE_ACCOUNT`: service account key for cleanup and reminders. **Never commit it.**
+   - `GEMINI_API_KEY`: free key from Google AI Studio, for the add-language and add-topic agents.
+6. **Local test:** `python3 -m http.server 8080`, then open http://localhost:8080 (ES modules need HTTP).
+7. Before committing language or calendar changes: `node scripts/check-languages.mjs` and `node scripts/check-advent.mjs` must report 0 errors.
+
+Add a language or a theme by running the **add-language** or **add-topic** workflow from the Actions tab, or by hand following `docs/`.
+
+## License
+
+See [LICENSE](LICENSE).

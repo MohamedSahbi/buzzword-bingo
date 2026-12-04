@@ -1,0 +1,38 @@
+name: Triage player reports
+# Every 3 hours: player reports from the game → Gemini triage → private issues here (see scripts/triage.mjs).
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would be filed'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@13
+      - run: |
+          for l in player-report bug translation idea question severity:high severity:medium severity:low; do
+            gh label create "$l" --force >/dev/null 2>&1 || true
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: node scripts/triage.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OWNER_UID: ${{ secrets.OWNER_UID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DATABASE_URL: https://buzzword-bingo-6eb48-default-rtdb.europe-west1.firebasedatabase.app
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
